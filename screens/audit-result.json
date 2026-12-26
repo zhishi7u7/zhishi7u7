@@ -1,0 +1,1133 @@
+{
+  "style": "StyleKit · Editorial（编辑杂志风）",
+  "spec": "https://www.stylekit.top/api/design/editorial/design.md?locale=zh",
+  "summary": {
+    "total": 84,
+    "pass": 84,
+    "fail": 0,
+    "groups": {
+      "源码": {
+        "pass": 6,
+        "fail": 0
+      },
+      "布局": {
+        "pass": 9,
+        "fail": 0
+      },
+      "色彩": {
+        "pass": 9,
+        "fail": 0
+      },
+      "字体": {
+        "pass": 11,
+        "fail": 0
+      },
+      "形状": {
+        "pass": 5,
+        "fail": 0
+      },
+      "组件·Section Label": {
+        "pass": 1,
+        "fail": 0
+      },
+      "组件·Pull Quote": {
+        "pass": 2,
+        "fail": 0
+      },
+      "组件·Button": {
+        "pass": 1,
+        "fail": 0
+      },
+      "组件·Link": {
+        "pass": 1,
+        "fail": 0
+      },
+      "交互·Button": {
+        "pass": 3,
+        "fail": 0
+      },
+      "交互·Link": {
+        "pass": 3,
+        "fail": 0
+      },
+      "可访问性": {
+        "pass": 4,
+        "fail": 0
+      },
+      "响应式": {
+        "pass": 3,
+        "fail": 0
+      },
+      "主题": {
+        "pass": 1,
+        "fail": 0
+      },
+      "内容": {
+        "pass": 2,
+        "fail": 0
+      },
+      "成图": {
+        "pass": 7,
+        "fail": 0
+      },
+      "成图·@2x": {
+        "pass": 2,
+        "fail": 0
+      },
+      "成图·Social": {
+        "pass": 7,
+        "fail": 0
+      },
+      "Social·布局": {
+        "pass": 4,
+        "fail": 0
+      },
+      "Social·令牌": {
+        "pass": 2,
+        "fail": 0
+      },
+      "Social·响应式": {
+        "pass": 1,
+        "fail": 0
+      }
+    }
+  },
+  "images": {
+    "header_1280x400": {
+      "path": "dist/github-cover-editorial.png",
+      "format": "PNG",
+      "mode": "RGB",
+      "size": [
+        1280,
+        400
+      ],
+      "bytes": 47446,
+      "kb": 46.3,
+      "corner_tl": [
+        249,
+        248,
+        246
+      ],
+      "corner_br": [
+        249,
+        248,
+        246
+      ],
+      "paper_pct": 94.187,
+      "ink_pct": 2.843,
+      "graphite_pct": 0.0621,
+      "mauve_exact_px": 135,
+      "mauve_exact_pct": 0.0264,
+      "mauve_envelope_px": 266,
+      "mauve_envelope_pct": 0.052,
+      "unique_colors": 579,
+      "non_neutral_offenders_pct": 0.0
+    },
+    "header_2560x800": {
+      "path": "dist/github-cover-editorial@2x.png",
+      "format": "PNG",
+      "mode": "RGB",
+      "size": [
+        2560,
+        800
+      ],
+      "bytes": 105312,
+      "kb": 102.8,
+      "corner_tl": [
+        249,
+        248,
+        246
+      ],
+      "corner_br": [
+        249,
+        248,
+        246
+      ],
+      "paper_pct": 94.813,
+      "ink_pct": 3.224,
+      "graphite_pct": 0.2247,
+      "mauve_exact_px": 709,
+      "mauve_exact_pct": 0.0346,
+      "mauve_envelope_px": 991,
+      "mauve_envelope_pct": 0.0484,
+      "unique_colors": 629,
+      "non_neutral_offenders_pct": 0.0
+    },
+    "social_1280x640": {
+      "path": "dist/github-social-preview-editorial.png",
+      "format": "PNG",
+      "mode": "RGB",
+      "size": [
+        1280,
+        640
+      ],
+      "bytes": 49593,
+      "kb": 48.4,
+      "corner_tl": [
+        249,
+        248,
+        246
+      ],
+      "corner_br": [
+        249,
+        248,
+        246
+      ],
+      "paper_pct": 96.367,
+      "ink_pct": 1.777,
+      "graphite_pct": 0.0388,
+      "mauve_exact_px": 135,
+      "mauve_exact_pct": 0.0165,
+      "mauve_envelope_px": 266,
+      "mauve_envelope_pct": 0.0325,
+      "unique_colors": 579,
+      "non_neutral_offenders_pct": 0.0
+    },
+    "social_2560x1280": {
+      "path": "dist/github-social-preview-editorial@2x.png",
+      "format": "PNG",
+      "mode": "RGB",
+      "size": [
+        2560,
+        1280
+      ],
+      "bytes": 110457,
+      "kb": 107.9,
+      "corner_tl": [
+        249,
+        248,
+        246
+      ],
+      "corner_br": [
+        249,
+        248,
+        246
+      ],
+      "paper_pct": 96.758,
+      "ink_pct": 2.015,
+      "graphite_pct": 0.1404,
+      "mauve_exact_px": 709,
+      "mauve_exact_pct": 0.0216,
+      "mauve_envelope_px": 991,
+      "mauve_envelope_pct": 0.0302,
+      "unique_colors": 629,
+      "non_neutral_offenders_pct": 0.0
+    }
+  },
+  "platform_fonts": {
+    ".display": [
+      {
+        "family": "Georgia",
+        "glyphs": 10,
+        "custom": false
+      }
+    ],
+    ".role": [
+      {
+        "family": "Georgia",
+        "glyphs": 14,
+        "custom": false
+      },
+      {
+        "family": "Songti SC",
+        "glyphs": 8,
+        "custom": false
+      }
+    ],
+    ".intro": [
+      {
+        "family": "PingFang SC",
+        "glyphs": 17,
+        "custom": false
+      },
+      {
+        "family": ".SF NS",
+        "glyphs": 10,
+        "custom": false
+      }
+    ],
+    ".issue__no": [
+      {
+        "family": "Georgia",
+        "glyphs": 2,
+        "custom": false
+      }
+    ],
+    ".section-label": [
+      {
+        "family": "PingFang SC",
+        "glyphs": 5,
+        "custom": false
+      },
+      {
+        "family": ".SF NS",
+        "glyphs": 12,
+        "custom": false
+      }
+    ],
+    ".caption": [
+      {
+        "family": "PingFang SC",
+        "glyphs": 4,
+        "custom": false
+      },
+      {
+        "family": ".SF NS",
+        "glyphs": 13,
+        "custom": false
+      }
+    ],
+    ".link": [
+      {
+        "family": ".SF NS",
+        "glyphs": 19,
+        "custom": false
+      }
+    ],
+    ".btn": [
+      {
+        "family": ".SF NS",
+        "glyphs": 11,
+        "custom": false
+      }
+    ],
+    ".pull-quote": [
+      {
+        "family": "Georgia",
+        "glyphs": 2,
+        "custom": false
+      },
+      {
+        "family": "Songti SC",
+        "glyphs": 7,
+        "custom": false
+      }
+    ],
+    ".quote-mark--open": [
+      {
+        "family": "Georgia",
+        "glyphs": 1,
+        "custom": false
+      }
+    ]
+  },
+  "checks": [
+    {
+      "group": "源码",
+      "name": "设计令牌含规范四色",
+      "pass": true,
+      "observed": "ink #1c1c1c / paper #f9f8f6 / graphite #6b7280 / mauve #816d70"
+    },
+    {
+      "group": "源码",
+      "name": "无纯黑 #0a0a0a、冷白 #fafafa 主色",
+      "pass": true,
+      "observed": "CSS 中无纯黑 / 纯白字面量"
+    },
+    {
+      "group": "源码",
+      "name": "无渐变 / 阴影 / 毛玻璃 / 关键帧动画",
+      "pass": true,
+      "observed": "命中：无"
+    },
+    {
+      "group": "源码",
+      "name": "圆角只允许 0（经 --radius-* 令牌）",
+      "pass": true,
+      "observed": "border-radius 声明：['var(--radius-buttons)']；非常量值：无"
+    },
+    {
+      "group": "源码",
+      "name": "无外部图片 / 字体 / 脚本请求",
+      "pass": true,
+      "observed": "全部为本机字体与内联样式，唯一外链是 <a href> 跳转"
+    },
+    {
+      "group": "源码",
+      "name": "陈玫色只出现在引号与 ::selection",
+      "pass": true,
+      "observed": "--color-mauve 使用次数 2：.quote-mark 引号颜色、::selection 选中背景（选中文字反白为 paper）"
+    },
+    {
+      "group": "布局",
+      "name": "设计画布 1280 × 400 且原点 (0,0)",
+      "pass": true,
+      "observed": "1280×400 @ (0,0)"
+    },
+    {
+      "group": "布局",
+      "name": "画布内容无溢出（scroll = client）",
+      "pass": true,
+      "observed": {
+        "sw": 1280,
+        "sh": 400,
+        "cw": 1280,
+        "ch": 400
+      }
+    },
+    {
+      "group": "布局",
+      "name": "全部可见元素落在画布安全区内",
+      "pass": true,
+      "observed": "越界元素 0 个 / 共 23 个"
+    },
+    {
+      "group": "布局",
+      "name": "外框留白：左右 48px、上下 32px",
+      "pass": true,
+      "observed": "左 48 / 右 48 / 上 32 / 下 32"
+    },
+    {
+      "group": "布局",
+      "name": "Hero 45 / 55 分栏，栏距 48px",
+      "pass": true,
+      "observed": "左 511.2px (45.00%) / 间距 48.0px / 右 624.8px (55.00%)；合计 1184.0px = 1184px"
+    },
+    {
+      "group": "布局",
+      "name": "版面单栏阅读：左栏导语 ≤ 34em（544px）",
+      "pass": true,
+      "observed": "511.2px ≤ 544px；正文实际 1 行"
+    },
+    {
+      "group": "布局",
+      "name": "内容宽度 ≤ 1200px 容器上限",
+      "pass": true,
+      "observed": "内容宽 1184px ≤ 1200px（画布 1280，内边距 48×2）"
+    },
+    {
+      "group": "布局",
+      "name": "主区与页脚不重叠、无裁切",
+      "pass": true,
+      "observed": "hero bottom 300.2 ≤ colophon top 300.2；标题 bottom 182.8，题注 bottom 287.98"
+    },
+    {
+      "group": "布局",
+      "name": "8px 基础间距单位：关键间距均为 8 的倍数",
+      "pass": true,
+      "observed": "外框左 48 / 上 32、栏距 48、引文左右 24、上下 32、页脚上间距 16、按钮左右 32"
+    },
+    {
+      "group": "色彩",
+      "name": "四色设计令牌计算值正确",
+      "pass": true,
+      "observed": {
+        "--color-ink": "#1c1c1c",
+        "--color-paper": "#f9f8f6",
+        "--color-graphite": "#6b7280",
+        "--color-mauve": "#816d70"
+      }
+    },
+    {
+      "group": "色彩",
+      "name": "全页计算文字颜色仅来自规范四色",
+      "pass": true,
+      "observed": {
+        "rgb(28, 28, 28)": [
+          ".stage",
+          ".cover",
+          ".masthead",
+          ".issue",
+          ".issue__no",
+          ".rule",
+          ".hero",
+          ".hero__lede",
+          ".display",
+          ".role",
+          ".feature",
+          ".pull-quote",
+          "SPAN",
+          "BR",
+          ".colophon",
+          ".link.label"
+        ],
+        "rgb(107, 114, 128)": [
+          ".label.section-label",
+          ".label.issue__label",
+          ".intro",
+          ".label.caption"
+        ],
+        "rgb(129, 109, 112)": [
+          ".quote-mark.quote-mark--open",
+          ".quote-mark.quote-mark--close"
+        ],
+        "rgb(249, 248, 246)": [
+          ".btn.label",
+          "SPAN"
+        ]
+      }
+    },
+    {
+      "group": "色彩",
+      "name": "背景 / 发丝线只使用 paper、ink 与 ink/10",
+      "pass": true,
+      "observed": {
+        "rgb(249, 248, 246)": [
+          ".cover"
+        ],
+        "rgb(28, 28, 28)": [
+          ".label.section-label::before",
+          ".link.label::after",
+          ".btn.label"
+        ],
+        "rgba(28, 28, 28, 0.1)": [
+          ".rule"
+        ]
+      }
+    },
+    {
+      "group": "色彩",
+      "name": "陈玫色仅用于引号（静态）",
+      "pass": true,
+      "observed": [
+        ".quote-mark.quote-mark--close",
+        ".quote-mark.quote-mark--open"
+      ]
+    },
+    {
+      "group": "色彩",
+      "name": "陈玫色无背景填充（面积控制）",
+      "pass": true,
+      "observed": "rest 状态无 mauve 背景块"
+    },
+    {
+      "group": "色彩",
+      "name": "对比度：ink/paper ≥ 7（AAA）",
+      "pass": true,
+      "observed": "16.06:1"
+    },
+    {
+      "group": "色彩",
+      "name": "对比度：graphite/paper ≥ 4.5（AA 正文）",
+      "pass": true,
+      "observed": "4.55:1"
+    },
+    {
+      "group": "色彩",
+      "name": "对比度：mauve/paper ≥ 4.5（AA，54px 引号属大号文字）",
+      "pass": true,
+      "observed": "4.54:1"
+    },
+    {
+      "group": "色彩",
+      "name": "按钮反色对比度 ink ↔ paper ≥ 7",
+      "pass": true,
+      "observed": "16.06:1"
+    },
+    {
+      "group": "字体",
+      "name": "Display 标题：衬线 Georgia、400、72px、行高 1.05、字距 -0.02em",
+      "pass": true,
+      "observed": "Georgia 400 normal 72px/75.6px tracking -1.44px"
+    },
+    {
+      "group": "字体",
+      "name": "副标题：衬线斜体、400、28px、行高 1.3",
+      "pass": true,
+      "observed": "Georgia→Songti SC 400 italic 28px/36.4px"
+    },
+    {
+      "group": "字体",
+      "name": "导语：无衬线、400、16px、行高 1.7、石墨色",
+      "pass": true,
+      "observed": "Inter→PingFang SC 400 16px/27.2px color rgb(107, 114, 128)"
+    },
+    {
+      "group": "字体",
+      "name": "Pull Quote：衬线斜体、400、36px、行高 1.3（36px 在 28–36 区间）",
+      "pass": true,
+      "observed": "Georgia→Songti SC 400 italic 36px/46.8px"
+    },
+    {
+      "group": "字体",
+      "name": "引号：陈玫色、字号为引文 1.5 倍（54px）、正体",
+      "pass": true,
+      "observed": "54px ÷ 36px = 1.5×；color rgb(129, 109, 112)"
+    },
+    {
+      "group": "字体",
+      "name": "数字：期号 01 使用衬线 Georgia 28px、400",
+      "pass": true,
+      "observed": "Georgia 400 28px"
+    },
+    {
+      "group": "字体",
+      "name": "全部标签 / 按钮：无衬线 12px、500、0.2em 字距、行高 1.4、全大写、不加粗",
+      "pass": true,
+      "observed": ".section-label: 12px/16.8px w500 ls2.4px uppercase；.issue__label: 12px/16.8px w500 ls2.4px uppercase；.caption: 12px/16.8px w500 ls2.4px uppercase；#profile-link: 12px/16.8px w500 ls2.4px uppercase；.link: 12px/16.8px w500 ls2.4px uppercase；.btn: 12px/16.8px w500 ls2.4px uppercase"
+    },
+    {
+      "group": "字体",
+      "name": "字重受控：衬线仅 400，无 700 衬线标题",
+      "pass": true,
+      "observed": {
+        "400": [
+          ".display",
+          ".intro",
+          ".issue__no",
+          ".quote-mark.quote-mark--close",
+          ".quote-mark.quote-mark--open",
+          ".role"
+        ],
+        "500": [
+          ".label.caption",
+          ".label.issue__label",
+          ".label.section-label",
+          "SPAN"
+        ]
+      }
+    },
+    {
+      "group": "字体",
+      "name": "斜体仅用于副标题与引文（含引文内联文字）",
+      "pass": true,
+      "observed": {
+        "italic_leaf_elements": [
+          ".role",
+          "SPAN"
+        ],
+        "normal": [
+          ".display",
+          ".intro",
+          ".issue__no",
+          ".section-label",
+          ".caption",
+          ".link",
+          ".btn"
+        ]
+      }
+    },
+    {
+      "group": "字体",
+      "name": "实际渲染字体回退正确（拉丁衬线 Georgia / 中文衬线 Songti SC / 中文无衬线 PingFang SC / 拉丁无衬线系统 SF）",
+      "pass": true,
+      "observed": {
+        ".display": [
+          {
+            "family": "Georgia",
+            "glyphs": 10,
+            "custom": false
+          }
+        ],
+        ".role": [
+          {
+            "family": "Georgia",
+            "glyphs": 14,
+            "custom": false
+          },
+          {
+            "family": "Songti SC",
+            "glyphs": 8,
+            "custom": false
+          }
+        ],
+        ".intro": [
+          {
+            "family": "PingFang SC",
+            "glyphs": 17,
+            "custom": false
+          },
+          {
+            "family": ".SF NS",
+            "glyphs": 10,
+            "custom": false
+          }
+        ],
+        ".issue__no": [
+          {
+            "family": "Georgia",
+            "glyphs": 2,
+            "custom": false
+          }
+        ],
+        ".section-label": [
+          {
+            "family": "PingFang SC",
+            "glyphs": 5,
+            "custom": false
+          },
+          {
+            "family": ".SF NS",
+            "glyphs": 12,
+            "custom": false
+          }
+        ],
+        ".caption": [
+          {
+            "family": "PingFang SC",
+            "glyphs": 4,
+            "custom": false
+          },
+          {
+            "family": ".SF NS",
+            "glyphs": 13,
+            "custom": false
+          }
+        ],
+        ".link": [
+          {
+            "family": ".SF NS",
+            "glyphs": 19,
+            "custom": false
+          }
+        ],
+        ".btn": [
+          {
+            "family": ".SF NS",
+            "glyphs": 11,
+            "custom": false
+          }
+        ],
+        ".pull-quote": [
+          {
+            "family": "Georgia",
+            "glyphs": 2,
+            "custom": false
+          },
+          {
+            "family": "Songti SC",
+            "glyphs": 7,
+            "custom": false
+          }
+        ],
+        ".quote-mark--open": [
+          {
+            "family": "Georgia",
+            "glyphs": 1,
+            "custom": false
+          }
+        ]
+      }
+    },
+    {
+      "group": "字体",
+      "name": "无自定义 / 网络字体，全部来自规范替代字体栈",
+      "pass": true,
+      "observed": "所有 isCustomFont = false"
+    },
+    {
+      "group": "形状",
+      "name": "全页所有元素及伪元素 border-radius = 0px",
+      "pass": true,
+      "observed": "取值集合 ['0px']"
+    },
+    {
+      "group": "形状",
+      "name": "全页无 box-shadow / text-shadow / filter",
+      "pass": true,
+      "observed": "shadows {} / textShadow {} / filter {}"
+    },
+    {
+      "group": "形状",
+      "name": "全页无渐变、无背景图案（background-image: none）",
+      "pass": true,
+      "observed": "backgroundImage 非 none 的元素：无"
+    },
+    {
+      "group": "形状",
+      "name": "发丝线：/10、1px；引文竖线 2px 墨黑；按钮描边 1px 墨黑",
+      "pass": true,
+      "observed": "rule bg rgba(28, 28, 28, 0.1) h1；colophon 1px solid rgba(28, 28, 28, 0.1)；quote 2px solid rgb(28, 28, 28)；btn 1px solid rgb(28, 28, 28)"
+    },
+    {
+      "group": "形状",
+      "name": "无装饰性背景纹理 / 几何：背景为纯色 paper",
+      "pass": true,
+      "observed": "cover bg rgb(249, 248, 246) / none"
+    },
+    {
+      "group": "组件·Section Label",
+      "name": "前置 24px×1px 墨黑横线，与文字间距 12px；石墨色 12px/500/0.2em",
+      "pass": true,
+      "observed": "line 24px×1px rgb(28, 28, 28)；gap 12px；text rgb(107, 114, 128) 12px w500 ls2.4px"
+    },
+    {
+      "group": "组件·Pull Quote",
+      "name": "内边距上下 32px / 左右 24px；左 2px 墨黑竖线；斜体 36px / 1.3",
+      "pass": true,
+      "observed": "padding 32px 24px；2px solid rgb(28, 28, 28)；36px italic / 46.8px"
+    },
+    {
+      "group": "组件·Pull Quote",
+      "name": "题注与引文正文左对齐（缩进 2px + 24px）",
+      "pass": true,
+      "observed": "caption.x 633.2；引文第二行起始 x = 633.2"
+    },
+    {
+      "group": "组件·Button",
+      "name": "rest：墨黑填充、纸色文字、1px 墨黑描边、直角、padding 16px 32px、12px/500/0.2em",
+      "pass": true,
+      "observed": "bg rgb(28, 28, 28) / color rgb(249, 248, 246) / padding 16px 32px / radius 0px"
+    },
+    {
+      "group": "组件·Link",
+      "name": "rest：下划线 1px 当前色，scaleX(0)，起点在右；过渡 500ms cubic-bezier(0.16,1,0.3,1)",
+      "pass": true,
+      "observed": "transform matrix(0, 0, 0, 1, 0, 0)；origin 176.828px 0.5px；transition transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    {
+      "group": "交互·Button",
+      "name": "hover 300ms 后：填充 / 文字互换为纸底墨字，描边保持墨黑，过渡 200ms",
+      "pass": true,
+      "observed": {
+        "bg": "rgb(249, 248, 246)",
+        "color": "rgb(28, 28, 28)",
+        "border": "rgb(28, 28, 28)",
+        "transition": "background-color 0.2s, color 0.2s"
+      }
+    },
+    {
+      "group": "交互·Button",
+      "name": "移出后恢复墨黑填充",
+      "pass": true,
+      "observed": "rgb(28, 28, 28)"
+    },
+    {
+      "group": "交互·Link",
+      "name": "hover 650ms 后：下划线从左展开至 scaleX(1)（matrix 单位阵）",
+      "pass": true,
+      "observed": {
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "origin": "0px 0.5px",
+        "transition": "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)"
+      }
+    },
+    {
+      "group": "交互·Link",
+      "name": "移出后收回 scaleX(0)",
+      "pass": true,
+      "observed": "matrix(0, 0, 0, 1, 0, 0)"
+    },
+    {
+      "group": "交互·Link",
+      "name": "键盘 Tab 聚焦：focus-visible 2px 墨黑 outline，偏移 4px，不显示下划线",
+      "pass": true,
+      "observed": {
+        "id": "profile-link",
+        "outline": "solid 2px rgb(28, 28, 28)",
+        "offset": "4px",
+        "underline": "matrix(0, 0, 0, 1, 0, 0)"
+      }
+    },
+    {
+      "group": "交互·Button",
+      "name": "键盘 Tab 聚焦：focus-visible 2px 墨黑 outline，偏移 2px，保持反色 rest",
+      "pass": true,
+      "observed": {
+        "id": "cta",
+        "outline": "solid 2px rgb(28, 28, 28)",
+        "offset": "2px",
+        "bg": "rgb(28, 28, 28)",
+        "color": "rgb(249, 248, 246)"
+      }
+    },
+    {
+      "group": "可访问性",
+      "name": "prefers-reduced-motion: reduce 时交互动效时长归零",
+      "pass": true,
+      "observed": {
+        "btn": "0s",
+        "link": "0s"
+      }
+    },
+    {
+      "group": "响应式",
+      "name": "mobile-390：整幅等比缩放至视口宽 390px，无横向滚动",
+      "pass": true,
+      "observed": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 121.88,
+        "stageH": 122,
+        "docW": 390,
+        "innerW": 390,
+        "transform": "matrix(0.304688, 0, 0, 0.304688, 0, 0)"
+      }
+    },
+    {
+      "group": "响应式",
+      "name": "tablet-768：整幅等比缩放至视口宽 768px，无横向滚动",
+      "pass": true,
+      "observed": {
+        "x": 0,
+        "y": 0,
+        "w": 768,
+        "h": 240,
+        "stageH": 240,
+        "docW": 768,
+        "innerW": 768,
+        "transform": "matrix(0.6, 0, 0, 0.6, 0, 0)"
+      }
+    },
+    {
+      "group": "响应式",
+      "name": "desktop-1440：宽屏居中不放大（保持 1280×400 原生画布）",
+      "pass": true,
+      "observed": {
+        "x": 80,
+        "y": 0,
+        "w": 1280,
+        "h": 400,
+        "stageH": 400,
+        "docW": 1440,
+        "innerW": 1440,
+        "transform": "none"
+      }
+    },
+    {
+      "group": "主题",
+      "name": "Theme: light —— 系统暗色偏好下仍保持暖米纸底（不强行反色）",
+      "pass": true,
+      "observed": {
+        "bg": "rgb(249, 248, 246)",
+        "color": "rgb(28, 28, 28)"
+      }
+    },
+    {
+      "group": "内容",
+      "name": "全部业务文案来自 content.js 并可注入，署名已更新为 Lanny Wang",
+      "pass": true,
+      "observed": [
+        "kicker=Portfolio · 个人作品集",
+        "issue=01",
+        "nameLatin=Lanny Wang",
+        "role=AI Agent · 开源工具 · 前端实验",
+        "intro=构建 AI Agent 与开源工具，也做一些前端实验。",
+        "quoteLine1=人生何处",
+        "quoteLine2=不青山",
+        "quoteNote=GitHub Bio · 个人签名",
+        "linkLabel=GitHub / @zhishi7u7",
+        "ctaLabel=View GitHub"
+      ]
+    },
+    {
+      "group": "内容",
+      "name": "署名、账号 handle、主页链接已同步真实 GitHub；身份 / 简介取自公开信息",
+      "pass": true,
+      "observed": "nameLatin = Lanny Wang（用户确认）；linkLabel = GitHub / @zhishi7u7；profileUrl = https://github.com/zhishi7u7；role / intro 取自公开仓库主题；引文取自公开 GitHub 签名；nameHan 留空"
+    },
+    {
+      "group": "可访问性",
+      "name": "语义结构：header → main(h1 + blockquote) → footer；链接指向真实 GitHub 主页并带 rel=noopener noreferrer",
+      "pass": true,
+      "observed": [
+        {
+          "id": "profile-link",
+          "href": "https://github.com/zhishi7u7",
+          "text": "GitHub / @zhishi7u7",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "id": "cta",
+          "href": "https://github.com/zhishi7u7",
+          "text": "View GitHub",
+          "target": "_blank",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    {
+      "group": "可访问性",
+      "name": "标题可读名称含中英文署名；封面有 aria-label；文档标题随配置更新",
+      "pass": true,
+      "observed": {
+        "h1": "Lanny Wang",
+        "cover": "GitHub 个人封面：Lanny Wang，AI Agent · 开源工具 · 前端实验",
+        "title": "Lanny Wang — GitHub Cover · Editorial"
+      }
+    },
+    {
+      "group": "可访问性",
+      "name": "无网络依赖：运行时只加载本地 index.html、content.js 与截图",
+      "pass": true,
+      "observed": [
+        "index.html",
+        "content.js",
+        "index.html",
+        "content.js"
+      ]
+    },
+    {
+      "group": "成图",
+      "name": "主交付 PNG 存在",
+      "pass": true,
+      "observed": "dist/github-cover-editorial.png"
+    },
+    {
+      "group": "成图",
+      "name": "主交付：PNG、1280×400、RGB",
+      "pass": true,
+      "observed": {
+        "format": "PNG",
+        "mode": "RGB",
+        "size": [
+          1280,
+          400
+        ]
+      }
+    },
+    {
+      "group": "成图",
+      "name": "主交付体积 < 1MB（README / Social Preview 均安全）",
+      "pass": true,
+      "observed": "46.3 KB（47446 bytes）"
+    },
+    {
+      "group": "成图",
+      "name": "四角与底色为 paper #f9f8f6",
+      "pass": true,
+      "observed": "TL (249, 248, 246) / BR (249, 248, 246)"
+    },
+    {
+      "group": "成图",
+      "name": "像素主色：paper 底、ink 字、graphite 辅文，无杂色",
+      "pass": true,
+      "observed": "paper 94.187% / ink 2.843% / graphite 0.0621% / 杂色 0.0%"
+    },
+    {
+      "group": "成图",
+      "name": "陈玫色面积 ≤ 一屏 2%",
+      "pass": true,
+      "observed": "纯 #816d70 像素 135 px = 0.0264%；含抗锯齿过渡包络 266 px = 0.052%（上限 2%）"
+    },
+    {
+      "group": "成图·@2x",
+      "name": "@2x：PNG、2560×800、RGB、< 1MB",
+      "pass": true,
+      "observed": {
+        "format": "PNG",
+        "mode": "RGB",
+        "size": [
+          2560,
+          800
+        ],
+        "kb": 102.8
+      }
+    },
+    {
+      "group": "成图·@2x",
+      "name": "@2x 陈玫色面积与 1x 一致（≤2%，仅抗锯齿差异）",
+      "pass": true,
+      "observed": "1x 0.052% / 2x 0.0484%"
+    },
+    {
+      "group": "成图",
+      "name": "导出模式 ?export=1：动效禁用、按钮固定为 rest 反色（成图不带悬停态）",
+      "pass": true,
+      "observed": {
+        "htmlClass": "export",
+        "btn": "0s",
+        "link": "0s",
+        "bg": "rgb(28, 28, 28)"
+      }
+    },
+    {
+      "group": "成图·Social",
+      "name": "仓库分享封面 PNG 存在",
+      "pass": true,
+      "observed": "dist/github-social-preview-editorial.png"
+    },
+    {
+      "group": "成图·Social",
+      "name": "PNG、1280×640（2:1，GitHub 官方推荐）、RGB",
+      "pass": true,
+      "observed": {
+        "format": "PNG",
+        "mode": "RGB",
+        "size": [
+          1280,
+          640
+        ]
+      }
+    },
+    {
+      "group": "成图·Social",
+      "name": "体积 < 1MB（Social Preview 上限）",
+      "pass": true,
+      "observed": "48.4 KB（49593 bytes）"
+    },
+    {
+      "group": "成图·Social",
+      "name": "底色 paper 精确、主色仅 paper / ink / graphite，无杂色",
+      "pass": true,
+      "observed": "paper 96.367% / ink 1.777% / graphite 0.0388% / 杂色 0.0%"
+    },
+    {
+      "group": "成图·Social",
+      "name": "陈玫色面积 ≤ 一屏 2%",
+      "pass": true,
+      "observed": "纯 #816d70 像素 135 px = 0.0165%；含抗锯齿包络 266 px = 0.0325%（上限 2%）"
+    },
+    {
+      "group": "成图·Social",
+      "name": "@2x：PNG、2560×1280、RGB、< 1MB",
+      "pass": true,
+      "observed": {
+        "format": "PNG",
+        "mode": "RGB",
+        "size": [
+          2560,
+          1280
+        ],
+        "kb": 107.9
+      }
+    },
+    {
+      "group": "成图·Social",
+      "name": "@2x 陈玫色面积与 1x 一致（≤2%）",
+      "pass": true,
+      "observed": "1x 0.0325% / 2x 0.0302%"
+    },
+    {
+      "group": "Social·布局",
+      "name": "尺寸切换为 1280×640，内容无溢出",
+      "pass": true,
+      "observed": "1280×640；scroll {'sw': 1280, 'sh': 640, 'cw': 1280, 'ch': 640}"
+    },
+    {
+      "group": "Social·布局",
+      "name": "全部可见元素位于 1280×640 安全区内",
+      "pass": true,
+      "observed": "越界 0 个 / 共 23 个"
+    },
+    {
+      "group": "Social·布局",
+      "name": "留白升级为 48px 四边令牌：上 48 / 下 48 / 左 48 / 右 48",
+      "pass": true,
+      "observed": "padding 48px；masthead y 48；CTA bottom 592"
+    },
+    {
+      "group": "Social·布局",
+      "name": "Hero 仍为 45 / 55、栏距 48px，主区与页脚留白充足不重叠",
+      "pass": true,
+      "observed": "左 511.2 (45.00%) / gap 48.0 / 右 624.8 (55.00%)；hero 高 422.81px，垂直居中"
+    },
+    {
+      "group": "Social·令牌",
+      "name": "版式令牌与主封面一致：72px Georgia 标题、36px 斜体引文、12px 标签",
+      "pass": true,
+      "observed": "display Georgia 72px / quote 36px italic padding 32px 24px / btn padding 16px 32px"
+    },
+    {
+      "group": "Social·令牌",
+      "name": "四色 / 直角 / 无阴影 / 无渐变 / 陈玫仅引号 全部保持",
+      "pass": true,
+      "observed": "颜色四色；radius 0px；shadow/textShadow/bgImage/filter 均无；mauve 仅两枚引号"
+    },
+    {
+      "group": "Social·响应式",
+      "name": "390px 窄屏：整幅等比缩放至 390×195，无横向滚动",
+      "pass": true,
+      "observed": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 195,
+        "stageH": 195,
+        "docW": 390
+      }
+    }
+  ]
+}
