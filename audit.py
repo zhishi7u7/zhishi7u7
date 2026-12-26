@@ -88,6 +88,18 @@ check("源码", "没有远程样式 / 脚本 / 图片 / 字体依赖",
 check("源码", "场景为独立 Canvas 脚本，尺寸为 320×100 / 320×160 低分辨率像素画布",
       all(x in scene_src for x in ['getContext("2d")', "var W = 320", "var H = social ? 160 : 100", "imageSmoothingEnabled = false"]),
       {"scene.js": f"{len(scene_src):,} chars", "render.sh": bool(render_src)})
+row_group = re.search(
+    r"ctx\.save\(\);\s*ctx\.translate\(0, ROW_DROP\);(.*?)ctx\.restore\(\);\s*ctx\.restore\(\);",
+    scene_src, re.S)
+foreground_calls = [
+    "drawLeftPines()", "drawWindmill()", "drawSilo()", "drawBarn()", "drawOak()",
+    "drawHouse()", "drawMailAndPinwheel()", "drawField()", "drawScarecrow()",
+    "drawRobot()", "drawYardLife()", "drawPond()", "drawDetails()",
+]
+check("源码", "农舍与农场前景整排共用 ROW_DROP 下沉 2 个像素格（8px @1280），天空 / 远山 / 丘陵保持原位",
+      re.search(r"var ROW_DROP = 2;", scene_src) is not None and row_group is not None
+      and all(call in row_group.group(1) for call in foreground_calls),
+      {"ROW_DROP": 2, "pixelShiftAt1280": 8, "groupedCalls": foreground_calls})
 check("源码", "文案集中在 content.js，包含预期的全部字段",
       all(re.search(rf"\b{re.escape(k)}\s*:", content_src) for k in REQUIRED_FIELDS),
       REQUIRED_FIELDS)
@@ -370,13 +382,16 @@ def runtime_header_checks(tag: str, d: dict, social: bool) -> None:
           {"titleCenterError": round(d["titleCenterError"], 3), "plaqueCenterError": round(d["plaqueCenterError"], 3)})
     gap_k = d["title"]["y"] - d["kicker"]["bottom"]
     gap_p = d["plaque"]["y"] - d["title"]["bottom"]
-    check(tag, "自上而下留白节奏：小标题 → 大标题 → 简介牌，无重叠",
-          gap_k >= 6 and gap_p >= 6 and inside(d["kicker"], d["cover"]) and inside(d["title"], d["cover"]) and inside(d["plaque"], d["cover"]),
-          {"kicker→title": round(gap_k, 2), "title→plaque": round(gap_p, 2),
+    expected_gap = 20 if social else 16
+    check(tag, f"自上而下留白：小标题 → 大标题 → 简介牌无重叠，标题与简介牌之间留出 {expected_gap}px 空隙",
+          gap_k >= 6 and abs(gap_p - expected_gap) < 0.5
+          and inside(d["kicker"], d["cover"]) and inside(d["title"], d["cover"]) and inside(d["plaque"], d["cover"]),
+          {"kicker→title": round(gap_k, 2), "title→plaque": round(gap_p, 2), "expectedTitleToPlaque": expected_gap,
            "kicker": d["kicker"], "title": d["title"], "plaque": d["plaque"]})
-    check(tag, "简介牌位于农场画面上方，不遮挡主体建筑",
-          d["plaque"]["bottom"] <= (290 if social else 200),
-          {"plaqueBottom": round(d["plaque"]["bottom"], 1), "limit": 290 if social else 200})
+    plaque_limit = 290 if social else 204
+    check(tag, "简介牌留在农场上半区，下方给整体下沉后的前景保留空间",
+          d["plaque"]["bottom"] <= plaque_limit,
+          {"plaqueBottom": round(d["plaque"]["bottom"], 1), "limit": plaque_limit})
     if social:
         check(tag, "社交预览（1280×640）启用 cover--social 加长布局，底部同样只有窄木边",
               d["socialClass"] and not d["hasHud"],
@@ -561,7 +576,7 @@ if "github-cover-pixel.png" in png_stats:
     # 采样：左上天空；简介牌中心；木边上方草甸；底部 12px 木边的上沿 / 主体 / 暗线
     im = Image.open(DIST / "github-cover-pixel.png").convert("RGB")
     sky_px = im.getpixel((10, 10))
-    plaque_mode = Counter(im.crop((530, 128, 750, 188)).getdata()).most_common(1)[0][0]
+    plaque_mode = Counter(im.crop((530, 140, 750, 190)).getdata()).most_common(1)[0][0]
     meadow_mode = Counter(im.crop((0, 360, 1280, 388)).getdata()).most_common(1)[0][0]
     trim_mode = Counter(im.crop((0, 388, 1280, 400)).getdata()).most_common(1)[0][0]
     trim_top_px = im.getpixel((640, 388))
@@ -643,6 +658,7 @@ lines += [
     "## 设计说明",
     "",
     "- 标题与简介牌是 HTML/CSS 文本层，字体随仓库本地分发；背景农场为 320×100（社交预览 320×160）Canvas 逐像素原创绘制并铺满整张封面，最底部由 12px 无字木边收口。",
+    "- 标题与简介牌之间新增呼吸空隙：头图从 8px 放宽到 16px（社交预览从 12px 放宽到 20px）；松林、风车、筒仓、谷仓、大树、农舍、信箱与装饰风车、菜园、稻草人、机器人、家禽、池塘和细节小景统一包裹在同一 `ROW_DROP` 平移组内整体下沉 2 个像素格（1280 宽头图中为 8px），天空、云鸟、远山与丘陵保持原位。",
     "- 画面元素：暖阳、层叠远山、松林、农舍与烟囱、苹果树、长凳与橘猫、母鸡、邮箱、彩色风车、盆景、谷仓、筒仓、荷兰风车、菜园（向日葵、玉米、圆白菜、胡萝卜、南瓜、草莓、西瓜）、稻草人与蓝鸟、浇水的小机器人、池塘、荷叶、芦苇与小鸭、蝴蝶与小花。",
     "- 社交预览加长天空另加热气球、风筝、飞鸟与云朵；封面已移除底部 HUD 横条（GitHub / 签名 / View Projects 按钮），仅在底边保留一条 12px 高、无任何文字的棕色窄木边（2px 暖棕高光上沿 + 8px 木色主体 + 2px 深褐暗线，`div.trim` 空元素且 `aria-hidden`），其余农场草甸自然延伸到木边上方；HTML 保留响应式缩放。",
     "- 「最近在做的项目」改为像素任务板：`projects.html` 复用农场封面色板与两款本地像素字体，导出深木挂牌标题、三张可点击的羊皮纸任务卡（SalesPilot / self-evolving-agent / reimburseguard-agent，各配原创 16×16 图标：增长柱状图 / 头顶嫩芽的机器人 / 带对勾的盾牌）与金色「更多项目 → 我的仓库列表」按钮；透明 RGBA、0 圆角、全硬偏移阴影。",

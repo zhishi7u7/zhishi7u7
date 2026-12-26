@@ -16,6 +16,7 @@
   var W = 320;
   var H = social ? 160 : 100;
   var DY = social ? 58 : 0;
+  var ROW_DROP = 2; // 房屋与农场前景整排下沉 2 个像素格（1280 宽头图中为 8px）
   var G = 85; // 地面基准行（头图）
 
   canvas.width = W;
@@ -1510,6 +1511,11 @@
     hill(74, 3, 128, 12, "#5a9845", "#79b556", "#46813d", 3);
 
     // 左侧松林
+    // 从松林、风车、谷仓到农舍、菜园、稻草人、池塘与小景整排同步下移，
+    // 让简介牌下方留出更舒展的呼吸空间；远山、丘陵和天空保持原位。
+    ctx.save();
+    ctx.translate(0, ROW_DROP);
+
     drawLeftPines();
 
     // 右侧风车、筒仓、谷仓
@@ -1536,6 +1542,7 @@
     // 草丛、小花、蝴蝶
     drawDetails();
 
+    ctx.restore();
     ctx.restore();
   }
 

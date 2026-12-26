@@ -1,9 +1,9 @@
 {
   "project": "青山农场 · 像素风 GitHub 封面",
-  "generated_at": "2026-12-26 18:46 CST",
+  "generated_at": "2026-12-26 20:46 CST",
   "summary": {
-    "total": 81,
-    "passed": 81,
+    "total": 82,
+    "passed": 82,
     "failed": 0
   },
   "png_stats": {
@@ -13,7 +13,7 @@
         400
       ],
       "mode": "RGB",
-      "bytes": 28948,
+      "bytes": 29090,
       "colors": 737
     },
     "github-cover-pixel@2x.png": {
@@ -22,7 +22,7 @@
         800
       ],
       "mode": "RGB",
-      "bytes": 42724,
+      "bytes": 42918,
       "colors": 786
     },
     "github-social-preview-pixel.png": {
@@ -31,7 +31,7 @@
         640
       ],
       "mode": "RGB",
-      "bytes": 33549,
+      "bytes": 33724,
       "colors": 774
     },
     "github-social-preview-pixel@2x.png": {
@@ -40,7 +40,7 @@
         1280
       ],
       "mode": "RGB",
-      "bytes": 50960,
+      "bytes": 51171,
       "colors": 813
     },
     "projects-title.png": {
@@ -172,8 +172,32 @@
       "name": "场景为独立 Canvas 脚本，尺寸为 320×100 / 320×160 低分辨率像素画布",
       "pass": true,
       "observed": {
-        "scene.js": "45,402 chars",
+        "scene.js": "45,606 chars",
         "render.sh": true
+      }
+    },
+    {
+      "group": "源码",
+      "name": "农舍与农场前景整排共用 ROW_DROP 下沉 2 个像素格（8px @1280），天空 / 远山 / 丘陵保持原位",
+      "pass": true,
+      "observed": {
+        "ROW_DROP": 2,
+        "pixelShiftAt1280": 8,
+        "groupedCalls": [
+          "drawLeftPines()",
+          "drawWindmill()",
+          "drawSilo()",
+          "drawBarn()",
+          "drawOak()",
+          "drawHouse()",
+          "drawMailAndPinwheel()",
+          "drawField()",
+          "drawScarecrow()",
+          "drawRobot()",
+          "drawYardLife()",
+          "drawPond()",
+          "drawDetails()"
+        ]
       }
     },
     {
@@ -540,11 +564,12 @@
     },
     {
       "group": "头图",
-      "name": "自上而下留白节奏：小标题 → 大标题 → 简介牌，无重叠",
+      "name": "自上而下留白：小标题 → 大标题 → 简介牌无重叠，标题与简介牌之间留出 16px 空隙",
       "pass": true,
       "observed": {
         "kicker→title": 10,
-        "title→plaque": 8.0,
+        "title→plaque": 16.0,
+        "expectedTitleToPlaque": 16,
         "kicker": {
           "x": 566.390625,
           "y": 8,
@@ -563,21 +588,21 @@
         },
         "plaque": {
           "x": 406.375,
-          "y": 121.3125,
+          "y": 129.3125,
           "w": 467.234375,
           "h": 71,
           "right": 873.609375,
-          "bottom": 192.3125
+          "bottom": 200.3125
         }
       }
     },
     {
       "group": "头图",
-      "name": "简介牌位于农场画面上方，不遮挡主体建筑",
+      "name": "简介牌留在农场上半区，下方给整体下沉后的前景保留空间",
       "pass": true,
       "observed": {
-        "plaqueBottom": 192.3,
-        "limit": 200
+        "plaqueBottom": 200.3,
+        "limit": 204
       }
     },
     {
@@ -792,11 +817,12 @@
     },
     {
       "group": "社交预览",
-      "name": "自上而下留白节奏：小标题 → 大标题 → 简介牌，无重叠",
+      "name": "自上而下留白：小标题 → 大标题 → 简介牌无重叠，标题与简介牌之间留出 20px 空隙",
       "pass": true,
       "observed": {
         "kicker→title": 12,
-        "title→plaque": 12.0,
+        "title→plaque": 20.0,
+        "expectedTitleToPlaque": 20,
         "kicker": {
           "x": 551.671875,
           "y": 28,
@@ -815,20 +841,20 @@
         },
         "plaque": {
           "x": 353.140625,
-          "y": 166.46875,
+          "y": 174.46875,
           "w": 573.71875,
           "h": 93,
           "right": 926.859375,
-          "bottom": 259.46875
+          "bottom": 267.46875
         }
       }
     },
     {
       "group": "社交预览",
-      "name": "简介牌位于农场画面上方，不遮挡主体建筑",
+      "name": "简介牌留在农场上半区，下方给整体下沉后的前景保留空间",
       "pass": true,
       "observed": {
-        "plaqueBottom": 259.5,
+        "plaqueBottom": 267.5,
         "limit": 290
       }
     },
@@ -904,7 +930,7 @@
     },
     {
       "group": "导出 PNG",
-      "name": "github-cover-pixel.png：1280×400 RGB，体积 28.3KB，737 色",
+      "name": "github-cover-pixel.png：1280×400 RGB，体积 28.4KB，737 色",
       "pass": true,
       "observed": {
         "size": [
@@ -912,13 +938,13 @@
           400
         ],
         "mode": "RGB",
-        "bytes": 28948,
+        "bytes": 29090,
         "colors": 737
       }
     },
     {
       "group": "导出 PNG",
-      "name": "github-cover-pixel@2x.png：2560×800 RGB，体积 41.7KB，786 色",
+      "name": "github-cover-pixel@2x.png：2560×800 RGB，体积 41.9KB，786 色",
       "pass": true,
       "observed": {
         "size": [
@@ -926,13 +952,13 @@
           800
         ],
         "mode": "RGB",
-        "bytes": 42724,
+        "bytes": 42918,
         "colors": 786
       }
     },
     {
       "group": "导出 PNG",
-      "name": "github-social-preview-pixel.png：1280×640 RGB，体积 32.8KB，774 色",
+      "name": "github-social-preview-pixel.png：1280×640 RGB，体积 32.9KB，774 色",
       "pass": true,
       "observed": {
         "size": [
@@ -940,13 +966,13 @@
           640
         ],
         "mode": "RGB",
-        "bytes": 33549,
+        "bytes": 33724,
         "colors": 774
       }
     },
     {
       "group": "导出 PNG",
-      "name": "github-social-preview-pixel@2x.png：2560×1280 RGB，体积 49.8KB，813 色",
+      "name": "github-social-preview-pixel@2x.png：2560×1280 RGB，体积 50.0KB，813 色",
       "pass": true,
       "observed": {
         "size": [
@@ -954,7 +980,7 @@
           1280
         ],
         "mode": "RGB",
-        "bytes": 50960,
+        "bytes": 51171,
         "colors": 813
       }
     },
@@ -1256,8 +1282,8 @@
           "墨色描边": 7624,
           "暖阳": 864,
           "暖光窗": 1184,
-          "中层草绿": 6256,
-          "底部草甸": 50416,
+          "中层草绿": 7200,
+          "底部草甸": 42928,
           "木边主体": 10240,
           "木边上沿": 2560,
           "木边暗线": 2560
