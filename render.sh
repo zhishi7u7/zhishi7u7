@@ -4,10 +4,10 @@
 # 用法：bash render.sh
 # 依赖：本机已安装 Google Chrome（或设置 CHROME_BIN）、python3。
 # 输出：
-#   dist/github-cover-editorial.png          1280 × 400  （@1x，个人主页头图）
-#   dist/github-cover-editorial@2x.png       2560 × 800  （@2x，高分屏）
-#   dist/github-social-preview-editorial.png   1280 × 640  （仓库分享封面）
-#   dist/github-social-preview-editorial@2x.png 2560 × 1280
+#   dist/github-cover-pixel.png             1280 × 400  （@1x，个人主页头图）
+#   dist/github-cover-pixel@2x.png          2560 × 800  （@2x，高分屏）
+#   dist/github-social-preview-pixel.png    1280 × 640  （仓库分享封面）
+#   dist/github-social-preview-pixel@2x.png 2560 × 1280
 # ------------------------------------------------------------
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -35,15 +35,15 @@ shot() {
   if [[ "$variant" == "social" ]]; then url="${URL}&size=social"; fi
   "$CHROME_BIN" --headless=new --disable-gpu --hide-scrollbars \
     --force-color-profile=srgb --force-device-scale-factor="$scale" \
-    --window-size="1280,$height" --virtual-time-budget=2000 \
+    --window-size="1280,$height" --virtual-time-budget=4000 \
     --screenshot="$PWD/$out" "$url" >/dev/null 2>&1
 }
 
-shot 1 400 "dist/github-cover-editorial.png" header
-shot 2 400 "dist/github-cover-editorial@2x.png" header
-shot 1 640 "dist/github-social-preview-editorial.png" social
-shot 2 640 "dist/github-social-preview-editorial@2x.png" social
+shot 1 400 "dist/github-cover-pixel.png" header
+shot 2 400 "dist/github-cover-pixel@2x.png" header
+shot 1 640 "dist/github-social-preview-pixel.png" social
+shot 2 640 "dist/github-social-preview-pixel@2x.png" social
 
 echo "已导出："
-ls -lh dist/github-cover-editorial.png dist/github-cover-editorial@2x.png \
-       dist/github-social-preview-editorial.png dist/github-social-preview-editorial@2x.png
+ls -lh dist/github-cover-pixel.png dist/github-cover-pixel@2x.png \
+       dist/github-social-preview-pixel.png dist/github-social-preview-pixel@2x.png

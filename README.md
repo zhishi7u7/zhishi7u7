@@ -1,16 +1,10 @@
 <p align="center">
-  <img src="dist/github-cover-editorial@2x.png" alt="Lanny Wang — AI Agent、开源工具与前端实验。人生何处不青山。" width="100%">
+  <img src="dist/github-cover-pixel@2x.png" alt="Lanny Wang — AI Agent、开源工具与前端实验。人生何处不青山。" width="100%">
 </p>
 
 ## 你好，我是 Lanny Wang
 
 构建 AI Agent 与开源工具，也做一些前端实验。这里是我的 GitHub 主页，也是我用开源方式整理作品与思考的入口。
-
-<p align="center">
-  <img src="output/bonsai-growth.gif" width="384" alt="由我的 GitHub 贡献记录长成的像素盆景">
-  <br>
-  <sub>我的 GitHub 贡献热力图，长成了这棵像素盆景 · <a href="https://github.com/egorthinks/git-bonsai">git-bonsai</a></sub>
-</p>
 
 ### 最近在做的项目
 
@@ -25,3 +19,9 @@
 更多项目可以直接在 [我的仓库列表](https://github.com/zhishi7u7?tab=repositories) 查看。
 
 <p align="center"><sub>人生何处不青山。</sub></p>
+
+<p align="center">
+  <img src="output/bonsai-growth.gif" width="384" alt="由我的 GitHub 贡献记录长成的像素盆景">
+  <br>
+  <sub>我的 GitHub 贡献热力图，长成了这棵像素盆景 · <a href="https://github.com/egorthinks/git-bonsai">git-bonsai</a></sub>
+</p>

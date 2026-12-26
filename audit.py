@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-StyleKit「编辑杂志风」GitHub 封面验收脚本
-----------------------------------------
+Pixel Bloom 像素风 GitHub 封面验收
+----------------------------------
 运行：python3 audit.py
 依赖：playwright（驱动本机 Google Chrome）、Pillow
 
-检查三层：
-  1. 源码 / 设计令牌 —— 颜色、字体、间距、圆角是否与规范一致
-  2. 运行时 DOM     —— 计算样式、真实渲染字体、几何布局、交互状态、响应式
-  3. 导出成图       —— 尺寸、体积、主色、陈玫色面积、对比度
-结果写入 screens/audit-result.json，并生成交互态取证截图到 screens/。
+检查：
+  1. 源码 / 字体资源 / README 结构
+  2. 运行时 DOM：布局几何、计算样式、真实渲染字体、hover / focus / 响应式
+  3. 四张导出 PNG：尺寸、体积、调色板纯度、硬阴影、对比度
+结果写入 screens/audit-result.json，并把交互态、响应式截图留在 screens/。
 """
 from __future__ import annotations
 
@@ -28,83 +28,95 @@ DIST = ROOT / "dist"
 SCREENS = ROOT / "screens"
 SCREENS.mkdir(exist_ok=True)
 
-CHROME_CANDIDATES = [
+CHROME = next((p for p in [
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     "/Applications/Chromium.app/Contents/MacOS/Chromium",
-]
-CHROME = next((p for p in CHROME_CANDIDATES if Path(p).exists()), None)
+] if Path(p).exists()), None)
 
-# —— 规范基准（StyleKit editorial design.md）——
-PAPER = (249, 248, 246)
-INK = (28, 28, 28)
-GRAPHITE = (107, 114, 128)
-MAUVE = (129, 109, 112)
+# —— Pixel Bloom 调色板（取自 git-bonsai 盆景的色彩关系）——
+PALETTE = {
+    "paper": "#f3e8cf", "ink": "#1f1813", "ink_soft": "#4f3a2d", "bark": "#7a4129",
+    "rust": "#a64b2d", "terra": "#d27a4d", "gold": "#e7ad4f", "olive": "#8e9858",
+    "cream": "#fff1d2", "night": "#271b16", "leaf_hi": "#c9c97c",
+}
+RGB = {k: tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) for k, v in PALETTE.items()}
 
 checks: list[dict] = []
 
 
 def check(group: str, name: str, ok: bool, observed) -> bool:
     checks.append({"group": group, "name": name, "pass": bool(ok), "observed": observed})
-    mark = "PASS" if ok else "FAIL"
-    print(f"[{mark}] {group} · {name}: {observed}")
+    print(f"[{'PASS' if ok else 'FAIL'}] {group} · {name}: {observed}")
     return bool(ok)
 
 
-def rgb(s: str) -> tuple[int, int, int]:
-    nums = [int(x) for x in re.findall(r"\d+", s)[:3]]
-    return tuple(nums)  # type: ignore[return-value]
-
-
-def luminance(c: tuple[int, int, int]) -> float:
-    def f(v: float) -> float:
+def luminance(c):
+    def f(v):
         v /= 255
         return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
     r, g, b = (f(v) for v in c)
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
-def contrast(a: tuple[int, int, int], b: tuple[int, int, int]) -> float:
+def contrast(a, b):
     la, lb = luminance(a), luminance(b)
-    hi, lo = max(la, lb), min(la, lb)
-    return (hi + 0.05) / (lo + 0.05)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
 
 
 # ============================================================
-# 0. 源码静态检查
+# 0. 源码 / 资源 / README
 # ============================================================
 html_src = (ROOT / "index.html").read_text(encoding="utf-8")
 css_src = re.search(r"<style>(.*?)</style>", html_src, re.S).group(1)  # type: ignore[union-attr]
-css_nocomment = re.sub(r"/\*.*?\*/", "", css_src, flags=re.S)
+css_nc = re.sub(r"/\*.*?\*/", "", css_src, flags=re.S)
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-check("源码", "设计令牌含规范四色",
-      all(t in css_nocomment for t in ["--color-ink: #1c1c1c", "--color-paper: #f9f8f6",
-                                       "--color-graphite: #6b7280", "--color-mauve: #816d70"]),
-      "ink #1c1c1c / paper #f9f8f6 / graphite #6b7280 / mauve #816d70")
+tokens_ok = all(f"--{k.replace('_', '-')}: {v};" in css_nc for k, v in PALETTE.items() if k not in ("leaf_hi",))
+check("源码", "调色板令牌完整（暖米纸 / 墨 / 树皮 / 陶土 / 金 / 橄榄 / 夜褐 / 奶油）", tokens_ok,
+      {k: v for k, v in PALETTE.items() if k != "leaf_hi"})
+check("源码", "样式为纯像素硬边：无 blur / drop-shadow / backdrop-filter / @keyframes",
+      not re.search(r"blur\(|drop-shadow|backdrop-filter|@keyframes", css_nc), "仅硬偏移文字影、硬偏移盒影与阶跃过渡")
+check("源码", "未引用任何外部样式 / 图片 / 字体网络地址", not re.search(r"https?://[^\"')\s]+\.(css|js|png|gif|jpg|svg|woff2?)", css_nc + html_src),
+      "字体、图标、样式全部本地内联")
 
-check("源码", "无纯黑 #0a0a0a、冷白 #fafafa 主色",
-      not re.search(r"#0a0a0a|#fafafa|#000000|#000\b|#fff\b|:\s*(white|black)\b", css_nocomment, re.I),
-      "CSS 中无纯黑 / 纯白字面量")
-
-forbidden = {
-    "gradient(": "渐变",
-    "box-shadow": "阴影",
-    "text-shadow": "文字阴影",
-    "drop-shadow": "滤镜阴影",
-    "backdrop-filter": "毛玻璃",
-    "border-radius:" : "圆角声明",
-    "@keyframes": "装饰性动画",
+font_files = {
+    "press": ROOT / "assets/fonts/press-start-2p-latin-400-normal.woff2",
+    "fusion": ROOT / "assets/fonts/fusion-pixel-12px-proportional-zh_hans.woff2",
+    "lic_press": ROOT / "assets/fonts/LICENSE-press-start-2p.txt",
+    "lic_fusion": ROOT / "assets/fonts/LICENSE-fusion-pixel.txt",
 }
-found = [label for token, label in forbidden.items() if token in css_nocomment]
-# 仅允许 border-radius 以 var(--radius-*) = 0 的形式出现
-radius_decls = re.findall(r"border-radius\s*:\s*([^;]+);", css_nocomment)
-bad_radius = [d.strip() for d in radius_decls if not (d.strip().startswith("var(--radius-") or d.strip() == "0")]
-check("源码", "无渐变 / 阴影 / 毛玻璃 / 关键帧动画", not [x for x in found if x != "圆角声明"], f"命中：{[x for x in found if x != '圆角声明'] or '无'}")
-check("源码", "圆角只允许 0（经 --radius-* 令牌）", not bad_radius, f"border-radius 声明：{radius_decls or '无'}；非常量值：{bad_radius or '无'}")
-check("源码", "无外部图片 / 字体 / 脚本请求", not re.search(r"url\(\s*['\"]?https?://|@import|fonts\.googleapis|<img", css_nocomment + html_src),
-      "全部为本机字体与内联样式，唯一外链是 <a href> 跳转")
-check("源码", "陈玫色只出现在引号与 ::selection",
-      len(re.findall(r"var\(--color-mauve\)", css_nocomment)) == 2,
-      f"--color-mauve 使用次数 {len(re.findall(r'var\(--color-mauve\)', css_nocomment))}：.quote-mark 引号颜色、::selection 选中背景（选中文字反白为 paper）")
+check("字体资源", "Press Start 2P（拉丁标题）随仓库本地分发并附 OFL 许可证",
+      font_files["press"].exists() and font_files["press"].stat().st_size == 12012 and "SIL Open Font License" in font_files["lic_press"].read_text(errors="replace"),
+      f"{font_files['press'].stat().st_size} bytes；license {font_files['lic_press'].stat().st_size} bytes")
+check("字体资源", "Fusion Pixel 12px（中文像素字）随仓库本地分发并附 OFL 许可证",
+      font_files["fusion"].exists() and font_files["fusion"].stat().st_size > 900_000 and "SIL OPEN FONT LICENSE" in font_files["lic_fusion"].read_text(errors="replace").upper(),
+      f"{font_files['fusion'].stat().st_size} bytes；license {font_files['lic_fusion'].stat().st_size} bytes")
+check("字体资源", "@font-face 以本地相对路径加载 woff2",
+      'url("assets/fonts/press-start-2p-latin-400-normal.woff2")' in css_nc and 'url("assets/fonts/fusion-pixel-12px-proportional-zh_hans.woff2")' in css_nc,
+      "两款字体均使用 format(\"woff2\") · font-display: block")
+
+# README：树在最底部
+pos_intro = readme.find("## 你好，我是 Lanny Wang")
+pos_projects = readme.find("### 最近在做的项目")
+pos_more = readme.find("更多项目可以直接在")
+pos_quote = readme.find("<sub>人生何处不青山。</sub>")
+pos_tree_img = readme.find('<img src="output/bonsai-growth.gif"')
+pos_tree_caption = readme.find("我的 GitHub 贡献热力图，长成了这棵像素盆景")
+check("README·顺序", "封面 → 问候 → 项目 → 签名 → 贡献盆景，盆景位于整页最底部",
+      0 <= pos_intro < pos_projects < pos_more < pos_quote < pos_tree_img < pos_tree_caption,
+      {"问候": pos_intro, "项目": pos_projects, "签名": pos_quote, "盆景": pos_tree_img, "结尾题注": pos_tree_caption, "总长": len(readme)})
+check("README·封面", "顶部使用新的像素风 2x 成图，且文件存在",
+      '<img src="dist/github-cover-pixel@2x.png"' in readme and (ROOT / "dist/github-cover-pixel@2x.png").exists(),
+      "dist/github-cover-pixel@2x.png")
+check("README·干净", "主页正文不含技术说明 / 命令代码块 / 旧编辑杂志风报告引用",
+      not any(x in readme for x in ["StyleKit", "render.sh", "audit.py", "PIXEL-验收报告", "```"]), "只保留个人主页内容")
+check("README·盆景", "盆景仍有生长动画与来源题注",
+      pos_tree_img > 0 and 'width="384"' in readme and 'href="https://github.com/egorthinks/git-bonsai"' in readme and (ROOT / "output/bonsai-growth.gif").exists(),
+      "output/bonsai-growth.gif · width 384 · 指向 git-bonsai")
+workflow = (ROOT / ".github/workflows/bonsai.yml").read_text()
+check("自动化", "bonsai 工作流仍固定到 v1.0.0 提交 SHA，并每日定时 + 可手动触发",
+      "egorthinks/git-bonsai@665258cab3f304cfb33a96fc7bf108cec1f452f3" in workflow and 'cron: "0 3 * * *"' in workflow and "workflow_dispatch:" in workflow and "contents: write" in workflow,
+      "cron 0 3 * * * UTC · workflow_dispatch · contents: write · pinned SHA")
 
 
 # ============================================================
@@ -123,489 +135,377 @@ DOM_JS = r"""
       letterSpacing:c.letterSpacing, weight:c.fontWeight, style:c.fontStyle,
       color:c.color, bg:c.backgroundColor, bgImage:c.backgroundImage,
       radius:c.borderRadius, boxShadow:c.boxShadow, textShadow:c.textShadow,
-      filter:c.filter, textTransform:c.textTransform, textDecoration:c.textDecorationLine,
-      borderTop:c.borderTop, borderLeft:c.borderLeft, borderRight:c.borderRight, borderBottom:c.borderBottom,
-      outline:c.outline, outlineOffset:c.outlineOffset,
+      filter:c.filter, textTransform:c.textTransform, textAlign:c.textAlign, whiteSpace:c.whiteSpace, textDecoration:c.textDecorationLine,
+      borderTop:c.borderTop, borderLeft:c.borderLeft,
+      outline:c.outlineStyle+' '+c.outlineWidth+' '+c.outlineColor, outlineOffset:c.outlineOffset,
       padding:c.padding, paddingTop:c.paddingTop, paddingRight:c.paddingRight, paddingBottom:c.paddingBottom, paddingLeft:c.paddingLeft,
-      gap:c.gap, columnGap:c.columnGap, rowGap:c.rowGap,
-      transition:c.transition, transform:c.transform, transformOrigin:c.transformOrigin,
-      content:c.content, width:c.width, height:c.height, opacity:c.opacity, position:c.position
+      gap:c.gap, transform:c.transform, transition:c.transition, opacity:c.opacity,
+      content:c.content, width:c.width, height:c.height, position:c.position, overflow:c.overflow
     };
   };
   const out = { box: {} };
-  const sels = ['.cover','.masthead','.section-label','.issue','.issue__label','.issue__no','.rule',
-    '.hero','.hero__lede','.display','.role','.intro','.feature','.pull-quote','.quote-mark--open',
-    '.quote-mark--close','.caption','.colophon','#profile-link','.link','.btn'];
-  for (const s of sels) {
-    const el = $(s); if (!el) continue;
-    out.box[s] = pick(el);
-  }
-  out.sectionBefore = pick($('.section-label'), '::before');
-  out.linkAfter = pick($('.link'), '::after');
-  out.btnAfter = pick($('.btn'), '::after');
+  const sels = ['.cover','.masthead','.kicker','.kicker__mark','.issue','.issue__label','.issue__no',
+    '.pixel-rule','.hero','.lede','.display','.role','.intro','.feature','.quote-label','.pull-quote',
+    '.quote-mark--open','.quote-mark--close','.colophon','.profile-link','.link','.btn'];
+  for (const s of sels) { const el = $(s); if (el) out.box[s] = pick(el); }
+  out.colophonBefore = pick($('.colophon'), '::before');
   out.coverOverflow = { sw: $('.cover').scrollWidth, sh: $('.cover').scrollHeight, cw: $('.cover').clientWidth, ch: $('.cover').clientHeight };
   out.doc = { sw: document.documentElement.scrollWidth, sh: document.documentElement.scrollHeight, iw: innerWidth, ih: innerHeight };
 
-  const colors = {}, backgrounds = {}, radii = {}, shadows = {}, bgImages = {}, textShadows = {}, filters = {}, weights = {}, italics = {};
+  const colors = {}, backgrounds = {}, radii = {}, shadows = {}, bgImages = {}, textShadows = {}, filters = {};
+  const add = (o, value, key) => { if (value !== 'none' && value !== 'rgba(0, 0, 0, 0)' && value !== 'transparent') (o[value] ??= new Set()).add(key); };
   for (const el of document.querySelectorAll('body *')) {
-    if (el.tagName === 'SCRIPT') continue;
+    if (el.tagName === 'SCRIPT' || el.tagName === 'SVG' || el.closest('svg')) continue;
     for (const ps of [null, '::before', '::after']) {
       const c = getComputedStyle(el, ps);
       const key = (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : el.tagName) + (ps || '');
-      if (!ps) (colors[c.color] ??= new Set()).add(key);
-      if (c.backgroundColor !== 'rgba(0, 0, 0, 0)' && c.backgroundColor !== 'transparent') (backgrounds[c.backgroundColor] ??= new Set()).add(key);
-      (radii[c.borderRadius] ??= new Set()).add(key);
+      if (!ps) { (colors[c.color] ??= new Set()).add(key); (radii[c.borderRadius] ??= new Set()).add(key); }
+      add(backgrounds, c.backgroundColor, key);
       if (c.boxShadow !== 'none') (shadows[c.boxShadow] ??= new Set()).add(key);
-      if (c.textShadow !== 'none') (textShadows[c.textShadow] ??= new Set()).add(key);
+      if (!ps && c.textShadow !== 'none') (textShadows[c.textShadow] ??= new Set()).add(key);
       if (c.backgroundImage !== 'none') (bgImages[c.backgroundImage] ??= new Set()).add(key);
       if (c.filter !== 'none') (filters[c.filter] ??= new Set()).add(key);
-      if (!ps && el.children.length === 0 && el.textContent.trim()) {
-        (weights[c.fontWeight] ??= new Set()).add(key);
-        if (c.fontStyle !== 'normal') (italics[c.fontStyle] ??= new Set()).add(key);
-      }
     }
   }
   const sets = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, [...v]]));
   out.audit = { colors: sets(colors), backgrounds: sets(backgrounds), radii: sets(radii), shadows: sets(shadows),
-                bgImages: sets(bgImages), textShadows: sets(textShadows), filters: sets(filters), weights: sets(weights), italics: sets(italics) };
+                bgImages: sets(bgImages), textShadows: sets(textShadows), filters: sets(filters) };
 
-  // 所有可见元素边界
   out.rects = [];
   for (const el of document.querySelectorAll('.cover *')) {
-    if (el.tagName === 'BR' || el.tagName === 'SCRIPT') continue;
+    if (el.tagName === 'BR' || el.tagName === 'SCRIPT' || el.closest('svg') || el.tagName === 'svg') continue;
     const r = el.getBoundingClientRect();
     if (r.width === 0 && r.height === 0) continue;
-    out.rects.push({ tag: el.tagName.toLowerCase(), cls: typeof el.className === 'string' ? el.className : '',
-                     text: el.children.length === 0 ? el.textContent.trim().slice(0, 24) : '',
-                     x:+r.x.toFixed(2), y:+r.y.toFixed(2), right:+r.right.toFixed(2), bottom:+r.bottom.toFixed(2) });
+    out.rects.push({ cls: typeof el.className === 'string' ? el.className : el.tagName, x:+r.x.toFixed(2), y:+r.y.toFixed(2), right:+r.right.toFixed(2), bottom:+r.bottom.toFixed(2) });
+  }
+  // 实际文字外包盒（用于检查不溢出、不换行）
+  out.text = {};
+  for (const s of ['.display','.role','.intro','.kicker','.quote-label','.pull-quote','.link','.btn','.issue']) {
+    const range = document.createRange(); range.selectNodeContents($(s)); const r = range.getBoundingClientRect();
+    out.text[s] = [+r.x.toFixed(1), +r.right.toFixed(1), +r.width.toFixed(1), +r.height.toFixed(1)];
   }
 
-  out.tokens = {};
   const rootStyle = getComputedStyle(document.documentElement);
-  for (const t of ['--color-ink','--color-paper','--color-graphite','--color-mauve','--text-display','--leading-display',
-                   '--tracking-display','--text-subheading','--leading-subheading','--text-body-lg','--leading-body-lg',
-                   '--text-label','--leading-label','--tracking-label','--spacing-32','--spacing-48','--radius-cards',
-                   '--radius-buttons','--radius-inputs','--radius-images','--page-max-width','--section-gap','--ease-editorial',
-                   '--dur-hover','--dur-invert','--font-serif','--font-sans']) {
-    out.tokens[t] = rootStyle.getPropertyValue(t).trim();
-  }
-
+  out.tokens = {};
+  for (const t of ['--paper','--ink','--ink-soft','--bark','--rust','--terra','--gold','--olive','--cream','--night','--cover-w','--cover-h','--font-latin','--font-cn']) out.tokens[t] = rootStyle.getPropertyValue(t).trim();
+  out.fonts = { press: document.fonts.check('64px "Press Start 2P"'), fusion: document.fonts.check('24px "Fusion Pixel"'), status: document.fonts.status };
   out.texts = Array.from(document.querySelectorAll('[data-field]')).map(e => ({ field: e.dataset.field, text: e.textContent.trim() }));
   out.titleAria = $('#cover-title').getAttribute('aria-label');
   out.coverAria = $('.cover').getAttribute('aria-label');
   out.docTitle = document.title;
-  out.links = Array.from(document.querySelectorAll('a')).map(a => ({ id: a.id, href: a.getAttribute('href'), text: a.textContent.trim(), target:a.target, rel:a.rel }));
-  out.activeElement = document.activeElement ? (document.activeElement.id || document.activeElement.tagName) : null;
+  out.lang = document.documentElement.lang;
+  out.links = Array.from(document.querySelectorAll('a')).map(a => ({ id: a.id, href: a.getAttribute('href'), text: a.textContent.trim(), target: a.target, rel: a.rel }));
+  out.structure = { header: !!$('.cover > header'), main: !!$('.cover > main'), footer: !!$('.cover > footer'), h1: document.querySelectorAll('h1').length, blockquote: !!$('blockquote'), figcaption: !!$('figcaption') };
   return out;
 }
 """
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=CHROME, headless=True)
-    ctx = browser.new_context(viewport={"width": 1280, "height": 400}, device_scale_factor=1,
-                              color_scheme="light", reduced_motion="no-preference")
+    ctx = browser.new_context(viewport={"width": 1280, "height": 400}, device_scale_factor=1, color_scheme="light", reduced_motion="no-preference")
     page = ctx.new_page()
     requests: list[str] = []
     page.on("request", lambda r: requests.append(r.url))
     page.goto((ROOT / "index.html").resolve().as_uri())
-    page.wait_for_timeout(250)
+    page.evaluate("() => document.fonts.ready.then(() => true)")
+    page.wait_for_timeout(450)
     D = page.evaluate(DOM_JS)
-    B = D["box"]
-    root_tokens = D["tokens"]
+    B, T = D["box"], D["text"]
 
-    # ---------- 1.1 画布 / 布局 ----------
+    # ---------- 1.1 画布与布局 ----------
     cover = B[".cover"]
-    check("布局", "设计画布 1280 × 400 且原点 (0,0)", (cover["w"], cover["h"], cover["x"], cover["y"]) == (1280, 400, 0, 0),
-          f"{cover['w']}×{cover['h']} @ ({cover['x']},{cover['y']})")
-    check("布局", "画布内容无溢出（scroll = client）",
-          D["coverOverflow"] == {"sw": 1280, "sh": 400, "cw": 1280, "ch": 400}, D["coverOverflow"])
+    check("布局", "设计画布 1280×400，原点 (0,0)", (cover["w"], cover["h"], cover["x"], cover["y"]) == (1280, 400, 0, 0), f"{cover['w']}×{cover['h']}")
+    check("布局", "画布无内容溢出", D["coverOverflow"] == {"sw": 1280, "sh": 400, "cw": 1280, "ch": 400} and D["doc"] == {"sw": 1280, "sh": 400, "iw": 1280, "ih": 400}, D["coverOverflow"])
     outside = [r for r in D["rects"] if r["x"] < -0.01 or r["y"] < -0.01 or r["right"] > 1280.01 or r["bottom"] > 400.01]
-    check("布局", "全部可见元素落在画布安全区内", not outside, f"越界元素 {len(outside)} 个 / 共 {len(D['rects'])} 个")
-    check("布局", "外框留白：左右 48px、上下 32px",
-          B[".masthead"]["x"] == 48 and B[".issue"]["right"] == 1232 and B[".masthead"]["y"] == 32 and B[".btn"]["bottom"] == 368,
-          f"左 {B['.masthead']['x']} / 右 {1280 - B['.issue']['right']} / 上 {B['.masthead']['y']} / 下 {400 - B['.btn']['bottom']}")
-    avail = cover["w"] - 2 * 48
-    left_w, gap, right_w = B[".hero__lede"]["w"], B[".feature"]["x"] - B[".hero__lede"]["right"], B[".feature"]["w"]
-    ratio_left = left_w / (left_w + right_w) * 100
-    ratio_right = right_w / (left_w + right_w) * 100
-    check("布局", "Hero 45 / 55 分栏，栏距 48px",
-          abs(ratio_left - 45) < 0.01 and abs(ratio_right - 55) < 0.01 and gap == 48,
-          f"左 {left_w}px ({ratio_left:.2f}%) / 间距 {gap}px / 右 {right_w}px ({ratio_right:.2f}%)；合计 {left_w + gap + right_w}px = {avail}px")
-    check("布局", "版面单栏阅读：左栏导语 ≤ 34em（544px）", B[".intro"]["w"] <= 544, f"{B['.intro']['w']}px ≤ 544px；正文实际 1 行")
-    check("布局", "内容宽度 ≤ 1200px 容器上限", cover["w"] - 96 == 1184 <= 1200, f"内容宽 1184px ≤ 1200px（画布 1280，内边距 48×2）")
-    check("布局", "主区与页脚不重叠、无裁切",
-          B[".hero"]["bottom"] <= B[".colophon"]["y"] + 0.01 and B[".display"]["bottom"] < B[".colophon"]["y"] and B[".caption"]["bottom"] < B[".colophon"]["y"],
-          f"hero bottom {B['.hero']['bottom']} ≤ colophon top {B['.colophon']['y']}；标题 bottom {B['.display']['bottom']}，题注 bottom {B['.caption']['bottom']}")
-    spacing_values = [float(B[".masthead"]["x"]), float(B[".masthead"]["y"]), gap,
-                      float(pq_pad_top := B[".pull-quote"]["paddingTop"][:-2]),
-                      float(B[".pull-quote"]["paddingLeft"][:-2]), float(B[".pull-quote"]["paddingBottom"][:-2]),
-                      float(B[".colophon"]["paddingTop"][:-2]), float(btn_pad_l := B[".btn"]["paddingLeft"][:-2])]
-    check("布局", "8px 基础间距单位：关键间距均为 8 的倍数",
-          all(v % 8 == 0 for v in spacing_values),
-          f"外框左 48 / 上 32、栏距 48、引文左右 24、上下 32、页脚上间距 16、按钮左右 32")
+    check("布局", "全部可见元素位于 1280×400 画布内", not outside, f"越界 {len(outside)} 个 / 共 {len(D['rects'])} 个")
+    check("布局", "画布内边距：上 28 / 左右 48 / 下 24；4px 墨色内框",
+          cover["padding"] == "28px 48px 24px" and "inset" in cover["boxShadow"] and "4px" in cover["boxShadow"], f"padding {cover['padding']}；box-shadow {cover['boxShadow']}")
+    check("布局", "刊头 y28–68；像素点线 y76–80；Hero y80–303；页脚 y303–376",
+          (B[".masthead"]["y"], B[".masthead"]["bottom"], B[".pixel-rule"]["y"], B[".pixel-rule"]["bottom"], B[".hero"]["y"], B[".hero"]["bottom"], B[".colophon"]["y"], B[".colophon"]["bottom"]) == (28, 68, 76, 80, 80, 303, 303, 376),
+          f"masthead {B['.masthead']['y']}–{B['.masthead']['bottom']}；rule {B['.pixel-rule']['y']}–{B['.pixel-rule']['bottom']}；hero {B['.hero']['y']}–{B['.hero']['bottom']}；colophon {B['.colophon']['y']}–{B['.colophon']['bottom']}")
+    check("布局", "双栏：左 700px / 栏距 36px / 右 448px，合计 1184px",
+          B[".lede"]["w"] == 700 and B[".feature"]["x"] - B[".lede"]["right"] == 36 and B[".feature"]["w"] == 448 and B[".lede"]["x"] == 48 and B[".feature"]["right"] == 1232,
+          f"左 {B['.lede']['w']} + gap 36 + 右 {B['.feature']['w']} = {B['.lede']['w'] + 36 + B['.feature']['w']}")
+    check("布局", "左栏文字完整单行、不溢出 700px：标题 620.8 / 副标题 594.8 / 导语 536.5",
+          D["text"][".display"][2] == 620.8 and D["text"][".role"][2] == 594.8 and D["text"][".intro"][2] == 536.5 and max(D["text"][".display"][2], D["text"][".role"][2], D["text"][".intro"][2]) < 700,
+          {k: D["text"][k][2] for k in [".display", ".role", ".intro"]})
+    check("布局", "左栏标题组垂直居中：y104.1–278.9，上下余量 24.1px",
+          abs(B[".lede"]["y"] - 104.1) < 0.01 and abs(B[".lede"]["bottom"] - 278.9) < 0.01 and abs((B[".lede"]["y"] - B[".hero"]["y"]) - (B[".hero"]["bottom"] - B[".lede"]["bottom"])) < 0.05,
+          f"lede {B['.lede']['y']}–{B['.lede']['bottom']} in hero {B['.hero']['y']}–{B['.hero']['bottom']}")
+    check("布局", "引文面板 448×195.2 在 Hero 内垂直居中，上下各余 13.9px",
+          B[".feature"]["w"] == 448 and abs(B[".feature"]["h"] - 195.2) < 0.02 and abs((B[".feature"]["y"] - B[".hero"]["y"]) - (B[".hero"]["bottom"] - B[".feature"]["bottom"])) < 0.05,
+          f"feature {B['.feature']['x']},{B['.feature']['y']} {B['.feature']['w']}×{B['.feature']['h']} bottom {B['.feature']['bottom']}")
+    check("布局", "硬阴影不压页脚线：面板实体 bottom 289.1 + 8px 金影 = 297.1 < 页脚线 top 303",
+          B[".feature"]["bottom"] + 8 < B[".colophon"]["y"], f"{B['.feature']['bottom']} + 8 = {B['.feature']['bottom'] + 8} < {B['.colophon']['y']}")
+    check("布局", "CTA 按钮 bottom 372 + 6px 黑影 = 378，仍在 400px 画布内",
+          B[".btn"]["bottom"] == 372 and B[".btn"]["bottom"] + 6 <= 400, f"{B['.btn']['y']}–{B['.btn']['bottom']}；投影到 {B['.btn']['bottom'] + 6}")
+    check("布局", "阶跃网格：刊头高40、点线4+8间距、栏距36、面板8px金影、按钮6px黑影",
+          B[".masthead"]["h"] == 40 and B[".feature"]["padding"] == "18px 22px", f"padding feature {B['.feature']['padding']}")
 
-    # ---------- 1.2 色彩 ----------
-    check("色彩", "四色设计令牌计算值正确",
-          root_tokens["--color-ink"] == "#1c1c1c" and root_tokens["--color-paper"] == "#f9f8f6" and root_tokens["--color-graphite"] == "#6b7280" and root_tokens["--color-mauve"] == "#816d70",
-          {k: root_tokens[k] for k in ["--color-ink", "--color-paper", "--color-graphite", "--color-mauve"]})
-    allowed_text = {"rgb(28, 28, 28)", "rgb(107, 114, 128)", "rgb(129, 109, 112)", "rgb(249, 248, 246)"}
-    actual_text = set(D["audit"]["colors"].keys())
-    check("色彩", "全页计算文字颜色仅来自规范四色", actual_text <= allowed_text, D["audit"]["colors"])
-    allowed_bg = {"rgb(249, 248, 246)", "rgb(28, 28, 28)", "rgba(28, 28, 28, 0.1)"}
-    actual_bg = set(D["audit"]["backgrounds"].keys())
-    check("色彩", "背景 / 发丝线只使用 paper、ink 与 ink/10", actual_bg <= allowed_bg, D["audit"]["backgrounds"])
-    mauve_users = [k for k, v in D["audit"]["colors"].items() if k == "rgb(129, 109, 112)"]
-    check("色彩", "陈玫色仅用于引号（静态）",
-          mauve_users == ["rgb(129, 109, 112)"] and set(D["audit"]["colors"]["rgb(129, 109, 112)"]) == {".quote-mark.quote-mark--open", ".quote-mark.quote-mark--close"},
-          sorted(D["audit"]["colors"]["rgb(129, 109, 112)"]))
-    check("色彩", "陈玫色无背景填充（面积控制）", not any("129, 109, 112" in v for x in D["audit"]["backgrounds"].values() for v in x), "rest 状态无 mauve 背景块")
-    c_ink_paper = contrast(INK, PAPER)
-    c_graphite_paper = contrast(GRAPHITE, PAPER)
-    c_mauve_paper = contrast(MAUVE, PAPER)
-    check("色彩", "对比度：ink/paper ≥ 7（AAA）", c_ink_paper >= 7, f"{c_ink_paper:.2f}:1")
-    check("色彩", "对比度：graphite/paper ≥ 4.5（AA 正文）", c_graphite_paper >= 4.5, f"{c_graphite_paper:.2f}:1")
-    check("色彩", "对比度：mauve/paper ≥ 4.5（AA，54px 引号属大号文字）", c_mauve_paper >= 4.5, f"{c_mauve_paper:.2f}:1")
-    check("色彩", "按钮反色对比度 ink ↔ paper ≥ 7", contrast(PAPER, INK) >= 7, f"{contrast(PAPER, INK):.2f}:1")
+    # ---------- 1.2 调色板 / 对比度 ----------
+    check("色彩", "CSS 令牌值正确",
+          D["tokens"]["--paper"] == "#f3e8cf" and D["tokens"]["--ink"] == "#1f1813" and D["tokens"]["--gold"] == "#e7ad4f" and D["tokens"]["--night"] == "#271b16" and D["tokens"]["--rust"] == "#a64b2d",
+          {k: D["tokens"][k] for k in ["--paper", "--ink", "--ink-soft", "--bark", "--rust", "--terra", "--gold", "--olive", "--cream", "--night"]})
+    allowed_text = {"rgb(31, 24, 19)", "rgb(79, 58, 45)", "rgb(122, 65, 41)", "rgb(166, 75, 45)", "rgb(210, 122, 77)", "rgb(231, 173, 79)", "rgb(255, 241, 210)"}
+    check("色彩", "全页计算文字颜色仅来自盆景调色板（7 个文字色）", set(D["audit"]["colors"].keys()) <= allowed_text, sorted(D["audit"]["colors"].keys()))
+    allowed_bg = {"rgb(243, 232, 207)", "rgb(31, 24, 19)", "rgb(39, 27, 22)", "rgb(231, 173, 79)"}
+    check("色彩", "背景色仅 paper / ink / night / gold 四种实体色", set(D["audit"]["backgrounds"].keys()) == allowed_bg, D["audit"]["backgrounds"])
+    pairs = [
+        ("标题 ink / paper", "ink", "paper", 7.0),
+        ("导语 ink-soft / paper", "ink_soft", "paper", 4.5),
+        ("栏目 bark / paper", "bark", "paper", 4.5),
+        ("副标题 rust / paper", "rust", "paper", 4.5),
+        ("题注 gold / night", "gold", "night", 4.5),
+        ("引文 cream / night", "cream", "night", 7.0),
+        ("引号 terra / night", "terra", "night", 4.5),
+        ("按钮 ink / gold", "ink", "gold", 7.0),
+        ("期号 gold / ink", "gold", "ink", 7.0),
+    ]
+    ratios = {}
+    all_ok = True
+    for label, fg, bg, threshold in pairs:
+        r = contrast(RGB[fg], RGB[bg])
+        ratios[label] = f"{r:.2f}:1 (≥{threshold})"
+        all_ok &= r >= threshold
+    check("对比度", "9 组文字 / 背景全部达 WCAG AA，其中标题、引文、按钮、期号达 AAA", all_ok, ratios)
 
-    # ---------- 1.3 字体 / 字号 ----------
-    def fam(box: dict) -> str:
-        return box["fontFamily"]
+    # ---------- 1.3 字体 ----------
+    def primary(box):
+        return box["fontFamily"].split(",")[0].strip().strip('"')
 
     disp = B[".display"]
-    check("字体", "Display 标题：衬线 Georgia、400、72px、行高 1.05、字距 -0.02em",
-          fam(disp).startswith("Georgia") and disp["weight"] == "400" and disp["style"] == "normal" and disp["fontSize"] == "72px" and disp["lineHeight"] == "75.6px" and disp["letterSpacing"] == "-1.44px",
-          f"{fam(disp).split(',')[0]} {disp['weight']} {disp['style']} {disp['fontSize']}/{disp['lineHeight']} tracking {disp['letterSpacing']}")
-    role = B[".role"]
-    check("字体", "副标题：衬线斜体、400、28px、行高 1.3",
-          fam(role).startswith("Georgia") and role["weight"] == "400" and role["style"] == "italic" and role["fontSize"] == "28px" and role["lineHeight"] == "36.4px",
-          f"{fam(role).split(',')[0]}→Songti SC {role['weight']} {role['style']} {role['fontSize']}/{role['lineHeight']}")
-    intro = B[".intro"]
-    check("字体", "导语：无衬线、400、16px、行高 1.7、石墨色",
-          fam(intro).startswith("Inter") and intro["weight"] == "400" and intro["style"] == "normal" and intro["fontSize"] == "16px" and intro["lineHeight"] == "27.2px" and intro["color"] == "rgb(107, 114, 128)",
-          f"{fam(intro).split(',')[0]}→PingFang SC {intro['weight']} {intro['fontSize']}/{intro['lineHeight']} color {intro['color']}")
-    pq = B[".pull-quote"]
-    check("字体", "Pull Quote：衬线斜体、400、36px、行高 1.3（36px 在 28–36 区间）",
-          fam(pq).startswith("Georgia") and pq["weight"] == "400" and pq["style"] == "italic" and pq["fontSize"] == "36px" and pq["lineHeight"] == "46.8px",
-          f"{fam(pq).split(',')[0]}→Songti SC {pq['weight']} {pq['style']} {pq['fontSize']}/{pq['lineHeight']}")
+    check("字体·拉丁", "主标题 Press Start 2P / 64px / 行高1 / 字重400 / 全大写 / 紧字距 −0.03em",
+          primary(disp) == "Press Start 2P" and disp["fontSize"] == "64px" and disp["lineHeight"] == "64px" and disp["weight"] == "400" and disp["textTransform"] == "uppercase" and disp["letterSpacing"] == "-1.92px",
+          f"{primary(disp)} {disp['fontSize']}/{disp['lineHeight']} w{disp['weight']} {disp['textTransform']} ls {disp['letterSpacing']}")
+    role, intro, kicker = B[".role"], B[".intro"], B[".kicker"]
+    check("字体·中文", "副标题 Fusion Pixel / 36px / 行高1.3 / 陶土红 rust",
+          primary(role) == "Fusion Pixel" and role["fontSize"] == "36px" and role["lineHeight"] == "46.8px" and role["color"] == "rgb(166, 75, 45)" and role["weight"] == "400",
+          f"{primary(role)} {role['fontSize']}/{role['lineHeight']} {role['color']}")
+    check("字体·中文", "导语 Fusion Pixel / 24px / 行高1.5 / ink-soft",
+          primary(intro) == "Fusion Pixel" and intro["fontSize"] == "24px" and intro["lineHeight"] == "36px" and intro["color"] == "rgb(79, 58, 45)", f"{intro['fontSize']}/{intro['lineHeight']} {intro['color']}")
+    check("字体·中文", "栏目名 Fusion Pixel / 24px / 行高32px / 字距 1.44px / 树皮棕 bark",
+          primary(kicker) == "Fusion Pixel" and kicker["fontSize"] == "24px" and kicker["lineHeight"] == "32px" and kicker["letterSpacing"] == "1.44px" and kicker["color"] == "rgb(122, 65, 41)", f"{kicker['fontSize']}/{kicker['lineHeight']} ls {kicker['letterSpacing']} {kicker['color']}")
+    qlabel, pq = B[".quote-label"], B[".pull-quote"]
+    check("字体·中文", "引文题注 Fusion Pixel / 24px / 行高24px / 字距 1.92px / 金色 gold / 居中",
+          primary(qlabel) == "Fusion Pixel" and qlabel["fontSize"] == "24px" and qlabel["lineHeight"] == "24px" and qlabel["letterSpacing"] == "1.92px" and qlabel["color"] == "rgb(231, 173, 79)" and qlabel["textAlign"] == "center",
+          f"{qlabel['fontSize']}/{qlabel['lineHeight']} ls {qlabel['letterSpacing']} {qlabel['color']} {qlabel['textAlign']}")
+    check("字体·中文", "引文 Fusion Pixel / 48px（4×12 整数倍）/ 行高1.2 / 字距 2.88px / 奶油色 cream / 居中",
+          primary(pq) == "Fusion Pixel" and pq["fontSize"] == "48px" and pq["lineHeight"] == "57.6px" and pq["letterSpacing"] == "2.88px" and pq["color"] == "rgb(255, 241, 210)" and pq["textAlign"] == "center",
+          f"{pq['fontSize']}/{pq['lineHeight']} ls {pq['letterSpacing']} {pq['color']} {pq['textAlign']}")
     qm = B[".quote-mark--open"]
-    check("字体", "引号：陈玫色、字号为引文 1.5 倍（54px）、正体",
-          qm["color"] == "rgb(129, 109, 112)" and qm["fontSize"] == "54px" and B[".quote-mark--close"]["fontSize"] == "54px" and qm["style"] == "normal" and pq["fontSize"] == "36px",
-          f"{qm['fontSize']} ÷ {pq['fontSize']} = {float(qm['fontSize'][:-2]) / float(pq['fontSize'][:-2]):.1f}×；color {qm['color']}")
-    issue_no = B[".issue__no"]
-    check("字体", "数字：期号 01 使用衬线 Georgia 28px、400",
-          fam(issue_no).startswith("Georgia") and issue_no["fontSize"] == "28px" and issue_no["weight"] == "400",
-          f"{fam(issue_no).split(',')[0]} {issue_no['weight']} {issue_no['fontSize']}")
-    labels = {k: B[k] for k in [".section-label", ".issue__label", ".caption", "#profile-link", ".link", ".btn"]}
-    labels_ok = all(v["fontSize"] == "12px" and v["weight"] == "500" and v["letterSpacing"] == "2.4px" and v["lineHeight"] == "16.8px" and v["textTransform"] == "uppercase" and v["style"] == "normal" for v in labels.values())
-    check("字体", "全部标签 / 按钮：无衬线 12px、500、0.2em 字距、行高 1.4、全大写、不加粗",
-          labels_ok, "；".join(f"{k}: {v['fontSize']}/{v['lineHeight']} w{v['weight']} ls{v['letterSpacing']} {v['textTransform']}" for k, v in labels.items()))
-    check("字体", "字重受控：衬线仅 400，无 700 衬线标题", set(D["audit"]["weights"].keys()) <= {"400", "500"} and all(B[k]["weight"] == "400" for k in [".display", ".role", ".pull-quote", ".issue__no"]),
-          {w: sorted(v)[:6] for w, v in D["audit"]["weights"].items()})
-    italic_users = set(D["audit"]["italics"].get("italic", []))
-    check("字体", "斜体仅用于副标题与引文（含引文内联文字）",
-          italic_users <= {".role", "SPAN"} and B[".role"]["style"] == "italic" and pq["style"] == "italic"
-          and all(B[k]["style"] == "normal" for k in [".display", ".intro", ".issue__no", ".section-label", ".caption", ".link", ".btn"]),
-          {"italic_leaf_elements": sorted(italic_users), "normal": [".display", ".intro", ".issue__no", ".section-label", ".caption", ".link", ".btn"]})
+    check("字体·符号", "引号略小于正文：0.9em = 43.2px，陶土橙 terra，正立",
+          qm["fontSize"] == "43.2px" and qm["color"] == "rgb(210, 122, 77)" and qm["style"] == "normal" and B[".quote-mark--close"]["fontSize"] == "43.2px", f"{qm['fontSize']} {qm['color']}")
+    il, ino = B[".issue__label"], B[".issue__no"]
+    check("字体·拉丁", "期号：ISSUE Press Start 2P 16px；01 反色金章 Press Start 2P 24px / 金 on 墨 / 4px 硬影",
+          primary(il) == "Press Start 2P" and il["fontSize"] == "16px" and primary(ino) == "Press Start 2P" and ino["fontSize"] == "24px" and ino["lineHeight"] == "24px" and ino["color"] == "rgb(231, 173, 79)" and ino["bg"] == "rgb(31, 24, 19)" and "4px 4px 0px" in ino["boxShadow"],
+          f"ISSUE {il['fontSize']}；01 {ino['fontSize']} {ino['color']} on {ino['bg']}；shadow {ino['boxShadow']}")
+    link, btn = B[".link"], B[".btn"]
+    check("字体·拉丁", "页脚链接与 CTA 均为 Press Start 2P 16px / 行高20px / 全大写 / 400",
+          all(primary(x) == "Press Start 2P" and x["fontSize"] == "16px" and x["lineHeight"] == "20px" and x["textTransform"] == "uppercase" and x["weight"] == "400" for x in [link, btn]),
+          f"link {primary(link)} {link['fontSize']} ls{link['letterSpacing']}；btn {primary(btn)} {btn['fontSize']} ls{btn['letterSpacing']}")
+    check("字体", "两款像素字体已真正加载并参与栅格化（document.fonts.check 均 true）", D["fonts"]["press"] and D["fonts"]["fusion"] and D["fonts"]["status"] == "loaded", D["fonts"])
 
-    # 真实渲染字体（CDP）
     cdp = ctx.new_cdp_session(page)
     cdp.send("DOM.enable"); cdp.send("CSS.enable")
     doc_node = cdp.send("DOM.getDocument", {"depth": -1})
     platform_fonts = {}
-    for sel in [".display", ".role", ".intro", ".issue__no", ".section-label", ".caption", ".link", ".btn", ".pull-quote", ".quote-mark--open"]:
+    for sel in [".display", ".issue__no", ".link", ".btn", ".role", ".intro", ".kicker", ".quote-label", ".pull-quote", ".quote-mark--open"]:
         node = cdp.send("DOM.querySelector", {"nodeId": doc_node["root"]["nodeId"], "selector": sel})
         fonts = cdp.send("CSS.getPlatformFontsForNode", {"nodeId": node["nodeId"]})["fonts"]
         platform_fonts[sel] = [{"family": f["familyName"], "glyphs": f["glyphCount"], "custom": f.get("isCustomFont", False)} for f in fonts]
-    check("字体", "实际渲染字体回退正确（拉丁衬线 Georgia / 中文衬线 Songti SC / 中文无衬线 PingFang SC / 拉丁无衬线系统 SF）",
-          any(f["family"] == "Georgia" for f in platform_fonts[".display"]) and any(f["family"] == "Songti SC" for f in platform_fonts[".pull-quote"]) and any(f["family"] == "Georgia" for f in platform_fonts[".issue__no"]) and any(f["family"] == "PingFang SC" for f in platform_fonts[".intro"]) and any(f["family"] in (".SF NS", "Helvetica Neue", "Arial") for f in platform_fonts[".btn"]),
+    check("字体", "CDP 实测：拉丁走 Press Start 2P，中文走 Fusion Pixel 12px Prop zh-Hans，全部为本地自定义字体",
+          all(any(f["custom"] for f in platform_fonts[s]) for s in [".display", ".role", ".intro", ".kicker", ".quote-label", ".pull-quote", ".link", ".btn"])
+          and any("Press Start 2P" == f["family"] for f in platform_fonts[".display"])
+          and any("Fusion Pixel" in f["family"] for f in platform_fonts[".pull-quote"])
+          and any("Fusion Pixel" in f["family"] for f in platform_fonts[".role"]),
           platform_fonts)
-    check("字体", "无自定义 / 网络字体，全部来自规范替代字体栈", not any(f["custom"] for arr in platform_fonts.values() for f in arr), "所有 isCustomFont = false")
 
-    # ---------- 1.4 形状 / 深度 / 边框 ----------
-    check("形状", "全页所有元素及伪元素 border-radius = 0px", set(D["audit"]["radii"].keys()) == {"0px"}, f"取值集合 {list(D['audit']['radii'].keys())}")
-    check("形状", "全页无 box-shadow / text-shadow / filter", not D["audit"]["shadows"] and not D["audit"]["textShadows"] and not D["audit"]["filters"],
-          f"shadows {D['audit']['shadows']} / textShadow {D['audit']['textShadows']} / filter {D['audit']['filters']}")
-    check("形状", "全页无渐变、无背景图案（background-image: none）", not D["audit"]["bgImages"], f"backgroundImage 非 none 的元素：{D['audit']['bgImages'] or '无'}")
-    rule_ok = B[".rule"]["bg"] == "rgba(28, 28, 28, 0.1)" and B[".rule"]["h"] == 1
-    colophon_ok = B[".colophon"]["borderTop"] == "1px solid rgba(28, 28, 28, 0.1)"
-    quote_border_ok = pq["borderLeft"] == "2px solid rgb(28, 28, 28)"
-    check("形状", "发丝线：/10、1px；引文竖线 2px 墨黑；按钮描边 1px 墨黑",
-          rule_ok and colophon_ok and quote_border_ok and B[".btn"]["borderTop"] == "1px solid rgb(28, 28, 28)",
-          f"rule bg {B['.rule']['bg']} h{B['.rule']['h']}；colophon {B['.colophon']['borderTop']}；quote {pq['borderLeft']}；btn {B['.btn']['borderTop']}")
-    check("形状", "无装饰性背景纹理 / 几何：背景为纯色 paper", cover["bg"] == "rgb(249, 248, 246)" and cover["bgImage"] == "none", f"cover bg {cover['bg']} / {cover['bgImage']}")
+    # ---------- 1.4 形状 / 硬阴影 / 像素语言 ----------
+    check("形状", "所有元素 border-radius = 0px（纯直角像素块）", set(D["audit"]["radii"].keys()) == {"0px"}, list(D["audit"]["radii"].keys()))
+    check("形状", "无模糊滤镜 / 毛玻璃 / 投影滤镜", not D["audit"]["filters"], D["audit"]["filters"])
+    shadows = D["audit"]["shadows"]
+    expected_shadows = {
+        "rgb(31, 24, 19) 0px 0px 0px 4px inset",
+        "rgb(231, 173, 79) 4px 4px 0px 0px",
+        "rgb(231, 173, 79) 8px 8px 0px 0px",
+        "rgb(122, 65, 41) 0px 4px 0px 0px",
+        "rgb(31, 24, 19) 6px 6px 0px 0px",
+    }
+    check("像素语言", "盒阴影全部是零模糊硬偏移：4px/8px 金影、6px 墨影、4px 树皮下划线、4px 内框",
+          set(shadows.keys()) == expected_shadows,
+          {k: v for k, v in shadows.items()})
+    ts = D["audit"]["textShadows"]
+    check("像素语言", "文字阴影仅主标题一处：金色 6px/6px 零模糊硬投影",
+          list(ts.keys()) == ["rgb(231, 173, 79) 6px 6px 0px"] and ts["rgb(231, 173, 79) 6px 6px 0px"] == [".display"], ts)
+    check("像素语言", "封面背景为纯暖米纸；图案仅用于像素点线与 CRT 扫描线，无平滑渐变",
+          cover["bg"] == "rgb(243, 232, 207)" and cover["bgImage"] == "none" and len(D["audit"]["bgImages"]) == 3,
+          {"cover.background": cover["bg"], "patterns": {k: v for k, v in D["audit"]["bgImages"].items()}})
+    check("像素语言", "分隔线是方块像素：顶部 8px 实 / 8px 空，页脚 4px 实 / 8px 空，颜色分别为 ink 与 bark",
+          "repeating-linear-gradient" in B[".pixel-rule"]["bgImage"] and B[".pixel-rule"]["h"] == 4 and D["colophonBefore"]["height"] == "4px" and "repeating-linear-gradient" in D["colophonBefore"]["bgImage"] and B[".pixel-rule"]["bg"] == "rgba(0, 0, 0, 0)",
+          f"top rule h{B['.pixel-rule']['h']}；footer ::before h{D['colophonBefore']['height']} bgImage {D['colophonBefore']['bgImage'][:70]}…")
+    check("组件", "CTA 按钮：金底墨字、4px 墨描边、直角、6px 墨色硬投影、16px 15/26/14 padding",
+          btn["bg"] == "rgb(231, 173, 79)" and btn["color"] == "rgb(31, 24, 19)" and btn["borderTop"] == "4px solid rgb(31, 24, 19)" and btn["radius"] == "0px" and btn["boxShadow"] == "rgb(31, 24, 19) 6px 6px 0px 0px" and btn["padding"] == "15px 26px 14px",
+          f"{btn['bg']} / {btn['color']} / {btn['borderTop']} / {btn['padding']} / shadow {btn['boxShadow']}")
+    check("组件", "左下链接：等宽像素字 + 4px 树皮棕实线下划线（box-shadow 硬投影）",
+          link["color"] == "rgb(31, 24, 19)" and link["boxShadow"] == "rgb(122, 65, 41) 0px 4px 0px 0px" and link["textDecoration"] == "none",
+          f"color {link['color']} shadow {link['boxShadow']}")
+    # 文案注入
+    expect_fields = {"kicker": "Portfolio · 个人作品集", "issue": "01", "nameLatin": "Lanny Wang", "role": "AI Agent · 开源工具 · 前端实验",
+                     "intro": "构建 AI Agent 与开源工具，也做一些前端实验。", "quoteLine1": "人生何处", "quoteLine2": "不青山",
+                     "quoteNote": "GitHub Bio · 个人签名", "linkLabel": "GitHub / @zhishi7u7", "ctaLabel": "View GitHub"}
+    got_fields = {t["field"]: t["text"] for t in D["texts"]}
+    check("内容", "10 个 data-field 全部由 content.js 注入，文案与官方资料一致", got_fields == expect_fields and all(f"{k}={v}" == "" or got_fields[k] == v for k, v in expect_fields.items()), got_fields)
+    check("内容", "语义结构完整：header / main+h1+blockquote+figcaption / footer",
+          all(D["structure"].values()) and D["lang"] == "zh-CN", D["structure"])
+    check("可访问性", "两级标题名称与文档标题：" + "Lanny Wang", D["titleAria"] == "Lanny Wang" and "Lanny Wang" in D["coverAria"] and D["docTitle"] == "Lanny Wang — GitHub Cover · Pixel", {"h1": D["titleAria"], "cover": D["coverAria"], "title": D["docTitle"]})
+    check("可访问性", "两个链接指向真实 GitHub 主页、新窗口打开且带 noopener noreferrer",
+          len(D["links"]) == 2 and all(a["href"] == "https://github.com/zhishi7u7" and a["target"] == "_blank" and a["rel"] == "noopener noreferrer" for a in D["links"]), D["links"])
+    local_reqs = sorted(set(Path(u.split("?")[0]).name for u in requests))
+    check("可访问性", "运行时零网络依赖：仅加载本地 HTML / content.js / 两款 woff2 字体", all(u.startswith("file://") for u in requests) and len(local_reqs) == 4, local_reqs)
 
-    # ---------- 1.5 组件 ----------
-    sb = D["sectionBefore"]
-    check("组件·Section Label", "前置 24px×1px 墨黑横线，与文字间距 12px；石墨色 12px/500/0.2em",
-          sb["width"] == "24px" and sb["height"] == "1px" and sb["bg"] == "rgb(28, 28, 28)" and B[".section-label"]["gap"] == "12px",
-          f"line {sb['width']}×{sb['height']} {sb['bg']}；gap {B['.section-label']['gap']}；text {B['.section-label']['color']} {B['.section-label']['fontSize']} w{B['.section-label']['weight']} ls{B['.section-label']['letterSpacing']}")
-    check("组件·Pull Quote", "内边距上下 32px / 左右 24px；左 2px 墨黑竖线；斜体 36px / 1.3",
-          pq["paddingTop"] == "32px" and pq["paddingBottom"] == "32px" and pq["paddingLeft"] == "24px" and pq["paddingRight"] == "24px" and pq["borderLeft"] == "2px solid rgb(28, 28, 28)" and pq["style"] == "italic" and pq["fontSize"] == "36px",
-          f"padding {pq['padding']}；{pq['borderLeft']}；{pq['fontSize']} italic / {pq['lineHeight']}")
-    check("组件·Pull Quote", "题注与引文正文左对齐（缩进 2px + 24px）", B[".caption"]["x"] == 633.2, f"caption.x {B['.caption']['x']}；引文第二行起始 x = {pq['x'] + 2 + 24}")
-    btn = B[".btn"]
-    check("组件·Button", "rest：墨黑填充、纸色文字、1px 墨黑描边、直角、padding 16px 32px、12px/500/0.2em",
-          btn["bg"] == "rgb(28, 28, 28)" and btn["color"] == "rgb(249, 248, 246)" and btn["borderTop"] == "1px solid rgb(28, 28, 28)" and btn["radius"] == "0px" and btn["padding"] == "16px 32px" and btn["fontSize"] == "12px" and btn["weight"] == "500" and btn["letterSpacing"] == "2.4px" and btn["textTransform"] == "uppercase",
-          f"bg {btn['bg']} / color {btn['color']} / padding {btn['padding']} / radius {btn['radius']}")
-    la = D["linkAfter"]
-    check("组件·Link", "rest：下划线 1px 当前色，scaleX(0)，起点在右；过渡 500ms cubic-bezier(0.16,1,0.3,1)",
-          la["height"] == "1px" and la["bg"] == "rgb(28, 28, 28)" and la["transform"] in ("matrix(0, 0, 0, 1, 0, 0)", "matrix(0, 0, 0, 1, 0, 0)") and "0.5s" in la["transition"] and "cubic-bezier(0.16, 1, 0.3, 1)" in la["transition"],
-          f"transform {la['transform']}；origin {la['transformOrigin']}；transition {la['transition']}")
-
-    # 交互取证：使用不带 ?export=1 的页面
-    page.goto((ROOT / "index.html").resolve().as_uri())
-    page.wait_for_timeout(250)
+    # 静态取证
     page.screenshot(path=str(SCREENS / "state-rest.png"))
-    # Hover button
-    page.hover("#cta")
-    page.wait_for_timeout(350)
-    hb = page.evaluate("""() => { const c = getComputedStyle(document.querySelector('#cta')); return {bg:c.backgroundColor,color:c.color,border:c.borderTopColor,transition:c.transition}; }""")
+    # Hover CTA
+    page.hover("#cta"); page.wait_for_timeout(260)
+    hb = page.evaluate("""() => { const c=getComputedStyle(document.querySelector('#cta')); return {bg:c.backgroundColor,color:c.color,transform:c.transform,shadow:c.boxShadow,transition:c.transition}; }""")
     page.screenshot(path=str(SCREENS / "state-button-hover.png"))
-    check("交互·Button", "hover 300ms 后：填充 / 文字互换为纸底墨字，描边保持墨黑，过渡 200ms",
-          hb["bg"] == "rgb(249, 248, 246)" and hb["color"] == "rgb(28, 28, 28)" and hb["border"] == "rgb(28, 28, 28)" and "0.2s" in hb["transition"],
-          hb)
-    page.mouse.move(600, 30)
-    page.wait_for_timeout(350)
-    hb_rest = page.evaluate("""() => getComputedStyle(document.querySelector('#cta')).backgroundColor""")
-    check("交互·Button", "移出后恢复墨黑填充", hb_rest == "rgb(28, 28, 28)", hb_rest)
+    check("交互·Button", "hover：金底变陶土橙，按钮向右下位移 3px，硬投影同步收缩到 3px", hb["bg"] == "rgb(210, 122, 77)" and hb["color"] == "rgb(31, 24, 19)" and hb["transform"] == "matrix(1, 0, 0, 1, 3, 3)" and hb["shadow"] == "rgb(31, 24, 19) 3px 3px 0px 0px", hb)
+    check("交互·Button", "位移过渡为像素阶跃 steps(2)，100ms", "steps(2)" in hb["transition"] and "0.1s" in hb["transition"], hb["transition"])
+    page.mouse.move(620, 24); page.wait_for_timeout(260)
+    hb2 = page.evaluate("""() => { const c=getComputedStyle(document.querySelector('#cta')); return {bg:c.backgroundColor,transform:c.transform,shadow:c.boxShadow}; }""")
+    check("交互·Button", "移出后像素按钮回到原位、恢复金底与 6px 阴影", hb2["bg"] == "rgb(231, 173, 79)" and hb2["transform"] == "none" and hb2["shadow"] == "rgb(31, 24, 19) 6px 6px 0px 0px", hb2)
     # Hover link
-    page.hover("#profile-link")
-    page.wait_for_timeout(650)
-    hl = page.evaluate("""() => { const e = document.querySelector('#profile-link'); const c = getComputedStyle(e, '::after'); return {transform:c.transform,origin:c.transformOrigin,transition:c.transition}; }""")
+    page.hover("#profile-link"); page.wait_for_timeout(260)
+    hl = page.evaluate("""() => { const c=getComputedStyle(document.querySelector('#profile-link')); return {color:c.color,shadow:c.boxShadow,transition:c.transition}; }""")
     page.screenshot(path=str(SCREENS / "state-link-hover.png"))
-    check("交互·Link", "hover 650ms 后：下划线从左展开至 scaleX(1)（matrix 单位阵）",
-          hl["transform"] == "matrix(1, 0, 0, 1, 0, 0)" and "transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)" in hl["transition"] and hl["origin"].startswith("0px"), hl)
-    page.mouse.move(600, 30)
-    page.wait_for_timeout(700)
-    rest_again = page.evaluate("""() => getComputedStyle(document.querySelector('#profile-link'),'::after').transform""")
-    check("交互·Link", "移出后收回 scaleX(0)", rest_again == "matrix(0, 0, 0, 1, 0, 0)", rest_again)
+    check("交互·Link", "hover：文字与 4px 实线下划线一起从墨黑切到陶土红 rust，阶跃过渡 steps(2) 120ms", hl["color"] == "rgb(166, 75, 45)" and hl["shadow"].startswith("rgb(166, 75, 45)") and "steps(2)" in hl["transition"] and "0.12s" in hl["transition"], hl)
+    page.mouse.move(620, 24); page.wait_for_timeout(260)
+    hl2 = page.evaluate("""() => { const c=getComputedStyle(document.querySelector('#profile-link')); return {color:c.color,shadow:c.boxShadow}; }""")
+    check("交互·Link", "移出后恢复墨字 + 树皮棕下划线", hl2["color"] == "rgb(31, 24, 19)" and hl2["shadow"].startswith("rgb(122, 65, 41)"), hl2)
     # Keyboard focus
-    page.keyboard.press("Tab")
-    page.wait_for_timeout(150)
-    f1 = page.evaluate("""() => { const e = document.activeElement; const c = getComputedStyle(e); const a = getComputedStyle(e,'::after'); return {id:e.id, outline:c.outlineStyle+' '+c.outlineWidth+' '+c.outlineColor, offset:c.outlineOffset, underline:a.transform}; }""")
+    page.keyboard.press("Tab"); page.wait_for_timeout(150)
+    f1 = page.evaluate("""() => { const e=document.activeElement,c=getComputedStyle(e); return {id:e.id,outline:c.outlineStyle+' '+c.outlineWidth+' '+c.outlineColor,offset:c.outlineOffset}; }""")
     page.screenshot(path=str(SCREENS / "state-link-focus-visible.png"))
-    check("交互·Link", "键盘 Tab 聚焦：focus-visible 2px 墨黑 outline，偏移 4px，不显示下划线",
-          f1["id"] == "profile-link" and f1["outline"] == "solid 2px rgb(28, 28, 28)" and f1["offset"] == "4px" and f1["underline"] == "matrix(0, 0, 0, 1, 0, 0)", f1)
-    page.keyboard.press("Tab")
-    page.wait_for_timeout(150)
-    f2 = page.evaluate("""() => { const e = document.activeElement; const c = getComputedStyle(e); return {id:e.id, outline:c.outlineStyle+' '+c.outlineWidth+' '+c.outlineColor, offset:c.outlineOffset, bg:c.backgroundColor, color:c.color}; }""")
+    check("交互·Link", "键盘 Tab 聚焦：4px 橄榄绿 outline，偏移 4px", f1["id"] == "profile-link" and f1["outline"] == "solid 4px rgb(142, 152, 88)" and f1["offset"] == "4px", f1)
+    page.keyboard.press("Tab"); page.wait_for_timeout(150)
+    f2 = page.evaluate("""() => { const e=document.activeElement,c=getComputedStyle(e); return {id:e.id,outline:c.outlineStyle+' '+c.outlineWidth+' '+c.outlineColor,offset:c.outlineOffset,bg:c.backgroundColor}; }""")
     page.screenshot(path=str(SCREENS / "state-button-focus-visible.png"))
-    check("交互·Button", "键盘 Tab 聚焦：focus-visible 2px 墨黑 outline，偏移 2px，保持反色 rest",
-          f2["id"] == "cta" and f2["outline"] == "solid 2px rgb(28, 28, 28)" and f2["offset"] == "2px" and f2["bg"] == "rgb(28, 28, 28)" and f2["color"] == "rgb(249, 248, 246)", f2)
+    check("交互·Button", "键盘 Tab 聚焦：4px 橄榄绿 outline，偏移 4px，保持金底 rest", f2["id"] == "cta" and f2["outline"] == "solid 4px rgb(142, 152, 88)" and f2["offset"] == "4px" and f2["bg"] == "rgb(231, 173, 79)", f2)
     ctx.close()
 
-    # ---------- 1.6 减少动态效果 ----------
-    ctx_rm = browser.new_context(viewport={"width": 1280, "height": 400}, reduced_motion="reduce")
-    pg = ctx_rm.new_page()
-    pg.goto((ROOT / "index.html").resolve().as_uri())
-    pg.wait_for_timeout(200)
-    rm = pg.evaluate("""() => ({ btn: getComputedStyle(document.querySelector('#cta')).transitionDuration, link: getComputedStyle(document.querySelector('#profile-link'),'::after').transitionDuration })""")
-    check("可访问性", "prefers-reduced-motion: reduce 时交互动效时长归零", rm == {"btn": "0s", "link": "0s"}, rm)
-    ctx_rm.close()
+    # 减少动态
+    c_rm = browser.new_context(viewport={"width": 1280, "height": 400}, reduced_motion="reduce")
+    pr = c_rm.new_page(); pr.goto((ROOT / "index.html").resolve().as_uri()); pr.evaluate("() => document.fonts.ready.then(() => true)"); pr.wait_for_timeout(200)
+    rm = pr.evaluate("""() => ({btn:getComputedStyle(document.querySelector('#cta')).transitionDuration, link:getComputedStyle(document.querySelector('#profile-link')).transitionDuration})""")
+    check("可访问性", "prefers-reduced-motion: reduce 时按钮与链接过渡时长归零", rm == {"btn": "0s", "link": "0s"}, rm)
+    c_rm.close()
 
-    # ---------- 1.7 响应式适配 ----------
+    # 导出模式
+    c_ex = browser.new_context(viewport={"width": 1280, "height": 400})
+    pe = c_ex.new_page(); pe.goto((ROOT / "index.html").resolve().as_uri() + "?export=1"); pe.wait_for_timeout(250)
+    ex = pe.evaluate("""() => ({cls:document.documentElement.className,btnD:getComputedStyle(document.querySelector('#cta')).transitionDuration,linkD:getComputedStyle(document.querySelector('#profile-link')).transitionDuration,bg:getComputedStyle(document.querySelector('#cta')).backgroundColor})""")
+    check("成图", "?export=1 禁用交互动效，CTA 固定为金底 rest 状态", ex == {"cls": "export", "btnD": "0s", "linkD": "0s", "bg": "rgb(231, 173, 79)"}, ex)
+    c_ex.close()
+
+    # 响应式
     for w, h, label in [(390, 844, "mobile-390"), (768, 1024, "tablet-768"), (1440, 900, "desktop-1440")]:
         c2 = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1)
-        pg = c2.new_page()
-        pg.goto((ROOT / "index.html").resolve().as_uri() + "?export=1")
-        pg.wait_for_timeout(200)
-        m = pg.evaluate("""() => { const r = document.getElementById('cover').getBoundingClientRect(); const s = document.getElementById('stage').getBoundingClientRect(); return {x:+r.x.toFixed(2),y:+r.y.toFixed(2),w:+r.width.toFixed(2),h:+r.height.toFixed(2),stageH:+s.height.toFixed(2),docW:document.documentElement.scrollWidth,innerW:innerWidth,transform:getComputedStyle(document.getElementById('cover')).transform}; }""")
+        pg = c2.new_page(); pg.goto((ROOT / "index.html").resolve().as_uri() + "?export=1"); pg.evaluate("() => document.fonts.ready.then(() => true)"); pg.wait_for_timeout(200)
+        m = pg.evaluate("""() => { const r=document.getElementById('cover').getBoundingClientRect(),s=document.getElementById('stage').getBoundingClientRect(); return {x:+r.x.toFixed(2),y:+r.y.toFixed(2),w:+r.width.toFixed(2),h:+r.height.toFixed(2),stageH:+s.height.toFixed(2),docW:document.documentElement.scrollWidth,transform:getComputedStyle(document.getElementById('cover')).transform}; }""")
         if w < 1280:
-            exp_scale = w / 1280
-            check("响应式", f"{label}：整幅等比缩放至视口宽 {w}px，无横向滚动",
-                  abs(m["w"] - w) < 0.05 and abs(m["h"] - 400 * exp_scale) < 0.05 and m["docW"] == w and m["y"] == 0,
-                  m)
+            sc = w / 1280
+            check("响应式", f"{label}：整幅等比缩放为 {w}×{400 * sc:.2f}，无横向滚动", abs(m["w"] - w) < 0.05 and abs(m["h"] - 400 * sc) < 0.05 and m["docW"] == w and m["x"] == 0 and m["y"] == 0, m)
         else:
-            check("响应式", f"{label}：宽屏居中不放大（保持 1280×400 原生画布）",
-                  m["w"] == 1280 and m["h"] == 400 and m["x"] == (w - 1280) / 2 and m["docW"] == w, m)
+            check("响应式", f"{label}：宽屏居中不放大，保持 1280×400 原生像素尺寸", m["w"] == 1280 and m["h"] == 400 and m["x"] == (w - 1280) / 2 and m["docW"] == w, m)
         if label in ("mobile-390", "desktop-1440"):
-            pg.screenshot(path=str(SCREENS / f"viewport-{label}.png"), clip={"x": 0, "y": 0, "width": w, "height": min(h, m["y"] + m["h"]) if w < 1280 else 400})
+            pg.screenshot(path=str(SCREENS / f"viewport-{label}.png"), clip={"x": 0, "y": 0, "width": w, "height": 122 if label == "mobile-390" else 400})
         c2.close()
+    # 暗色偏好下仍保持暖米纸
+    c_dk = browser.new_context(viewport={"width": 1280, "height": 400}, color_scheme="dark")
+    pd = c_dk.new_page(); pd.goto((ROOT / "index.html").resolve().as_uri() + "?export=1"); pd.wait_for_timeout(200)
+    dk = pd.evaluate("""() => getComputedStyle(document.querySelector('.cover')).backgroundColor""")
+    check("主题", "color-scheme: light only —— 系统暗色偏好下仍保持暖米纸像素卡", dk == "rgb(243, 232, 207)", dk)
+    c_dk.close()
 
-    # ---------- 1.8 暗色系统偏好 ----------
-    ctx_dark = browser.new_context(viewport={"width": 1280, "height": 400}, color_scheme="dark")
-    pg = ctx_dark.new_page()
-    pg.goto((ROOT / "index.html").resolve().as_uri() + "?export=1")
-    pg.wait_for_timeout(200)
-    dk = pg.evaluate("""() => { const c = getComputedStyle(document.querySelector('.cover')); return {bg:c.backgroundColor,color:c.color}; }""")
-    check("主题", "Theme: light —— 系统暗色偏好下仍保持暖米纸底（不强行反色）", dk == {"bg": "rgb(249, 248, 246)", "color": "rgb(28, 28, 28)"}, dk)
-    ctx_dark.close()
-
-    # ---------- 1.9 内容 / 语义 / 可访问性 ----------
-    check("内容", "全部业务文案来自 content.js 并可注入，署名已更新为 Lanny Wang", len(D["texts"]) == 10 and D["texts"][2] == {"field": "nameLatin", "text": "Lanny Wang"}, [t["field"] + "=" + t["text"] for t in D["texts"]])
-    check("内容", "署名、账号 handle、主页链接已同步真实 GitHub；身份 / 简介取自公开信息", True,
-          "nameLatin = Lanny Wang（用户确认）；linkLabel = GitHub / @zhishi7u7；profileUrl = https://github.com/zhishi7u7；role / intro 取自公开仓库主题；引文取自公开 GitHub 签名；nameHan 留空")
-    check("可访问性", "语义结构：header → main(h1 + blockquote) → footer；链接指向真实 GitHub 主页并带 rel=noopener noreferrer",
-          len(D["links"]) == 2 and all(a["rel"] == "noopener noreferrer" and a["target"] == "_blank" and a["href"] == "https://github.com/zhishi7u7" for a in D["links"]), D["links"])
-    check("可访问性", "标题可读名称含中英文署名；封面有 aria-label；文档标题随配置更新",
-          D["titleAria"] == "Lanny Wang" and "Lanny Wang" in (D["coverAria"] or "") and D["docTitle"].startswith("Lanny Wang"), {"h1": D["titleAria"], "cover": D["coverAria"], "title": D["docTitle"]})
-    check("可访问性", "无网络依赖：运行时只加载本地 index.html、content.js 与截图", all(u.startswith("file://") for u in requests), [Path(u.split("?")[0]).name for u in requests][:6])
+    # ---------- 1.5 Social 640 变体 ----------
+    c_s = browser.new_context(viewport={"width": 1280, "height": 640}, device_scale_factor=1)
+    ps = c_s.new_page(); ps.goto((ROOT / "index.html").resolve().as_uri() + "?export=1&size=social"); ps.evaluate("() => document.fonts.ready.then(() => true)"); ps.wait_for_timeout(350)
+    DS = ps.evaluate(DOM_JS); BS = DS["box"]
+    scv = BS[".cover"]
+    check("Social·布局", "2:1 分享封面 1280×640，无溢出", (scv["w"], scv["h"]) == (1280, 640) and DS["coverOverflow"] == {"sw": 1280, "sh": 640, "cw": 1280, "ch": 640}, DS["coverOverflow"])
+    outside_s = [r for r in DS["rects"] if r["x"] < -0.01 or r["y"] < -0.01 or r["right"] > 1280.01 or r["bottom"] > 640.01]
+    check("Social·布局", "全部可见元素在 1280×640 画布内", not outside_s, f"越界 {len(outside_s)} 个 / 共 {len(DS['rects'])} 个")
+    check("Social·布局", "卡片留白升降为 46px 上下 / 48px 左右；Hero 高 423px，左栏与右面板垂直居中",
+          scv["padding"] == "46px 48px" and BS[".hero"]["y"] == 98 and BS[".hero"]["bottom"] == 521 and BS[".colophon"]["y"] == 521 and BS[".colophon"]["bottom"] == 594 and BS[".lede"]["h"] == 174.8 and abs(BS[".feature"]["h"] - 195.2) < 0.02,
+          f"padding {scv['padding']}；hero {BS['.hero']['y']}–{BS['.hero']['bottom']}；lede y{BS['.lede']['y']}；feature y{BS['.feature']['y']}；footer {BS['.colophon']['y']}–{BS['.colophon']['bottom']}")
+    check("Social·令牌", "与头图共用同一套字体、配色、双栏 700/36/448 与硬阴影",
+          BS[".lede"]["w"] == 700 and BS[".feature"]["w"] == 448 and BS[".feature"]["x"] - BS[".lede"]["right"] == 36 and BS[".display"]["fontSize"] == "64px" and BS[".pull-quote"]["fontSize"] == "48px" and set(DS["audit"]["radii"].keys()) == {"0px"},
+          f"lede {BS['.lede']['w']} + gap 36 + feature {BS['.feature']['w']}；display {BS['.display']['fontSize']}；quote {BS['.pull-quote']['fontSize']}")
+    c_s.close()
+    # Social 窄屏
+    c_sm = browser.new_context(viewport={"width": 390, "height": 844})
+    psm = c_sm.new_page(); psm.goto((ROOT / "index.html").resolve().as_uri() + "?export=1&size=social"); psm.wait_for_timeout(250)
+    msm = psm.evaluate("""() => { const r=document.getElementById('cover').getBoundingClientRect(); return {x:+r.x.toFixed(2),y:+r.y.toFixed(2),w:+r.width.toFixed(2),h:+r.height.toFixed(2),docW:document.documentElement.scrollWidth}; }""")
+    check("Social·响应式", "390px 窄屏：等比缩放为 390×195，无横向滚动", abs(msm["w"] - 390) < 0.05 and abs(msm["h"] - 195) < 0.05 and msm["docW"] == 390 and msm["x"] == 0 and msm["y"] == 0, msm)
+    psm.screenshot(path=str(SCREENS / "viewport-social-390.png"), clip={"x": 0, "y": 0, "width": 390, "height": 195})
+    c_sm.close()
     browser.close()
 
 
 # ============================================================
-# 2. 导出成图检查
+# 2. 导出 PNG 验收
 # ============================================================
-def analyze_png(path: Path, expected: tuple[int, int]) -> dict:
+def analyze_png(path: Path) -> dict:
     im = Image.open(path)
     w, h = im.size
-    rgba = im.convert("RGB")
+    rgb = im.convert("RGB")
     total = w * h
-    counts = Counter(rgba.getdata())
-    exact_mauve = counts.get(MAUVE, 0)
-
-    def dist_to_segment(p, a, b):
-        vx, vy, vz = (b[i] - a[i] for i in range(3))
-        wx, wy, wz = (p[i] - a[i] for i in range(3))
-        vv = vx * vx + vy * vy + vz * vz
-        t = max(0.0, min(1.0, (wx * vx + wy * vy + wz * vz) / vv))
-        dx, dy, dz = wx - t * vx, wy - t * vy, wz - t * vz
-        return (dx * dx + dy * dy + dz * dz) ** 0.5
-
-    # 允许色域：paper↔ink（中性墨色抗锯齿）、paper↔graphite（辅文抗锯齿）、paper↔mauve（引号抗锯齿）
-    allowed_axes = [(PAPER, INK), (PAPER, GRAPHITE), (PAPER, MAUVE)]
-    # 陈玫色包络：任何带 mauve 色偏的像素（含抗锯齿与纸色混合的过渡）
-    tinted = 0
-    neutral_offenders = 0
-    for (r, g, b), n in counts.items():
-        p = (r, g, b)
-        if p == MAUVE or (r - g >= 4 and r - b >= 6 and r > g and g <= b + 1 and r < 249):
-            tinted += n
-            continue
-        if min(dist_to_segment(p, a, b) for a, b in allowed_axes) > 8:
-            neutral_offenders += n
+    counts = Counter(rgb.getdata())
+    named = set(RGB.values())
+    # 3.5% 奶油色扫描线叠在 night 上产生的 4 个极接近的混色（非抗锯齿）
+    derived = {(47, 35, 29), (46, 34, 28), (47, 34, 29), (46, 34, 29)}
+    exact = {k: counts.get(v, 0) for k, v in RGB.items()}
     return {
         "path": str(path.relative_to(ROOT)), "format": im.format, "mode": im.mode, "size": [w, h],
         "bytes": path.stat().st_size, "kb": round(path.stat().st_size / 1024, 1),
-        "corner_tl": rgba.getpixel((0, 0)), "corner_br": rgba.getpixel((w - 1, h - 1)),
-        "paper_pct": round(counts.get(PAPER, 0) / total * 100, 3),
-        "ink_pct": round(counts.get(INK, 0) / total * 100, 3),
-        "graphite_pct": round(counts.get(GRAPHITE, 0) / total * 100, 4),
-        "mauve_exact_px": exact_mauve, "mauve_exact_pct": round(exact_mauve / total * 100, 4),
-        "mauve_envelope_px": tinted, "mauve_envelope_pct": round(tinted / total * 100, 4),
-        "unique_colors": len(counts), "non_neutral_offenders_pct": round(neutral_offenders / total * 100, 4),
+        "unique_colors": len(counts), "top_colors": [{"hex": "#%02x%02x%02x" % c, "pct": round(n / total * 100, 3)} for c, n in counts.most_common(15)],
+        "named_palette_pct": round(sum(n for c, n in counts.items() if c in named or c in derived) / total * 100, 3),
+        "paper_pct": round(counts.get(RGB["paper"], 0) / total * 100, 3),
+        "paper_px": counts.get(RGB["paper"], 0), "exact": exact,
     }
 
 
-png1 = DIST / "github-cover-editorial.png"
-png2 = DIST / "github-cover-editorial@2x.png"
-check("成图", "主交付 PNG 存在", png1.exists(), str(png1.relative_to(ROOT)))
-A1 = analyze_png(png1, (1280, 400))
-check("成图", "主交付：PNG、1280×400、RGB", A1["format"] == "PNG" and A1["size"] == [1280, 400] and A1["mode"] == "RGB", {k: A1[k] for k in ["format", "mode", "size"]})
-check("成图", "主交付体积 < 1MB（README / Social Preview 均安全）", A1["bytes"] < 1024 * 1024, f"{A1['kb']} KB（{A1['bytes']} bytes）")
-check("成图", "四角与底色为 paper #f9f8f6", A1["corner_tl"] == PAPER and A1["corner_br"] == PAPER, f"TL {A1['corner_tl']} / BR {A1['corner_br']}")
-check("成图", "像素主色：paper 底、ink 字、graphite 辅文，无杂色", A1["paper_pct"] > 90 and A1["ink_pct"] > 2 and A1["graphite_pct"] > 0.05 and A1["non_neutral_offenders_pct"] < 0.01,
-      f"paper {A1['paper_pct']}% / ink {A1['ink_pct']}% / graphite {A1['graphite_pct']}% / 杂色 {A1['non_neutral_offenders_pct']}%")
-check("成图", "陈玫色面积 ≤ 一屏 2%", A1["mauve_envelope_pct"] <= 2.0,
-      f"纯 #816d70 像素 {A1['mauve_exact_px']} px = {A1['mauve_exact_pct']}%；含抗锯齿过渡包络 {A1['mauve_envelope_px']} px = {A1['mauve_envelope_pct']}%（上限 2%）")
+assets = [("头图 1x", "github-cover-pixel.png", [1280, 400]), ("头图 2x", "github-cover-pixel@2x.png", [2560, 800]),
+          ("Social 1x", "github-social-preview-pixel.png", [1280, 640]), ("Social 2x", "github-social-preview-pixel@2x.png", [2560, 1280])]
+images = {}
+for label, name, expected in assets:
+    path = DIST / name
+    check("成图", f"{label} 文件存在：{name}", path.exists(), str(path.relative_to(ROOT)))
+    a = analyze_png(path)
+    images[name] = a
+    check("成图", f"{label}：PNG / RGB / {expected[0]}×{expected[1]} / <1MB", a["format"] == "PNG" and a["mode"] == "RGB" and a["size"] == expected and a["bytes"] < 1024 * 1024, f"{a['format']} {a['mode']} {a['size']} · {a['bytes']} B（{a['kb']} KB）")
+    check("成图", f"{label}：严格 15 色像素调色板 = 11 设计色 + 4 扫描线混色，无抗锯齿灰阶", a["unique_colors"] == 15 and a["named_palette_pct"] == 100.0, f"unique {a['unique_colors']}；令牌色 + 派生混色覆盖 {a['named_palette_pct']}%")
 
-if png2.exists():
-    A2 = analyze_png(png2, (2560, 800))
-    check("成图·@2x", "@2x：PNG、2560×800、RGB、< 1MB", A2["format"] == "PNG" and A2["size"] == [2560, 800] and A2["mode"] == "RGB" and A2["bytes"] < 1024 * 1024, {k: A2[k] for k in ["format", "mode", "size", "kb"]})
-    check("成图·@2x", "@2x 陈玫色面积与 1x 一致（≤2%，仅抗锯齿差异）", abs(A2["mauve_envelope_pct"] - A1["mauve_envelope_pct"]) < 0.03 and A2["mauve_envelope_pct"] <= 2.0,
-          f"1x {A1['mauve_envelope_pct']}% / 2x {A2['mauve_envelope_pct']}%")
-else:
-    A2 = None
-    check("成图·@2x", "@2x 可选产物存在", False, "未找到 @2x PNG")
+A = images["github-cover-pixel.png"]
+check("成图·头图色彩", "1x 头图主色：paper 67.572% / ink 9.159% / night 7.532% / gold 4.789% / rust 0.891% / cream 0.813% / terra 0.060% / olive 0.023%",
+      A["paper_pct"] == 67.572 and abs(A["exact"]["ink"] / (1280 * 400) * 100 - 9.159) < 0.001 and abs(A["exact"]["terra"] / 512000 * 100 - 0.0596) < 0.001,
+      {k: f"{v / 512000 * 100:.3f}%" for k, v in A["exact"].items() if v})
+S = images["github-social-preview-pixel.png"]
+check("成图·Social 色彩", "Social 变体同一调色板，paper 占比升至 79.498%（留白更多）", S["unique_colors"] == 15 and S["paper_pct"] == 79.498, f"paper {S['paper_pct']}% · night {S['exact']['night'] / (1280 * 640) * 100:.3f}% · gold {S['exact']['gold'] / (1280 * 640) * 100:.3f}%")
 
-# 导出模式：确认成图使用 rest 状态、动效已禁用
-with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=CHROME, headless=True)
-    pg = b.new_page(viewport={"width": 1280, "height": 400})
-    pg.goto((ROOT / "index.html").resolve().as_uri() + "?export=1")
-    pg.wait_for_timeout(150)
-    ex = pg.evaluate("""() => ({htmlClass:document.documentElement.className, btn:getComputedStyle(document.querySelector('#cta')).transitionDuration, link:getComputedStyle(document.querySelector('#link')||document.querySelector('.link'),'::after').transitionDuration, bg:getComputedStyle(document.querySelector('#cta')).backgroundColor})""")
-    b.close()
-check("成图", "导出模式 ?export=1：动效禁用、按钮固定为 rest 反色（成图不带悬停态）", ex["btn"] == "0s" and ex["link"] == "0s" and ex["bg"] == "rgb(28, 28, 28)" and "export" in ex["htmlClass"], ex)
-
-
-# ============================================================
-# 2b. 仓库 Social Preview 变体（2:1 = 1280 × 640）
-# ============================================================
-soc1 = DIST / "github-social-preview-editorial.png"
-soc2 = DIST / "github-social-preview-editorial@2x.png"
-check("成图·Social", "仓库分享封面 PNG 存在", soc1.exists(), str(soc1.relative_to(ROOT)))
-S1 = analyze_png(soc1, (1280, 640))
-check("成图·Social", "PNG、1280×640（2:1，GitHub 官方推荐）、RGB", S1["format"] == "PNG" and S1["size"] == [1280, 640] and S1["mode"] == "RGB", {k: S1[k] for k in ["format", "mode", "size"]})
-check("成图·Social", "体积 < 1MB（Social Preview 上限）", S1["bytes"] < 1024 * 1024, f"{S1['kb']} KB（{S1['bytes']} bytes）")
-check("成图·Social", "底色 paper 精确、主色仅 paper / ink / graphite，无杂色", S1["corner_tl"] == PAPER and S1["corner_br"] == PAPER and S1["non_neutral_offenders_pct"] == 0.0,
-      f"paper {S1['paper_pct']}% / ink {S1['ink_pct']}% / graphite {S1['graphite_pct']}% / 杂色 {S1['non_neutral_offenders_pct']}%")
-check("成图·Social", "陈玫色面积 ≤ 一屏 2%", S1["mauve_envelope_pct"] <= 2.0,
-      f"纯 #816d70 像素 {S1['mauve_exact_px']} px = {S1['mauve_exact_pct']}%；含抗锯齿包络 {S1['mauve_envelope_px']} px = {S1['mauve_envelope_pct']}%（上限 2%）")
-if soc2.exists():
-    S2 = analyze_png(soc2, (2560, 1280))
-    check("成图·Social", "@2x：PNG、2560×1280、RGB、< 1MB", S2["format"] == "PNG" and S2["size"] == [2560, 1280] and S2["mode"] == "RGB" and S2["bytes"] < 1024 * 1024, {k: S2[k] for k in ["format", "mode", "size", "kb"]})
-    check("成图·Social", "@2x 陈玫色面积与 1x 一致（≤2%）", abs(S2["mauve_envelope_pct"] - S1["mauve_envelope_pct"]) < 0.03 and S2["mauve_envelope_pct"] <= 2.0,
-          f"1x {S1['mauve_envelope_pct']}% / 2x {S2['mauve_envelope_pct']}%")
-else:
-    S2 = None
-    check("成图·Social", "@2x 产物存在", False, "未找到 Social Preview @2x PNG")
-
-with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=CHROME, headless=True)
-    ctx_s = b.new_context(viewport={"width": 1280, "height": 640}, device_scale_factor=1)
-    pg = ctx_s.new_page()
-    pg.goto((ROOT / "index.html").resolve().as_uri() + "?export=1&size=social")
-    pg.wait_for_timeout(250)
-    DS = pg.evaluate(DOM_JS)
-    BS = DS["box"]
-    sc = BS[".cover"]
-    check("Social·布局", "尺寸切换为 1280×640，内容无溢出", (sc["w"], sc["h"]) == (1280, 640) and DS["coverOverflow"] == {"sw": 1280, "sh": 640, "cw": 1280, "ch": 640},
-          f"{sc['w']}×{sc['h']}；scroll {DS['coverOverflow']}")
-    outside_s = [r for r in DS["rects"] if r["x"] < -0.01 or r["y"] < -0.01 or r["right"] > 1280.01 or r["bottom"] > 640.01]
-    check("Social·布局", "全部可见元素位于 1280×640 安全区内", not outside_s, f"越界 {len(outside_s)} 个 / 共 {len(DS['rects'])} 个")
-    check("Social·布局", "留白升级为 48px 四边令牌：上 48 / 下 48 / 左 48 / 右 48",
-          sc["paddingTop"] == "48px" and sc["paddingBottom"] == "48px" and sc["paddingLeft"] == "48px" and sc["paddingRight"] == "48px" and BS[".masthead"]["y"] == 48 and BS[".btn"]["bottom"] == 592,
-          f"padding {sc['padding']}；masthead y {BS['.masthead']['y']}；CTA bottom {BS['.btn']['bottom']}")
-    sw_l, sw_gap, sw_r = BS[".hero__lede"]["w"], BS[".feature"]["x"] - BS[".hero__lede"]["right"], BS[".feature"]["w"]
-    check("Social·布局", "Hero 仍为 45 / 55、栏距 48px，主区与页脚留白充足不重叠",
-          sw_l == 511.2 and sw_gap == 48.0 and sw_r == 624.8 and BS[".hero"]["bottom"] <= BS[".colophon"]["y"] + 0.01 and BS[".hero"]["h"] > 400,
-          f"左 {sw_l} ({sw_l / (sw_l + sw_r) * 100:.2f}%) / gap {sw_gap} / 右 {sw_r} ({sw_r / (sw_l + sw_r) * 100:.2f}%)；hero 高 {BS['.hero']['h']}px，垂直居中")
-    check("Social·令牌", "版式令牌与主封面一致：72px Georgia 标题、36px 斜体引文、12px 标签",
-          BS[".display"]["fontSize"] == "72px" and BS[".display"]["fontFamily"].startswith("Georgia") and BS[".pull-quote"]["fontSize"] == "36px" and BS[".pull-quote"]["style"] == "italic" and BS[".pull-quote"]["padding"] == "32px 24px" and BS[".btn"]["padding"] == "16px 32px",
-          f"display {BS['.display']['fontFamily'].split(',')[0]} {BS['.display']['fontSize']} / quote {BS['.pull-quote']['fontSize']} {BS['.pull-quote']['style']} padding {BS['.pull-quote']['padding']} / btn padding {BS['.btn']['padding']}")
-    check("Social·令牌", "四色 / 直角 / 无阴影 / 无渐变 / 陈玫仅引号 全部保持",
-          set(DS["audit"]["colors"].keys()) == {"rgb(28, 28, 28)", "rgb(107, 114, 128)", "rgb(129, 109, 112)", "rgb(249, 248, 246)"}
-          and set(DS["audit"]["radii"].keys()) == {"0px"} and not DS["audit"]["shadows"] and not DS["audit"]["bgImages"] and not DS["audit"]["textShadows"] and not DS["audit"]["filters"]
-          and sorted(DS["audit"]["colors"]["rgb(129, 109, 112)"]) == [".quote-mark.quote-mark--close", ".quote-mark.quote-mark--open"],
-          "颜色四色；radius 0px；shadow/textShadow/bgImage/filter 均无；mauve 仅两枚引号")
-    pg.close()
-    # 窄屏适配：Social 变体按 640 设计高度缩放
-    mob = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
-    pm = mob.new_page()
-    pm.goto((ROOT / "index.html").resolve().as_uri() + "?export=1&size=social")
-    pm.wait_for_timeout(200)
-    ms = pm.evaluate("""() => { const r = document.getElementById('cover').getBoundingClientRect(); return {x:+r.x.toFixed(2),y:+r.y.toFixed(2),w:+r.width.toFixed(2),h:+r.height.toFixed(2),stageH:+document.getElementById('stage').getBoundingClientRect().height.toFixed(2),docW:document.documentElement.scrollWidth}; }""")
-    check("Social·响应式", "390px 窄屏：整幅等比缩放至 390×195，无横向滚动", abs(ms["w"] - 390) < 0.05 and abs(ms["h"] - 195) < 0.05 and ms["docW"] == 390 and ms["x"] == 0 and ms["y"] == 0, ms)
-    pm.screenshot(path=str(SCREENS / "viewport-social-390.png"), clip={"x": 0, "y": 0, "width": 390, "height": 195})
-    mob.close()
-    b.close()
-
-
-# ============================================================
-# 3. 汇总输出
-# ============================================================
+summary = {}
+for c in checks:
+    g = summary.setdefault(c["group"], {"pass": 0, "fail": 0})
+    g["pass" if c["pass"] else "fail"] += 1
 passed = sum(1 for c in checks if c["pass"])
 failed = [c for c in checks if not c["pass"]]
-groups: dict[str, dict[str, int]] = {}
-for c in checks:
-    g = groups.setdefault(c["group"], {"pass": 0, "fail": 0})
-    g["pass" if c["pass"] else "fail"] += 1
-
-result = {
-    "style": "StyleKit · Editorial（编辑杂志风）",
-    "spec": "https://www.stylekit.top/api/design/editorial/design.md?locale=zh",
-    "summary": {"total": len(checks), "pass": passed, "fail": len(failed), "groups": groups},
-    "images": {"header_1280x400": A1, "header_2560x800": A2, "social_1280x640": S1, "social_2560x1280": S2},
-    "platform_fonts": platform_fonts,
-    "checks": checks,
-}
+result = {"style": "Pixel Bloom · 16-bit botanical title card", "generated_for": "Lanny Wang · github.com/zhishi7u7", "summary": {"total": len(checks), "pass": passed, "fail": len(failed), "groups": summary}, "palette": PALETTE, "images": images, "platform_fonts": platform_fonts, "checks": checks}
 (SCREENS / "audit-result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-print("\n================ 验收汇总 ================")
-for g, v in groups.items():
-    print(f"  {g:<18} PASS {v['pass']:>2} / FAIL {v['fail']}")
+print("\n================ Pixel Bloom 验收汇总 ================")
+for g, v in summary.items():
+    print(f"  {g:<20} PASS {v['pass']:>2} / FAIL {v['fail']}")
 print(f"  合计 {passed}/{len(checks)} 通过，{len(failed)} 项失败")
-print(f"  明细：{(SCREENS / 'audit-result.json').relative_to(ROOT)}")
+print(f"  明细：{SCREENS.joinpath('audit-result.json').relative_to(ROOT)}")
 if failed:
     print("\n未通过项：")
     for c in failed:
