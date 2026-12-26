@@ -1,6 +1,6 @@
 {
   "project": "青山农场 · 像素风 GitHub 封面",
-  "generated_at": "2026-12-26 17:21 CST",
+  "generated_at": "2026-12-26 17:23 CST",
   "summary": {
     "total": 63,
     "passed": 63,
@@ -127,15 +127,15 @@
     },
     {
       "group": "README",
-      "name": "封面 → 问候 → 项目 → 签名 → 贡献盆景，结构与顺序保持不变",
+      "name": "封面 → 问候 → 项目 → 签名 → 像素小镇，结构与顺序保持不变",
       "pass": true,
       "observed": {
         "封面": 82,
         "问候": 227,
         "项目": 312,
         "签名": 990,
-        "盆景": 1054,
-        "结尾": 1146
+        "像素小镇": 1054,
+        "结尾": 1131
       }
     },
     {
@@ -161,15 +161,19 @@
     },
     {
       "group": "README",
-      "name": "贡献盆景仍位于全页最底部，保留 width=384 与 git-bonsai 来源题注",
+      "name": "git-village 像素小镇位于全页最底部，不锁 width、保留 git-village 来源题注",
       "pass": true,
-      "observed": "output/bonsai-growth.gif · width 384 · 指向 git-bonsai"
+      "observed": {
+        "tag": "<img src=\"village/village.gif\" alt=\"由我的 GitHub 公开提交记录生成的像素小镇\">",
+        "source": "https://github.com/raynbowy23/git-village",
+        "gifExists": true
+      }
     },
     {
       "group": "自动化",
-      "name": "bonsai 工作流保持每日定时 + 手动触发、contents: write 与固定 SHA",
+      "name": "git-village 工作流：每日定时 + 手动触发、contents: write、固定提交 SHA",
       "pass": true,
-      "observed": "cron 0 3 * * * UTC · workflow_dispatch · 固定 v1.0.0 SHA"
+      "observed": "cron 00:20 UTC（北京 08:20）· workflow_dispatch · v0.1.0 固定 SHA · earth · 旧 bonsai 工作流与 output 已移除"
     },
     {
       "group": "安全",
@@ -912,15 +916,21 @@
       }
     },
     {
-      "group": "贡献盆景",
-      "name": "output/bonsai-growth.gif 仍为可播放的多帧动画",
+      "group": "像素小镇",
+      "name": "village/village.gif 为透明背景、循环播放的多帧像素动画且 <1MB",
       "pass": true,
       "observed": {
         "size": [
-          256,
-          256
+          182,
+          134
         ],
-        "frames": 44
+        "frames": 289,
+        "bytes": 178207,
+        "loop": 0,
+        "alpha": [
+          0,
+          255
+        ]
       }
     }
   ]

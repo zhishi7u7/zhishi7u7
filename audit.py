@@ -113,16 +113,16 @@ check("字体资源", "两款字体均附 SIL OFL 许可证，@font-face 使用�
       and 'url("assets/fonts/fusion-pixel-12px-proportional-zh_hans.woff2")' in css_nc,
       "woff2 + OFL 1.1；font-display: block")
 
-# README：只保留主页内容，封面仍在顶部，盆景仍在底部
+# README：只保留主页内容，封面仍在顶部，git-village 像素小镇在底部
 pos_cover = readme.find('<img src="dist/github-cover-pixel@2x.png"')
 pos_intro = readme.find("## 你好，我是")
 pos_projects = readme.find("### 最近在做的项目")
 pos_quote = readme.find('<p align="center"><sub>')
-pos_tree_img = readme.find('<img src="output/bonsai-growth.gif"')
-pos_tree_caption = readme.find("我的 GitHub 贡献热力图，长成了这棵像素盆景")
-check("README", "封面 → 问候 → 项目 → 签名 → 贡献盆景，结构与顺序保持不变",
+pos_tree_img = readme.find('<img src="village/village.gif"')
+pos_tree_caption = readme.find("我的 GitHub 公开提交记录，长成了这座像素小镇")
+check("README", "封面 → 问候 → 项目 → 签名 → 像素小镇，结构与顺序保持不变",
       0 <= pos_cover < pos_intro < pos_projects < pos_quote < pos_tree_img < pos_tree_caption,
-      {"封面": pos_cover, "问候": pos_intro, "项目": pos_projects, "签名": pos_quote, "盆景": pos_tree_img, "结尾": pos_tree_caption})
+      {"封面": pos_cover, "问候": pos_intro, "项目": pos_projects, "签名": pos_quote, "像素小镇": pos_tree_img, "结尾": pos_tree_caption})
 check("README", "顶部封面仍引用 2x 成图，并写有有效的 alt 描述",
       0 <= pos_cover < pos_intro and (ROOT / "dist/github-cover-pixel@2x.png").exists()
       and bool(re.search(r'<img src="dist/github-cover-pixel@2x\.png" alt="[^"]{8,}"', readme)),
@@ -137,16 +137,19 @@ check("README", "封面整图包裹 CTA 目标链接（README 图片没有独立
 check("README", "主页正文干净：无技术命令、代码块、验收报告或脚本引用",
       not any(x in readme for x in ["render.sh", "audit.py", "PIXEL-验收报告", "```", "node --check", "python3 "]),
       "只保留个人主页内容")
-check("README", "贡献盆景仍位于全页最底部，保留 width=384 与 git-bonsai 来源题注",
-      pos_tree_img > 0 and 'width="384"' in readme and 'href="https://github.com/egorthinks/git-bonsai"' in readme
-      and (ROOT / "output/bonsai-growth.gif").exists(),
-      "output/bonsai-growth.gif · width 384 · 指向 git-bonsai")
+tree_tag_match = re.search(r'<img src="village/village\.gif"[^>]*>', readme)
+tree_tag = tree_tag_match.group(0) if tree_tag_match else ""
+check("README", "git-village 像素小镇位于全页最底部，不锁 width、保留 git-village 来源题注",
+      pos_tree_img > 0 and 'width=' not in tree_tag and 'href="https://github.com/raynbowy23/git-village"' in readme
+      and (ROOT / "village/village.gif").exists() and "bonsai" not in readme,
+      {"tag": tree_tag, "source": "https://github.com/raynbowy23/git-village", "gifExists": (ROOT / "village/village.gif").exists()})
 
-workflow = (ROOT / ".github/workflows/bonsai.yml").read_text(encoding="utf-8")
-check("自动化", "bonsai 工作流保持每日定时 + 手动触发、contents: write 与固定 SHA",
-      "egorthinks/git-bonsai@665258cab3f304cfb33a96fc7bf108cec1f452f3" in workflow
-      and 'cron: "0 3 * * *"' in workflow and "workflow_dispatch:" in workflow and "contents: write" in workflow,
-      "cron 0 3 * * * UTC · workflow_dispatch · 固定 v1.0.0 SHA")
+workflow = (ROOT / ".github/workflows/village.yml").read_text(encoding="utf-8")
+check("自动化", "git-village 工作流：每日定时 + 手动触发、contents: write、固定提交 SHA",
+      "raynbowy23/git-village@bc7e56331a5e2c63cffbeeba6347191652013fc8" in workflow
+      and 'cron: "20 0 * * *"' in workflow and "workflow_dispatch:" in workflow and "contents: write" in workflow
+      and "setting: earth" in workflow and not (ROOT / ".github/workflows/bonsai.yml").exists() and not (ROOT / "output").exists(),
+      "cron 00:20 UTC（北京 08:20）· workflow_dispatch · v0.1.0 固定 SHA · earth · 旧 bonsai 工作流与 output 已移除")
 
 # 本机路径 / 密钥泄漏扫描（只扫描当前生效源文件）
 leak_files = ["index.html", "scene.js", "content.js", "README.md", "render.sh"]
@@ -520,15 +523,18 @@ if "github-cover-pixel.png" in png_stats:
     check("画面内容", "采样核验：左上是蓝天、HUD 空白带为深木色、简介牌中心为暖羊皮纸色",
           sky_ok and hud_ok and plaque_ok, samples)
 
-# GIF 仍是动画
-gif = ROOT / "output" / "bonsai-growth.gif"
+# git-village 成图仍是动画
+gif = ROOT / "village" / "village.gif"
 if gif.exists():
     gim = Image.open(gif)
-    check("贡献盆景", "output/bonsai-growth.gif 仍为可播放的多帧动画",
-          getattr(gim, "n_frames", 1) > 1 and gim.size == (256, 256),
-          {"size": list(gim.size), "frames": getattr(gim, "n_frames", 1)})
+    n_frames = getattr(gim, "n_frames", 1)
+    alpha = gim.convert("RGBA").getchannel("A").getextrema()
+    check("像素小镇", "village/village.gif 为透明背景、循环播放的多帧像素动画且 <1MB",
+          gim.format == "GIF" and n_frames > 1 and gim.info.get("loop") == 0 and alpha[0] == 0
+          and gim.size[0] >= 64 and gim.size[1] >= 64 and gif.stat().st_size < 1024 * 1024,
+          {"size": list(gim.size), "frames": n_frames, "bytes": gif.stat().st_size, "loop": gim.info.get("loop"), "alpha": list(alpha)})
 else:
-    check("贡献盆景", "output/bonsai-growth.gif 存在", False, "missing")
+    check("像素小镇", "village/village.gif 存在", False, "missing")
 
 # ============================================================
 # 3. 输出 JSON 与验收报告
@@ -586,6 +592,7 @@ lines += [
     "- 标题、简介牌与底部 HUD 是 HTML/CSS 文本层，字体随仓库本地分发；下方农场为 320×100（社交预览 320×160）Canvas 逐像素原创绘制。",
     "- 画面元素：暖阳、层叠远山、松林、农舍与烟囱、苹果树、长凳与橘猫、母鸡、邮箱、彩色风车、盆景、谷仓、筒仓、荷兰风车、菜园（向日葵、玉米、圆白菜、胡萝卜、南瓜、草莓、西瓜）、稻草人与蓝鸟、浇水的小机器人、池塘、荷叶、芦苇与小鸭、蝴蝶与小花。",
     "- 社交预览加长天空另加热气球、风筝、飞鸟与云朵；底部 HUD 含 GitHub 链接、签名与按钮，HTML 中保留 hover / focus-visible / 响应式缩放。",
+    "- 主页最底部嵌入 `village/village.gif`：由 `raynbowy23/git-village` v0.1.0 按公开 GitHub 提交生成的透明背景循环像素小镇（当前 182×134、289 帧）；GitHub Actions 每天 00:20 UTC（北京 08:20）自动重绘并提交变化。",
     "- 全部图像保留在 `dist/`，来源脚本为 `index.html`、`scene.js`、`content.js` 与 `render.sh`。",
     "",
 ]
