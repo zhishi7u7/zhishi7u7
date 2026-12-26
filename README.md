@@ -18,25 +18,4 @@
 
 更多项目可以直接在 [我的仓库列表](https://github.com/zhishi7u7?tab=repositories) 查看。
 
-### 关于这张主页封面
-
-这张封面用 [StyleKit](https://www.stylekit.top/) 的「编辑杂志风」（editorial）重做：暖米纸 `#f9f8f6`、墨黑 `#1c1c1c`、衬线大标题、发丝线与大量留白，陈玫色 `#816d70` 只留给 Pull Quote 的引号。
-
-仓库里同时保留了可复现的源文件与验收：
-
-- `index.html`：可交互、可响应式的封面源文件，全部设计令牌集中声明
-- `content.js`：封面文案配置（署名、方向、简介、引文、账号）
-- `render.sh`：用本机无头 Chrome 导出 1280×400 主页头图与 1280×640 仓库分享封面，各含 1x / 2x
-- `audit.py`：源码 / 运行时 DOM / 成图三层自动验收，当前 **84 / 84** 项通过
-- [STYLEKIT-验收报告.md](STYLEKIT-验收报告.md)：规范逐项对照、实测数据与未验证边界
-- `dist/`：可直接上传 GitHub 的 PNG 成图
-
-```bash
-# 修改 content.js 后重新导出
-bash render.sh
-
-# 复核尺寸、色彩、字体、交互状态与响应式
-python3 audit.py
-```
-
 <p align="center"><sub>人生何处不青山。</sub></p>
