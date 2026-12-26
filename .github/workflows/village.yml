@@ -1,5 +1,6 @@
 # 用 raynbowy23/git-village 把公开 GitHub 提交画成像素小镇，并提交到 village/village.gif。
 # 文档：https://github.com/raynbowy23/git-village
+# 直接调用发布版二进制（而不是 composite Action），以便开启 --background scene 完整场景背景。
 name: Profile village
 
 on:
@@ -20,12 +21,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install git-village v0.1.0
+        # 下载 v0.1.0 的 Linux x86-64 发布二进制并校验 SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          archive="git-village-0.1.0-x86_64-unknown-linux-musl.tar.gz"
+          install_dir="$RUNNER_TEMP/git-village"
+          mkdir -p "$install_dir"
+          gh release download "v0.1.0" --repo raynbowy23/git-village --dir "$install_dir" \
+            --pattern "$archive" --pattern "$archive.sha256"
+          cd "$install_dir"
+          sha256sum -c "$archive.sha256"
+          tar -xzf "$archive"
+          echo "$install_dir" >> "$GITHUB_PATH"
+
       - name: Draw village from public commits
-        # v0.1.0，固定到完整提交 SHA；Action 会下载对应平台的发布二进制并校验 SHA-256
-        uses: raynbowy23/git-village@bc7e56331a5e2c63cffbeeba6347191652013fc8
-        with:
-          login: zhishi7u7
-          setting: historic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git-village collect zhishi7u7 --output "$RUNNER_TEMP/snapshot.json"
+          git-village render "$RUNNER_TEMP/snapshot.json" --output-dir village --setting historic --background scene
 
       - name: Commit changed village GIF
         run: |

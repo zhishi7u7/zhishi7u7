@@ -213,21 +213,21 @@ check("README", "签名「人生何处不青山」已去掉句号；签名与下
        "subTagsRemaining": readme.count("<sub>"), "captionFont": "10.5px → 14px（约 1.33 倍，GitHub README 支持的原生常规正文字号）"})
 tree_tag_match = re.search(r'<img src="village/village\.gif"[^>]*>', readme)
 tree_tag = tree_tag_match.group(0) if tree_tag_match else ""
-check("README", "git-village 像素小镇位于全页最底部并放大为 273×201 显示（原图 182×134 的 1.5 倍）；题注为六行诗，旧宣传句与来源链接已移除",
-      pos_tree_img > 0 and 'width="273"' in tree_tag and readme.count(poem_html) == 1
+check("README", "git-village 像素小镇位于全页最底部并铺满正文宽度显示（原图 768×512 完整场景背景）；题注为六行诗，旧宣传句与来源链接已移除",
+      pos_tree_img > 0 and 'width="100%"' in tree_tag and readme.count(poem_html) == 1
       and readme.rstrip().endswith("</p>") and pos_tree_caption > pos_tree_img
       and (ROOT / "village/village.gif").exists() and "bonsai" not in readme
       and "长成了这座像素小镇" not in readme and "git-village" not in readme and "raynbowy23" not in readme,
-      {"tag": tree_tag, "native": "182×134", "display": "273×201（1.5×）", "poemLines": poem_lines,
+      {"tag": tree_tag, "native": "768×512", "display": "100%（铺满正文宽度）", "poemLines": poem_lines,
        "oldCaptionRemoved": "长成了这座像素小镇" not in readme, "sourceLinkRemoved": "git-village" not in readme,
        "gifExists": (ROOT / "village/village.gif").exists()})
 
 workflow = (ROOT / ".github/workflows/village.yml").read_text(encoding="utf-8")
-check("自动化", "git-village 工作流：每日定时 + 手动触发、contents: write、固定提交 SHA",
-      "raynbowy23/git-village@bc7e56331a5e2c63cffbeeba6347191652013fc8" in workflow
+check("自动化", "git-village 工作流：每日定时 + 手动触发、contents: write、固定发布版本 v0.1.0 + SHA-256 校验、historic 完整场景背景",
+      "raynbowy23/git-village" in workflow and 'gh release download "v0.1.0"' in workflow and "sha256sum -c" in workflow
       and 'cron: "20 0 * * *"' in workflow and "workflow_dispatch:" in workflow and "contents: write" in workflow
-      and "setting: historic" in workflow and not (ROOT / ".github/workflows/bonsai.yml").exists() and not (ROOT / "output").exists(),
-      "cron 00:20 UTC（北京 08:20）· workflow_dispatch · v0.1.0 固定 SHA · historic · 旧 bonsai 工作流与 output 已移除")
+      and "--setting historic --background scene" in workflow and not (ROOT / ".github/workflows/bonsai.yml").exists() and not (ROOT / "output").exists(),
+      "cron 00:20 UTC（北京 08:20）· workflow_dispatch · 发布版 v0.1.0 + SHA-256 校验 · historic + --background scene 完整场景 · 旧 bonsai 工作流与 output 已移除")
 
 # 本机路径 / 密钥泄漏扫描（只扫描当前生效源文件）
 leak_files = ["index.html", "scene.js", "content.js", "projects.html", "README.md", "render.sh"]
@@ -606,9 +606,9 @@ if gif.exists():
     gim = Image.open(gif)
     n_frames = getattr(gim, "n_frames", 1)
     alpha = gim.convert("RGBA").getchannel("A").getextrema()
-    check("像素小镇", "village/village.gif 为透明背景、循环播放的多帧像素动画且 <1MB",
-          gim.format == "GIF" and n_frames > 1 and gim.info.get("loop") == 0 and alpha[0] == 0
-          and gim.size[0] >= 64 and gim.size[1] >= 64 and gif.stat().st_size < 1024 * 1024,
+    check("像素小镇", "village/village.gif 为不透明完整场景（黄昏天空 / 海面帆船 / 底部状态条）、循环播放的多帧像素动画且 <1MB",
+          gim.format == "GIF" and n_frames > 1 and gim.info.get("loop") == 0 and alpha[0] == 255 and alpha[1] == 255
+          and gim.size == (768, 512) and gif.stat().st_size < 1024 * 1024,
           {"size": list(gim.size), "frames": n_frames, "bytes": gif.stat().st_size, "loop": gim.info.get("loop"), "alpha": list(alpha)})
 else:
     check("像素小镇", "village/village.gif 存在", False, "missing")
@@ -671,7 +671,7 @@ lines += [
     "- 画面元素：暖阳、层叠远山、松林、农舍与烟囱、苹果树、长凳与橘猫、母鸡、邮箱、彩色风车、盆景、谷仓、筒仓、荷兰风车、菜园（向日葵、玉米、圆白菜、胡萝卜、南瓜、草莓、西瓜）、稻草人与蓝鸟、浇水的小机器人、池塘、荷叶、芦苇与小鸭、蝴蝶与小花。",
     "- 社交预览加长天空另加热气球、风筝、飞鸟与云朵；封面已移除底部 HUD 横条（GitHub / 签名 / View Projects 按钮），仅在底边保留一条 12px 高、无任何文字的棕色窄木边（2px 暖棕高光上沿 + 8px 木色主体 + 2px 深褐暗线，`div.trim` 空元素且 `aria-hidden`），其余农场草甸自然延伸到木边上方；HTML 保留响应式缩放。",
     "- 「最近在做的项目」改为像素任务板：`projects.html` 复用农场封面色板与两款本地像素字体，导出深木挂牌标题、三张可点击的羊皮纸任务卡（SalesPilot / self-evolving-agent / reimburseguard-agent，各配原创 16×16 图标：增长柱状图 / 头顶嫩芽的机器人 / 带对勾的盾牌）与金色「更多项目 → 我的仓库列表」按钮；透明 RGBA、0 圆角、全硬偏移阴影。",
-    "- 主页最底部嵌入 `village/village.gif`：由 `raynbowy23/git-village` v0.1.0 按公开 GitHub 提交生成的透明背景循环像素小镇（当前原图 182×134、288 帧，historic 历史设定）；README 通过 `width=\"273\"` 将其放大为 273×201 显示（1.5 倍、保持原比例，GitHub 移动端 `max-width:100%` 自动适配），工作流仍每日 00:20 UTC（北京 08:20）更新原始 GIF。",
+    "- 主页最底部嵌入 `village/village.gif`：由 `raynbowy23/git-village` v0.1.0 按公开 GitHub 提交生成的透明背景循环像素小镇（当前原图 768×512、288 帧，historic 历史设定 + `--background scene` 完整场景：黄昏天空、海面帆船、复古状态条）；README 通过 `width=\"100%\"` 铺满正文宽度显示（GitHub 移动端 `max-width:100%` 自动适配），工作流仍每日 00:20 UTC（北京 08:20）更新原始 GIF。",
     "- 签名改为「人生何处不青山」（去掉句号）；签名与像素小镇下方的六行小诗一起从 `<sub>` 小字（10.5px）升为正常正文段落（14px，约 1.33 倍，是 GitHub README 在不改用标题/粗体、不引入图片的前提下支持的原生最大常规字号）；六行小诗为风掠过青草 / 会流泪的心 / 被风带走 / 草不问我为什么 / 只一浪一浪地 / 把风送远；不再显示旧宣传句与 git-village 来源链接。",
     "- 全部图像保留在 `dist/`，来源脚本为 `index.html`、`scene.js`、`content.js` 与 `render.sh`。",
     "",
