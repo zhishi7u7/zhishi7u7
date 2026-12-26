@@ -1,6 +1,6 @@
 {
   "project": "青山农场 · 像素风 GitHub 封面",
-  "generated_at": "2026-12-26 20:51 CST",
+  "generated_at": "2026-12-26 21:01 CST",
   "summary": {
     "total": 82,
     "passed": 82,
@@ -326,12 +326,12 @@
     },
     {
       "group": "README",
-      "name": "git-village 像素小镇位于全页最底部并放大为 364×268 显示（原图 182×134 的 2 倍）；题注为六行诗，旧宣传句与来源链接已移除",
+      "name": "git-village 像素小镇位于全页最底部并放大为 273×201 显示（原图 182×134 的 1.5 倍）；题注为六行诗，旧宣传句与来源链接已移除",
       "pass": true,
       "observed": {
-        "tag": "<img src=\"village/village.gif\" alt=\"由我的 GitHub 公开提交记录生成的像素小镇\" width=\"364\">",
+        "tag": "<img src=\"village/village.gif\" alt=\"由我的 GitHub 公开提交记录生成的像素小镇\" width=\"273\">",
         "native": "182×134",
-        "display": "364×268（2×）",
+        "display": "273×201（1.5×）",
         "poemLines": [
           "风掠过青草",
           "会流泪的心",
