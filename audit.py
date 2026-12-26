@@ -100,6 +100,11 @@ check("源码", "封面底部 HUD、跳转按钮及其样式和文案配置均�
                "linkLabel", "quoteNote", "profileUrl", "ctaUrl", "View Projects"])
       and not re.search(r"\.btn(?:\b|__)", css_nc),
       "index.html 与 content.js 不再包含底部横条、按钮或相关字段")
+check("源码", "底部窄木边为独立的纯装饰空元素：12px 高、aria-hidden、不承载任何文字",
+      '<div class="trim" aria-hidden="true"></div>' in index_src
+      and re.search(r"\.trim\s*\{[^}]*height:\s*12px;", css_nc, re.S) is not None
+      and "content:" not in re.search(r"\.trim\s*\{([^}]*)\}", css_nc, re.S).group(1),
+      "div.trim 空元素 · CSS 高 12px · 无 ::before/::after 文案")
 
 # 像素任务板：与农场封面同一套字体与色板，只保留前三个项目
 projects_css = re.search(r"<style>(.*?)</style>", projects_src, re.S).group(1)
@@ -249,6 +254,7 @@ SNAPSHOT_JS = r"""
   const cover = box(q('#cover'));
   const title = box(q('.title'));
   const plaque = box(q('.plaque'));
+  const trim = q('.trim');
   return {
     cover, stage: box(q('#stage')), overlay: box(q('.overlay')), farm: box(q('#farm')),
     kicker: box(q('.kicker')), title, plaque, role: box(q('.role')), intro: box(q('.intro')),
@@ -271,6 +277,14 @@ SNAPSHOT_JS = r"""
     hasHud: !!q('.hud'),
     interactiveCount: qa('#cover a, #cover button, #cover [role="button"]').length,
     coverText: q('#cover').innerText,
+    trim: box(trim),
+    trimText: trim.innerText,
+    trimChildCount: trim.children.length,
+    trimBg: getComputedStyle(trim).backgroundColor,
+    trimTopColor: getComputedStyle(trim).borderTopColor,
+    trimTopWidth: getComputedStyle(trim).borderTopWidth,
+    trimBottomColor: getComputedStyle(trim).borderBottomColor,
+    trimBottomWidth: getComputedStyle(trim).borderBottomWidth,
     fonts: [...document.fonts].map(f => [f.family.replace(/["']/g, ''), f.status]),
     overflow: {
       coverSw: q('#cover').scrollWidth, coverSh: q('#cover').scrollHeight,
@@ -328,11 +342,21 @@ def runtime_header_checks(tag: str, d: dict, social: bool) -> None:
     check(tag, "封面文案全部来自 content.js，data-field 仅覆盖小标题 / 标题 / 身份 / 简介 4 类",
           text_match and d["fieldKeys"] == ["intro", "kicker", "nameLatin", "role"],
           {"texts": d["texts"], "fieldKeys": d["fieldKeys"]})
-    check(tag, "底部横条已移除：无 .hud、无内层按钮，也不存在旧 HUD 文案",
+    check(tag, "旧 HUD 已移除：无 .hud、无内层按钮，也不存在旧 HUD 文案",
           not d["hasHud"] and d["interactiveCount"] == 0
           and all(x not in d["coverText"] for x in ["View Projects", "GitHub /", "人生何处不青山"]),
           {"hasHud": d["hasHud"], "interactiveCount": d["interactiveCount"], "coverText": d["coverText"]})
-    check(tag, "农场 Canvas 铺满整张封面，底部不再为 HUD 留出遮挡带",
+    check(tag, "底部只保留 12px 高的无字棕色窄木边，铺满整条底边且内部零文本节点",
+          d["trim"]["h"] == 12 and abs(d["trim"]["bottom"] - ch) < 0.1
+          and abs(d["trim"]["x"] - d["cover"]["x"]) < 0.1 and abs(d["trim"]["w"] - cw) < 0.1
+          and d["trimText"] == "" and d["trimChildCount"] == 0
+          and d["trimBg"] == "rgb(74, 44, 29)"
+          and d["trimTopColor"] == "rgb(134, 84, 53)" and d["trimTopWidth"] == "2px"
+          and d["trimBottomColor"] == "rgb(36, 21, 14)" and d["trimBottomWidth"] == "2px",
+          {"trim": d["trim"], "text": d["trimText"], "children": d["trimChildCount"],
+           "bg": d["trimBg"], "top": [d["trimTopColor"], d["trimTopWidth"]],
+           "bottom": [d["trimBottomColor"], d["trimBottomWidth"]]})
+    check(tag, "农场 Canvas 铺满整张封面，木边仅贴底轻覆 12px、不占用独立布局高度",
           abs(d["farm"]["y"] - d["cover"]["y"]) < 0.1 and abs(d["farm"]["bottom"] - d["cover"]["bottom"]) < 0.1
           and abs(d["farm"]["h"] - ch) < 0.1 and abs(d["farm"]["w"] - cw) < 0.1,
           {"farm": d["farm"], "cover": d["cover"]})
@@ -354,11 +378,11 @@ def runtime_header_checks(tag: str, d: dict, social: bool) -> None:
           d["plaque"]["bottom"] <= (290 if social else 200),
           {"plaqueBottom": round(d["plaque"]["bottom"], 1), "limit": 290 if social else 200})
     if social:
-        check(tag, "社交预览（1280×640）启用 cover--social 加长布局，底部同样无横条",
+        check(tag, "社交预览（1280×640）启用 cover--social 加长布局，底部同样只有窄木边",
               d["socialClass"] and not d["hasHud"],
               {"socialClass": d["socialClass"], "hasHud": d["hasHud"]})
     else:
-        check(tag, "主页头图（1280×400）使用标准布局，底部同样无横条",
+        check(tag, "主页头图（1280×400）使用标准布局，底部同样只有窄木边",
               not d["socialClass"] and not d["hasHud"],
               {"socialClass": d["socialClass"], "hasHud": d["hasHud"]})
 
@@ -526,22 +550,31 @@ if "github-cover-pixel.png" in png_stats:
         "暖光窗": ((255, 213, 115), 500),
         "中层草绿": ((108, 170, 82), 3000),
         "底部草甸": ((90, 152, 69), 20000),
+        "木边主体": ((74, 44, 29), 10000),
+        "木边上沿": ((134, 84, 53), 2400),
+        "木边暗线": ((36, 21, 14), 2400),
     }
     cover = {k: cnt.get(rgb, 0) for k, (rgb, _) in palette_expect.items()}
     ok = all(cover[k] >= minimum for k, (_, minimum) in palette_expect.items())
-    check("画面内容", "农场关键配色齐全：天空 / 屋顶 / 谷仓 / 羊皮纸 / 池塘 / 草地 / 暖窗 / 底部草甸",
+    check("画面内容", "农场关键配色齐全：天空 / 屋顶 / 谷仓 / 羊皮纸 / 池塘 / 草地 / 暖窗 / 底部草甸 / 底部木边",
           ok, {"覆盖像素": cover, "最低要求": {k: v for k, (_, v) in palette_expect.items()}})
-    # 采样：左上天空取像素；简介牌中心与底部 40px 取区域主色（文案长短变化也不影响）
+    # 采样：左上天空；简介牌中心；木边上方草甸；底部 12px 木边的上沿 / 主体 / 暗线
     im = Image.open(DIST / "github-cover-pixel.png").convert("RGB")
     sky_px = im.getpixel((10, 10))
     plaque_mode = Counter(im.crop((530, 128, 750, 188)).getdata()).most_common(1)[0][0]
-    bottom_mode = Counter(im.crop((0, 360, 1280, 400)).getdata()).most_common(1)[0][0]
-    samples = {"sky_topleft": sky_px, "plaque_center_mode": plaque_mode, "bottom_mode": bottom_mode}
+    meadow_mode = Counter(im.crop((0, 360, 1280, 388)).getdata()).most_common(1)[0][0]
+    trim_mode = Counter(im.crop((0, 388, 1280, 400)).getdata()).most_common(1)[0][0]
+    trim_top_px = im.getpixel((640, 388))
+    trim_bottom_px = im.getpixel((640, 399))
+    samples = {"sky_topleft": sky_px, "plaque_center_mode": plaque_mode,
+               "meadow_above_trim_mode": meadow_mode, "trim_top_px": trim_top_px,
+               "trim_body_mode": trim_mode, "trim_bottom_px": trim_bottom_px}
     sky_ok = sky_px[2] > sky_px[0] + 80
     plaque_ok = plaque_mode[0] > 180 and plaque_mode[1] > 150 and plaque_mode[2] < plaque_mode[0] - 20
-    bottom_ok = bottom_mode[1] > bottom_mode[0] + 40 and bottom_mode[1] > 100
-    check("画面内容", "采样核验：左上是蓝天、简介牌中心为暖羊皮纸色、底部 40px 为农场草甸主色（无深色横条）",
-          sky_ok and plaque_ok and bottom_ok, samples)
+    meadow_ok = meadow_mode[1] > meadow_mode[0] + 40 and meadow_mode[1] > 100
+    trim_ok = trim_top_px == (134, 84, 53) and trim_mode == (74, 44, 29) and trim_bottom_px == (36, 21, 14)
+    check("画面内容", "采样核验：左上蓝天、简介牌暖羊皮纸、木边上方为草甸、最底 12px 为上亮 / 中棕 / 下暗的窄木边",
+          sky_ok and plaque_ok and meadow_ok and trim_ok, samples)
 
 # git-village 成图仍是动画
 gif = ROOT / "village" / "village.gif"
@@ -609,9 +642,9 @@ if failed:
 lines += [
     "## 设计说明",
     "",
-    "- 标题与简介牌是 HTML/CSS 文本层，字体随仓库本地分发；背景农场为 320×100（社交预览 320×160）Canvas 逐像素原创绘制并铺满整张封面。",
+    "- 标题与简介牌是 HTML/CSS 文本层，字体随仓库本地分发；背景农场为 320×100（社交预览 320×160）Canvas 逐像素原创绘制并铺满整张封面，最底部由 12px 无字木边收口。",
     "- 画面元素：暖阳、层叠远山、松林、农舍与烟囱、苹果树、长凳与橘猫、母鸡、邮箱、彩色风车、盆景、谷仓、筒仓、荷兰风车、菜园（向日葵、玉米、圆白菜、胡萝卜、南瓜、草莓、西瓜）、稻草人与蓝鸟、浇水的小机器人、池塘、荷叶、芦苇与小鸭、蝴蝶与小花。",
-    "- 社交预览加长天空另加热气球、风筝、飞鸟与云朵；封面已移除底部 HUD 横条（GitHub / 签名 / View Projects 按钮），农场草甸延伸至画面最底边，HTML 保留响应式缩放。",
+    "- 社交预览加长天空另加热气球、风筝、飞鸟与云朵；封面已移除底部 HUD 横条（GitHub / 签名 / View Projects 按钮），仅在底边保留一条 12px 高、无任何文字的棕色窄木边（2px 暖棕高光上沿 + 8px 木色主体 + 2px 深褐暗线，`div.trim` 空元素且 `aria-hidden`），其余农场草甸自然延伸到木边上方；HTML 保留响应式缩放。",
     "- 「最近在做的项目」改为像素任务板：`projects.html` 复用农场封面色板与两款本地像素字体，导出深木挂牌标题、三张可点击的羊皮纸任务卡（SalesPilot / self-evolving-agent / reimburseguard-agent，各配原创 16×16 图标：增长柱状图 / 头顶嫩芽的机器人 / 带对勾的盾牌）与金色「更多项目 → 我的仓库列表」按钮；透明 RGBA、0 圆角、全硬偏移阴影。",
     "- 主页最底部嵌入 `village/village.gif`：由 `raynbowy23/git-village` v0.1.0 按公开 GitHub 提交生成的透明背景循环像素小镇（当前 182×134、289 帧）；GitHub Actions 每天 00:20 UTC（北京 08:20）自动重绘并提交变化。",
     "- 像素小镇下方题注改为六行小诗：风掠过青草 / 会流泪的心 / 被风带走 / 草不问我为什么 / 只一浪一浪地 / 把风送远；不再显示旧宣传句与 git-village 来源链接。",

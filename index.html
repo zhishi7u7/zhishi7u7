@@ -258,6 +258,20 @@
       white-space: nowrap;
     }
 
+    /* ---------- 底部窄木边：仅装饰，不放文字 ---------- */
+    .trim {
+      position: absolute;
+      z-index: 5;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 12px;
+      background: #4a2c1d;
+      border-top: 2px solid #865435;
+      border-bottom: 2px solid #24150e;
+      pointer-events: none;
+    }
+
     /* ---------- 社交预览（1280 × 640）加长版 ---------- */
     .cover--social .overlay { padding-top: 28px; }
     .cover--social .kicker { font-size: 24px; line-height: 28px; gap: 12px; }
@@ -401,6 +415,8 @@
           <p class="intro" data-field="intro">构建 AI Agent 与开源工具，也做一些前端实验。</p>
         </section>
       </div>
+
+      <div class="trim" aria-hidden="true"></div>
 
     </article>
   </div>
