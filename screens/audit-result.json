@@ -1,9 +1,9 @@
 {
   "project": "青山农场 · 像素风 GitHub 封面",
-  "generated_at": "2026-12-26 21:01 CST",
+  "generated_at": "2026-12-26 21:07 CST",
   "summary": {
-    "total": 82,
-    "passed": 82,
+    "total": 83,
+    "passed": 83,
     "failed": 0
   },
   "png_stats": {
@@ -282,8 +282,8 @@
         "卡3": 900,
         "更多按钮": 1123,
         "签名": 1202,
-        "像素小镇": 1266,
-        "六行诗": 1350
+        "像素小镇": 1254,
+        "六行诗": 1338
       }
     },
     {
@@ -323,6 +323,17 @@
       "name": "主页正文干净：无技术命令、代码块、验收报告或脚本引用",
       "pass": true,
       "observed": "只保留个人主页内容"
+    },
+    {
+      "group": "README",
+      "name": "签名「人生何处不青山」已去掉句号；签名与下方六行诗均由 <sub> 小字升为正常正文段落（10.5px → 14px）",
+      "pass": true,
+      "observed": {
+        "signature": "人生何处不青山",
+        "periodRemoved": true,
+        "subTagsRemaining": 0,
+        "captionFont": "10.5px → 14px（约 1.33 倍，GitHub README 支持的原生常规正文字号）"
+      }
     },
     {
       "group": "README",

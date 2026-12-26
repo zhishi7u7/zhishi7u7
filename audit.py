@@ -164,10 +164,10 @@ pos_card1 = readme.find('<img src="dist/project-salespilot@2x.png"')
 pos_card2 = readme.find('<img src="dist/project-self-evolving-agent@2x.png"')
 pos_card3 = readme.find('<img src="dist/project-reimburseguard-agent@2x.png"')
 pos_more_button = readme.find('<img src="dist/projects-more@2x.png"')
-pos_quote = readme.find('<p align="center"><sub>')
+pos_quote = readme.find('<p align="center">人生何处不青山</p>')
 pos_tree_img = readme.find('<img src="village/village.gif"')
 poem_lines = ["风掠过青草", "会流泪的心", "被风带走", "草不问我为什么", "只一浪一浪地", "把风送远"]
-poem_html = "<sub>" + "<br>".join(poem_lines) + "</sub>"
+poem_html = "<br>".join(poem_lines)
 pos_tree_caption = readme.find(poem_html)
 check("README", "封面 → 问候 → 像素任务板标题 → 三张任务卡 → 更多项目 → 签名 → 像素小镇 → 六行诗",
       0 <= pos_cover < pos_intro < pos_projects < pos_card1 < pos_card2 < pos_card3 < pos_more_button < pos_quote < pos_tree_img < pos_tree_caption,
@@ -204,6 +204,13 @@ check("README", "像素任务板标题与「更多项目 → 我的仓库列表�
 check("README", "主页正文干净：无技术命令、代码块、验收报告或脚本引用",
       not any(x in readme for x in ["render.sh", "audit.py", "PIXEL-验收报告", "```", "node --check", "python3 "]),
       "只保留个人主页内容")
+check("README", "签名「人生何处不青山」已去掉句号；签名与下方六行诗均由 <sub> 小字升为正常正文段落（10.5px → 14px）",
+      '<p align="center">人生何处不青山</p>' in readme
+      and "人生何处不青山。" not in readme
+      and "<sub>" not in readme and "</sub>" not in readme
+      and poem_html in readme,
+      {"signature": "人生何处不青山", "periodRemoved": "人生何处不青山。" not in readme,
+       "subTagsRemaining": readme.count("<sub>"), "captionFont": "10.5px → 14px（约 1.33 倍，GitHub README 支持的原生常规正文字号）"})
 tree_tag_match = re.search(r'<img src="village/village\.gif"[^>]*>', readme)
 tree_tag = tree_tag_match.group(0) if tree_tag_match else ""
 check("README", "git-village 像素小镇位于全页最底部并放大为 273×201 显示（原图 182×134 的 1.5 倍）；题注为六行诗，旧宣传句与来源链接已移除",
@@ -665,7 +672,7 @@ lines += [
     "- 社交预览加长天空另加热气球、风筝、飞鸟与云朵；封面已移除底部 HUD 横条（GitHub / 签名 / View Projects 按钮），仅在底边保留一条 12px 高、无任何文字的棕色窄木边（2px 暖棕高光上沿 + 8px 木色主体 + 2px 深褐暗线，`div.trim` 空元素且 `aria-hidden`），其余农场草甸自然延伸到木边上方；HTML 保留响应式缩放。",
     "- 「最近在做的项目」改为像素任务板：`projects.html` 复用农场封面色板与两款本地像素字体，导出深木挂牌标题、三张可点击的羊皮纸任务卡（SalesPilot / self-evolving-agent / reimburseguard-agent，各配原创 16×16 图标：增长柱状图 / 头顶嫩芽的机器人 / 带对勾的盾牌）与金色「更多项目 → 我的仓库列表」按钮；透明 RGBA、0 圆角、全硬偏移阴影。",
     "- 主页最底部嵌入 `village/village.gif`：由 `raynbowy23/git-village` v0.1.0 按公开 GitHub 提交生成的透明背景循环像素小镇（当前原图 182×134、289 帧）；README 通过 `width=\"273\"` 将其放大为 273×201 显示（1.5 倍、保持原比例，GitHub 移动端 `max-width:100%` 自动适配），工作流仍每日 00:20 UTC（北京 08:20）更新原始 GIF。",
-    "- 像素小镇下方题注改为六行小诗：风掠过青草 / 会流泪的心 / 被风带走 / 草不问我为什么 / 只一浪一浪地 / 把风送远；不再显示旧宣传句与 git-village 来源链接。",
+    "- 签名改为「人生何处不青山」（去掉句号）；签名与像素小镇下方的六行小诗一起从 `<sub>` 小字（10.5px）升为正常正文段落（14px，约 1.33 倍，是 GitHub README 在不改用标题/粗体、不引入图片的前提下支持的原生最大常规字号）；六行小诗为风掠过青草 / 会流泪的心 / 被风带走 / 草不问我为什么 / 只一浪一浪地 / 把风送远；不再显示旧宣传句与 git-village 来源链接。",
     "- 全部图像保留在 `dist/`，来源脚本为 `index.html`、`scene.js`、`content.js` 与 `render.sh`。",
     "",
 ]

@@ -24,10 +24,10 @@
   <a href="https://github.com/zhishi7u7?tab=repositories"><img src="dist/projects-more@2x.png" alt="更多项目：我的仓库列表" width="100%"></a>
 </p>
 
-<p align="center"><sub>人生何处不青山。</sub></p>
+<p align="center">人生何处不青山</p>
 
 <p align="center">
   <img src="village/village.gif" alt="由我的 GitHub 公开提交记录生成的像素小镇" width="273">
   <br>
-  <sub>风掠过青草<br>会流泪的心<br>被风带走<br>草不问我为什么<br>只一浪一浪地<br>把风送远</sub>
+  风掠过青草<br>会流泪的心<br>被风带走<br>草不问我为什么<br>只一浪一浪地<br>把风送远
 </p>
