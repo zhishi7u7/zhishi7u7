@@ -1,1376 +1,927 @@
 {
-  "style": "Pixel Bloom · 16-bit botanical title card",
-  "generated_for": "Lanny Wang · github.com/zhishi7u7",
+  "project": "青山农场 · 像素风 GitHub 封面",
+  "generated_at": "2026-12-26 17:21 CST",
   "summary": {
-    "total": 83,
-    "pass": 83,
-    "fail": 0,
-    "groups": {
-      "源码": {
-        "pass": 3,
-        "fail": 0
-      },
-      "字体资源": {
-        "pass": 3,
-        "fail": 0
-      },
-      "README·顺序": {
-        "pass": 1,
-        "fail": 0
-      },
-      "README·封面": {
-        "pass": 1,
-        "fail": 0
-      },
-      "README·干净": {
-        "pass": 1,
-        "fail": 0
-      },
-      "README·盆景": {
-        "pass": 1,
-        "fail": 0
-      },
-      "自动化": {
-        "pass": 1,
-        "fail": 0
-      },
-      "布局": {
-        "pass": 12,
-        "fail": 0
-      },
-      "色彩": {
-        "pass": 3,
-        "fail": 0
-      },
-      "对比度": {
-        "pass": 1,
-        "fail": 0
-      },
-      "字体·拉丁": {
-        "pass": 3,
-        "fail": 0
-      },
-      "字体·中文": {
-        "pass": 5,
-        "fail": 0
-      },
-      "字体·符号": {
-        "pass": 1,
-        "fail": 0
-      },
-      "字体": {
-        "pass": 2,
-        "fail": 0
-      },
-      "形状": {
-        "pass": 2,
-        "fail": 0
-      },
-      "像素语言": {
-        "pass": 4,
-        "fail": 0
-      },
-      "组件": {
-        "pass": 2,
-        "fail": 0
-      },
-      "内容": {
-        "pass": 2,
-        "fail": 0
-      },
-      "可访问性": {
-        "pass": 4,
-        "fail": 0
-      },
-      "交互·Button": {
-        "pass": 4,
-        "fail": 0
-      },
-      "交互·Link": {
-        "pass": 3,
-        "fail": 0
-      },
-      "成图": {
-        "pass": 13,
-        "fail": 0
-      },
-      "响应式": {
-        "pass": 3,
-        "fail": 0
-      },
-      "主题": {
-        "pass": 1,
-        "fail": 0
-      },
-      "Social·布局": {
-        "pass": 3,
-        "fail": 0
-      },
-      "Social·令牌": {
-        "pass": 1,
-        "fail": 0
-      },
-      "Social·响应式": {
-        "pass": 1,
-        "fail": 0
-      },
-      "成图·头图色彩": {
-        "pass": 1,
-        "fail": 0
-      },
-      "成图·Social 色彩": {
-        "pass": 1,
-        "fail": 0
-      }
-    }
+    "total": 63,
+    "passed": 63,
+    "failed": 0
   },
-  "palette": {
-    "paper": "#f3e8cf",
-    "ink": "#1f1813",
-    "ink_soft": "#4f3a2d",
-    "bark": "#7a4129",
-    "rust": "#a64b2d",
-    "terra": "#d27a4d",
-    "gold": "#e7ad4f",
-    "olive": "#8e9858",
-    "cream": "#fff1d2",
-    "night": "#271b16",
-    "leaf_hi": "#c9c97c"
-  },
-  "images": {
+  "png_stats": {
     "github-cover-pixel.png": {
-      "path": "dist/github-cover-pixel.png",
-      "format": "PNG",
-      "mode": "RGB",
       "size": [
         1280,
         400
       ],
-      "bytes": 10181,
-      "kb": 9.9,
-      "unique_colors": 15,
-      "top_colors": [
-        {
-          "hex": "#f3e8cf",
-          "pct": 67.572
-        },
-        {
-          "hex": "#1f1813",
-          "pct": 9.159
-        },
-        {
-          "hex": "#271b16",
-          "pct": 7.532
-        },
-        {
-          "hex": "#e7ad4f",
-          "pct": 4.789
-        },
-        {
-          "hex": "#2f231d",
-          "pct": 4.051
-        },
-        {
-          "hex": "#2e221c",
-          "pct": 2.627
-        },
-        {
-          "hex": "#a64b2d",
-          "pct": 0.891
-        },
-        {
-          "hex": "#7a4129",
-          "pct": 0.83
-        },
-        {
-          "hex": "#fff1d2",
-          "pct": 0.812
-        },
-        {
-          "hex": "#4f3a2d",
-          "pct": 0.738
-        },
-        {
-          "hex": "#2f221d",
-          "pct": 0.665
-        },
-        {
-          "hex": "#2e221d",
-          "pct": 0.234
-        },
-        {
-          "hex": "#d27a4d",
-          "pct": 0.06
-        },
-        {
-          "hex": "#8e9858",
-          "pct": 0.023
-        },
-        {
-          "hex": "#c9c97c",
-          "pct": 0.016
-        }
-      ],
-      "named_palette_pct": 100.0,
-      "paper_pct": 67.572,
-      "paper_px": 345970,
-      "exact": {
-        "paper": 345970,
-        "ink": 46893,
-        "ink_soft": 3780,
-        "bark": 4248,
-        "rust": 4563,
-        "terra": 305,
-        "gold": 24518,
-        "olive": 120,
-        "cream": 4160,
-        "night": 38566,
-        "leaf_hi": 84
-      }
+      "mode": "RGB",
+      "bytes": 31395,
+      "colors": 757
     },
     "github-cover-pixel@2x.png": {
-      "path": "dist/github-cover-pixel@2x.png",
-      "format": "PNG",
-      "mode": "RGB",
       "size": [
         2560,
         800
       ],
-      "bytes": 21001,
-      "kb": 20.5,
-      "unique_colors": 15,
-      "top_colors": [
-        {
-          "hex": "#f3e8cf",
-          "pct": 67.572
-        },
-        {
-          "hex": "#1f1813",
-          "pct": 9.159
-        },
-        {
-          "hex": "#271b16",
-          "pct": 7.546
-        },
-        {
-          "hex": "#e7ad4f",
-          "pct": 4.789
-        },
-        {
-          "hex": "#2f231d",
-          "pct": 4.143
-        },
-        {
-          "hex": "#2e221c",
-          "pct": 2.721
-        },
-        {
-          "hex": "#a64b2d",
-          "pct": 0.891
-        },
-        {
-          "hex": "#7a4129",
-          "pct": 0.83
-        },
-        {
-          "hex": "#fff1d2",
-          "pct": 0.812
-        },
-        {
-          "hex": "#4f3a2d",
-          "pct": 0.738
-        },
-        {
-          "hex": "#2f221d",
-          "pct": 0.585
-        },
-        {
-          "hex": "#2e221d",
-          "pct": 0.113
-        },
-        {
-          "hex": "#d27a4d",
-          "pct": 0.061
-        },
-        {
-          "hex": "#8e9858",
-          "pct": 0.023
-        },
-        {
-          "hex": "#c9c97c",
-          "pct": 0.016
-        }
-      ],
-      "named_palette_pct": 100.0,
-      "paper_pct": 67.572,
-      "paper_px": 1383880,
-      "exact": {
-        "paper": 1383880,
-        "ink": 187572,
-        "ink_soft": 15120,
-        "bark": 16992,
-        "rust": 18252,
-        "terra": 1240,
-        "gold": 98072,
-        "olive": 480,
-        "cream": 16640,
-        "night": 154543,
-        "leaf_hi": 336
-      }
+      "mode": "RGB",
+      "bytes": 48463,
+      "colors": 806
     },
     "github-social-preview-pixel.png": {
-      "path": "dist/github-social-preview-pixel.png",
-      "format": "PNG",
-      "mode": "RGB",
       "size": [
         1280,
         640
       ],
-      "bytes": 11668,
-      "kb": 11.4,
-      "unique_colors": 15,
-      "top_colors": [
-        {
-          "hex": "#f3e8cf",
-          "pct": 79.498
-        },
-        {
-          "hex": "#1f1813",
-          "pct": 5.959
-        },
-        {
-          "hex": "#271b16",
-          "pct": 4.708
-        },
-        {
-          "hex": "#e7ad4f",
-          "pct": 2.993
-        },
-        {
-          "hex": "#2f231d",
-          "pct": 2.513
-        },
-        {
-          "hex": "#2e221c",
-          "pct": 1.674
-        },
-        {
-          "hex": "#a64b2d",
-          "pct": 0.557
-        },
-        {
-          "hex": "#7a4129",
-          "pct": 0.519
-        },
-        {
-          "hex": "#fff1d2",
-          "pct": 0.508
-        },
-        {
-          "hex": "#4f3a2d",
-          "pct": 0.461
-        },
-        {
-          "hex": "#2f221d",
-          "pct": 0.434
-        },
-        {
-          "hex": "#2e221d",
-          "pct": 0.115
-        },
-        {
-          "hex": "#d27a4d",
-          "pct": 0.037
-        },
-        {
-          "hex": "#8e9858",
-          "pct": 0.015
-        },
-        {
-          "hex": "#c9c97c",
-          "pct": 0.01
-        }
-      ],
-      "named_palette_pct": 100.0,
-      "paper_pct": 79.498,
-      "paper_px": 651250,
-      "exact": {
-        "paper": 651250,
-        "ink": 48813,
-        "ink_soft": 3780,
-        "bark": 4248,
-        "rust": 4563,
-        "terra": 305,
-        "gold": 24518,
-        "olive": 120,
-        "cream": 4160,
-        "night": 38566,
-        "leaf_hi": 84
-      }
+      "mode": "RGB",
+      "bytes": 36209,
+      "colors": 794
     },
     "github-social-preview-pixel@2x.png": {
-      "path": "dist/github-social-preview-pixel@2x.png",
-      "format": "PNG",
-      "mode": "RGB",
       "size": [
         2560,
         1280
       ],
-      "bytes": 25981,
-      "kb": 25.4,
-      "unique_colors": 15,
-      "top_colors": [
-        {
-          "hex": "#f3e8cf",
-          "pct": 79.498
-        },
-        {
-          "hex": "#1f1813",
-          "pct": 5.959
-        },
-        {
-          "hex": "#271b16",
-          "pct": 4.716
-        },
-        {
-          "hex": "#e7ad4f",
-          "pct": 2.993
-        },
-        {
-          "hex": "#2f231d",
-          "pct": 2.587
-        },
-        {
-          "hex": "#2e221c",
-          "pct": 1.696
-        },
-        {
-          "hex": "#a64b2d",
-          "pct": 0.557
-        },
-        {
-          "hex": "#7a4129",
-          "pct": 0.519
-        },
-        {
-          "hex": "#fff1d2",
-          "pct": 0.508
-        },
-        {
-          "hex": "#4f3a2d",
-          "pct": 0.461
-        },
-        {
-          "hex": "#2f221d",
-          "pct": 0.368
-        },
-        {
-          "hex": "#2e221d",
-          "pct": 0.075
-        },
-        {
-          "hex": "#d27a4d",
-          "pct": 0.038
-        },
-        {
-          "hex": "#8e9858",
-          "pct": 0.015
-        },
-        {
-          "hex": "#c9c97c",
-          "pct": 0.01
-        }
-      ],
-      "named_palette_pct": 100.0,
-      "paper_pct": 79.498,
-      "paper_px": 2605000,
-      "exact": {
-        "paper": 2605000,
-        "ink": 195252,
-        "ink_soft": 15120,
-        "bark": 16992,
-        "rust": 18252,
-        "terra": 1240,
-        "gold": 98072,
-        "olive": 480,
-        "cream": 16640,
-        "night": 154543,
-        "leaf_hi": 336
-      }
+      "mode": "RGB",
+      "bytes": 57124,
+      "colors": 833
     }
-  },
-  "platform_fonts": {
-    ".display": [
-      {
-        "family": "Press Start 2P",
-        "glyphs": 10,
-        "custom": true
-      }
-    ],
-    ".issue__no": [
-      {
-        "family": "Press Start 2P",
-        "glyphs": 2,
-        "custom": true
-      }
-    ],
-    ".link": [
-      {
-        "family": "Press Start 2P",
-        "glyphs": 19,
-        "custom": true
-      }
-    ],
-    ".btn": [
-      {
-        "family": "Press Start 2P",
-        "glyphs": 11,
-        "custom": true
-      }
-    ],
-    ".role": [
-      {
-        "family": "Fusion Pixel 12px Prop zh-Hans",
-        "glyphs": 22,
-        "custom": true
-      }
-    ],
-    ".intro": [
-      {
-        "family": "Fusion Pixel 12px Prop zh-Hans",
-        "glyphs": 27,
-        "custom": true
-      }
-    ],
-    ".kicker": [
-      {
-        "family": "Fusion Pixel 12px Prop zh-Hans",
-        "glyphs": 17,
-        "custom": true
-      }
-    ],
-    ".quote-label": [
-      {
-        "family": "Fusion Pixel 12px Prop zh-Hans",
-        "glyphs": 17,
-        "custom": true
-      }
-    ],
-    ".pull-quote": [
-      {
-        "family": "Fusion Pixel 12px Prop zh-Hans",
-        "glyphs": 9,
-        "custom": true
-      }
-    ],
-    ".quote-mark--open": [
-      {
-        "family": "Fusion Pixel 12px Prop zh-Hans",
-        "glyphs": 1,
-        "custom": true
-      }
-    ]
   },
   "checks": [
     {
       "group": "源码",
-      "name": "调色板令牌完整（暖米纸 / 墨 / 树皮 / 陶土 / 金 / 橄榄 / 夜褐 / 奶油）",
+      "name": "设计令牌完整（天空 / 墨色 / 木头 / 羊皮纸 / 锈红 / 金 / 叶绿）",
       "pass": true,
       "observed": {
-        "paper": "#f3e8cf",
-        "ink": "#1f1813",
-        "ink_soft": "#4f3a2d",
-        "bark": "#7a4129",
-        "rust": "#a64b2d",
-        "terra": "#d27a4d",
-        "gold": "#e7ad4f",
-        "olive": "#8e9858",
-        "cream": "#fff1d2",
-        "night": "#271b16"
+        "--sky": true,
+        "--ink": true,
+        "--outline": true,
+        "--wood-dark": true,
+        "--parchment": true,
+        "--parchment-hi": true,
+        "--parchment-shade": true,
+        "--rust": true,
+        "--gold": true,
+        "--gold-hi": true,
+        "--leaf": true,
+        "--leaf-hi": true,
+        "--cream": true
       }
     },
     {
       "group": "源码",
-      "name": "样式为纯像素硬边：无 blur / drop-shadow / backdrop-filter / @keyframes",
+      "name": "画面为硬边像素风：未使用 blur / backdrop-filter / drop-shadow",
       "pass": true,
-      "observed": "仅硬偏移文字影、硬偏移盒影与阶跃过渡"
+      "observed": "无模糊滤镜；仅有硬偏移阴影与像素字体"
     },
     {
       "group": "源码",
-      "name": "未引用任何外部样式 / 图片 / 字体网络地址",
+      "name": "没有远程样式 / 脚本 / 图片 / 字体依赖",
       "pass": true,
-      "observed": "字体、图标、样式全部本地内联"
+      "observed": "字体、样式与场景全部本地内联/相对路径"
     },
     {
-      "group": "字体资源",
-      "name": "Press Start 2P（拉丁标题）随仓库本地分发并附 OFL 许可证",
-      "pass": true,
-      "observed": "12012 bytes；license 4414 bytes"
-    },
-    {
-      "group": "字体资源",
-      "name": "Fusion Pixel 12px（中文像素字）随仓库本地分发并附 OFL 许可证",
-      "pass": true,
-      "observed": "958664 bytes；license 4418 bytes"
-    },
-    {
-      "group": "字体资源",
-      "name": "@font-face 以本地相对路径加载 woff2",
-      "pass": true,
-      "observed": "两款字体均使用 format(\"woff2\") · font-display: block"
-    },
-    {
-      "group": "README·顺序",
-      "name": "封面 → 问候 → 项目 → 签名 → 贡献盆景，盆景位于整页最底部",
+      "group": "源码",
+      "name": "场景为独立 Canvas 脚本，尺寸为 320×100 / 320×160 低分辨率像素画布",
       "pass": true,
       "observed": {
-        "问候": 130,
-        "项目": 215,
-        "签名": 911,
-        "盆景": 957,
-        "结尾题注": 1049,
-        "总长": 1154
+        "scene.js": "45,402 chars",
+        "render.sh": true
       }
     },
     {
-      "group": "README·封面",
-      "name": "顶部使用新的像素风 2x 成图，且文件存在",
+      "group": "源码",
+      "name": "文案集中在 content.js，包含预期的全部字段",
       "pass": true,
-      "observed": "dist/github-cover-pixel@2x.png"
+      "observed": [
+        "kicker",
+        "nameLatin",
+        "nameHan",
+        "role",
+        "intro",
+        "quote",
+        "quoteNote",
+        "linkLabel",
+        "ctaLabel",
+        "profileUrl",
+        "ctaUrl"
+      ]
     },
     {
-      "group": "README·干净",
-      "name": "主页正文不含技术说明 / 命令代码块 / 旧编辑杂志风报告引用",
+      "group": "源码",
+      "name": "当前主文件不含旧版设计名称或旧文案",
+      "pass": true,
+      "observed": "已替换为青山农场 · 像素农场风"
+    },
+    {
+      "group": "字体资源",
+      "name": "Press Start 2P（拉丁标题）与 Fusion Pixel（中文）本地随仓库分发",
+      "pass": true,
+      "observed": {
+        "Press Start 2P": 12012,
+        "Fusion Pixel": 958664
+      }
+    },
+    {
+      "group": "字体资源",
+      "name": "两款字体均附 SIL OFL 许可证，@font-face 使用本地相对路径",
+      "pass": true,
+      "observed": "woff2 + OFL 1.1；font-display: block"
+    },
+    {
+      "group": "README",
+      "name": "封面 → 问候 → 项目 → 签名 → 贡献盆景，结构与顺序保持不变",
+      "pass": true,
+      "observed": {
+        "封面": 82,
+        "问候": 227,
+        "项目": 312,
+        "签名": 990,
+        "盆景": 1054,
+        "结尾": 1146
+      }
+    },
+    {
+      "group": "README",
+      "name": "顶部封面仍引用 2x 成图，并写有有效的 alt 描述",
+      "pass": true,
+      "observed": "dist/github-cover-pixel@2x.png · alt 非空"
+    },
+    {
+      "group": "README",
+      "name": "封面整图包裹 CTA 目标链接（README 图片没有独立热点，整图可点才有实际跳转）",
+      "pass": true,
+      "observed": {
+        "ctaUrl": "https://github.com/zhishi7u7?tab=repositories",
+        "anchorWrapsCover": true
+      }
+    },
+    {
+      "group": "README",
+      "name": "主页正文干净：无技术命令、代码块、验收报告或脚本引用",
       "pass": true,
       "observed": "只保留个人主页内容"
     },
     {
-      "group": "README·盆景",
-      "name": "盆景仍有生长动画与来源题注",
+      "group": "README",
+      "name": "贡献盆景仍位于全页最底部，保留 width=384 与 git-bonsai 来源题注",
       "pass": true,
       "observed": "output/bonsai-growth.gif · width 384 · 指向 git-bonsai"
     },
     {
       "group": "自动化",
-      "name": "bonsai 工作流仍固定到 v1.0.0 提交 SHA，并每日定时 + 可手动触发",
+      "name": "bonsai 工作流保持每日定时 + 手动触发、contents: write 与固定 SHA",
       "pass": true,
-      "observed": "cron 0 3 * * * UTC · workflow_dispatch · contents: write · pinned SHA"
+      "observed": "cron 0 3 * * * UTC · workflow_dispatch · 固定 v1.0.0 SHA"
     },
     {
-      "group": "布局",
-      "name": "设计画布 1280×400，原点 (0,0)",
+      "group": "安全",
+      "name": "当前生效源文件不含本机绝对路径、真实密钥或私钥块",
       "pass": true,
-      "observed": "1280×400"
+      "observed": "已扫描 5 个文件"
     },
     {
-      "group": "布局",
-      "name": "画布无内容溢出",
+      "group": "导出脚本",
+      "name": "render.sh 按 1x/2x 与头图/社交预览四个规格导出到 dist/",
+      "pass": true,
+      "observed": "4 个 shot 调用，文件命名与 README 引用一致"
+    },
+    {
+      "group": "头图",
+      "name": "画布与封面尺寸：1280×400，Canvas 320×100",
       "pass": true,
       "observed": {
-        "sw": 1280,
-        "sh": 400,
-        "cw": 1280,
-        "ch": 400
-      }
-    },
-    {
-      "group": "布局",
-      "name": "全部可见元素位于 1280×400 画布内",
-      "pass": true,
-      "observed": "越界 0 个 / 共 24 个"
-    },
-    {
-      "group": "布局",
-      "name": "画布内边距：上 28 / 左右 48 / 下 24；4px 墨色内框",
-      "pass": true,
-      "observed": "padding 28px 48px 24px；box-shadow rgb(31, 24, 19) 0px 0px 0px 4px inset"
-    },
-    {
-      "group": "布局",
-      "name": "刊头 y28–68；像素点线 y76–80；Hero y80–303；页脚 y303–376",
-      "pass": true,
-      "observed": "masthead 28–68；rule 76–80；hero 80–303；colophon 303–376"
-    },
-    {
-      "group": "布局",
-      "name": "双栏：左 700px / 栏距 36px / 右 448px，合计 1184px",
-      "pass": true,
-      "observed": "左 700 + gap 36 + 右 448 = 1184"
-    },
-    {
-      "group": "布局",
-      "name": "左栏文字完整单行、不溢出 700px：标题 620.8 / 副标题 594.8 / 导语 536.5",
-      "pass": true,
-      "observed": {
-        ".display": 620.8,
-        ".role": 594.8,
-        ".intro": 536.5
-      }
-    },
-    {
-      "group": "布局",
-      "name": "左栏标题组垂直居中：y104.1–278.9，上下余量 24.1px",
-      "pass": true,
-      "observed": "lede 104.09–278.89 in hero 80–303"
-    },
-    {
-      "group": "布局",
-      "name": "引文面板 448×195.2 在 Hero 内垂直居中，上下各余 13.9px",
-      "pass": true,
-      "observed": "feature 784,93.91 448×195.19 bottom 289.09"
-    },
-    {
-      "group": "布局",
-      "name": "硬阴影不压页脚线：面板实体 bottom 289.1 + 8px 金影 = 297.1 < 页脚线 top 303",
-      "pass": true,
-      "observed": "289.09 + 8 = 297.09 < 303"
-    },
-    {
-      "group": "布局",
-      "name": "CTA 按钮 bottom 372 + 6px 黑影 = 378，仍在 400px 画布内",
-      "pass": true,
-      "observed": "315–372；投影到 378"
-    },
-    {
-      "group": "布局",
-      "name": "阶跃网格：刊头高40、点线4+8间距、栏距36、面板8px金影、按钮6px黑影",
-      "pass": true,
-      "observed": "padding feature 18px 22px"
-    },
-    {
-      "group": "色彩",
-      "name": "CSS 令牌值正确",
-      "pass": true,
-      "observed": {
-        "--paper": "#f3e8cf",
-        "--ink": "#1f1813",
-        "--ink-soft": "#4f3a2d",
-        "--bark": "#7a4129",
-        "--rust": "#a64b2d",
-        "--terra": "#d27a4d",
-        "--gold": "#e7ad4f",
-        "--olive": "#8e9858",
-        "--cream": "#fff1d2",
-        "--night": "#271b16"
-      }
-    },
-    {
-      "group": "色彩",
-      "name": "全页计算文字颜色仅来自盆景调色板（7 个文字色）",
-      "pass": true,
-      "observed": [
-        "rgb(122, 65, 41)",
-        "rgb(166, 75, 45)",
-        "rgb(210, 122, 77)",
-        "rgb(231, 173, 79)",
-        "rgb(255, 241, 210)",
-        "rgb(31, 24, 19)",
-        "rgb(79, 58, 45)"
-      ]
-    },
-    {
-      "group": "色彩",
-      "name": "背景色仅 paper / ink / night / gold 四种实体色",
-      "pass": true,
-      "observed": {
-        "rgb(243, 232, 207)": [
-          ".cover"
-        ],
-        "rgb(31, 24, 19)": [
-          ".issue__no"
-        ],
-        "rgb(39, 27, 22)": [
-          ".feature"
-        ],
-        "rgb(231, 173, 79)": [
-          ".btn"
-        ]
-      }
-    },
-    {
-      "group": "对比度",
-      "name": "9 组文字 / 背景全部达 WCAG AA，其中标题、引文、按钮、期号达 AAA",
-      "pass": true,
-      "observed": {
-        "标题 ink / paper": "14.40:1 (≥7.0)",
-        "导语 ink-soft / paper": "8.73:1 (≥4.5)",
-        "栏目 bark / paper": "6.60:1 (≥4.5)",
-        "副标题 rust / paper": "4.71:1 (≥4.5)",
-        "题注 gold / night": "8.36:1 (≥4.5)",
-        "引文 cream / night": "14.96:1 (≥7.0)",
-        "引号 terra / night": "5.29:1 (≥4.5)",
-        "按钮 ink / gold": "8.75:1 (≥7.0)",
-        "期号 gold / ink": "8.75:1 (≥7.0)"
-      }
-    },
-    {
-      "group": "字体·拉丁",
-      "name": "主标题 Press Start 2P / 64px / 行高1 / 字重400 / 全大写 / 紧字距 −0.03em",
-      "pass": true,
-      "observed": "Press Start 2P 64px/64px w400 uppercase ls -1.92px"
-    },
-    {
-      "group": "字体·中文",
-      "name": "副标题 Fusion Pixel / 36px / 行高1.3 / 陶土红 rust",
-      "pass": true,
-      "observed": "Fusion Pixel 36px/46.8px rgb(166, 75, 45)"
-    },
-    {
-      "group": "字体·中文",
-      "name": "导语 Fusion Pixel / 24px / 行高1.5 / ink-soft",
-      "pass": true,
-      "observed": "24px/36px rgb(79, 58, 45)"
-    },
-    {
-      "group": "字体·中文",
-      "name": "栏目名 Fusion Pixel / 24px / 行高32px / 字距 1.44px / 树皮棕 bark",
-      "pass": true,
-      "observed": "24px/32px ls 1.44px rgb(122, 65, 41)"
-    },
-    {
-      "group": "字体·中文",
-      "name": "引文题注 Fusion Pixel / 24px / 行高24px / 字距 1.92px / 金色 gold / 居中",
-      "pass": true,
-      "observed": "24px/24px ls 1.92px rgb(231, 173, 79) center"
-    },
-    {
-      "group": "字体·中文",
-      "name": "引文 Fusion Pixel / 48px（4×12 整数倍）/ 行高1.2 / 字距 2.88px / 奶油色 cream / 居中",
-      "pass": true,
-      "observed": "48px/57.6px ls 2.88px rgb(255, 241, 210) center"
-    },
-    {
-      "group": "字体·符号",
-      "name": "引号略小于正文：0.9em = 43.2px，陶土橙 terra，正立",
-      "pass": true,
-      "observed": "43.2px rgb(210, 122, 77)"
-    },
-    {
-      "group": "字体·拉丁",
-      "name": "期号：ISSUE Press Start 2P 16px；01 反色金章 Press Start 2P 24px / 金 on 墨 / 4px 硬影",
-      "pass": true,
-      "observed": "ISSUE 16px；01 24px rgb(231, 173, 79) on rgb(31, 24, 19)；shadow rgb(231, 173, 79) 4px 4px 0px 0px"
-    },
-    {
-      "group": "字体·拉丁",
-      "name": "页脚链接与 CTA 均为 Press Start 2P 16px / 行高20px / 全大写 / 400",
-      "pass": true,
-      "observed": "link Press Start 2P 16px ls0.32px；btn Press Start 2P 16px ls0.64px"
-    },
-    {
-      "group": "字体",
-      "name": "两款像素字体已真正加载并参与栅格化（document.fonts.check 均 true）",
-      "pass": true,
-      "observed": {
-        "press": true,
-        "fusion": true,
-        "status": "loaded"
-      }
-    },
-    {
-      "group": "字体",
-      "name": "CDP 实测：拉丁走 Press Start 2P，中文走 Fusion Pixel 12px Prop zh-Hans，全部为本地自定义字体",
-      "pass": true,
-      "observed": {
-        ".display": [
-          {
-            "family": "Press Start 2P",
-            "glyphs": 10,
-            "custom": true
-          }
-        ],
-        ".issue__no": [
-          {
-            "family": "Press Start 2P",
-            "glyphs": 2,
-            "custom": true
-          }
-        ],
-        ".link": [
-          {
-            "family": "Press Start 2P",
-            "glyphs": 19,
-            "custom": true
-          }
-        ],
-        ".btn": [
-          {
-            "family": "Press Start 2P",
-            "glyphs": 11,
-            "custom": true
-          }
-        ],
-        ".role": [
-          {
-            "family": "Fusion Pixel 12px Prop zh-Hans",
-            "glyphs": 22,
-            "custom": true
-          }
-        ],
-        ".intro": [
-          {
-            "family": "Fusion Pixel 12px Prop zh-Hans",
-            "glyphs": 27,
-            "custom": true
-          }
-        ],
-        ".kicker": [
-          {
-            "family": "Fusion Pixel 12px Prop zh-Hans",
-            "glyphs": 17,
-            "custom": true
-          }
-        ],
-        ".quote-label": [
-          {
-            "family": "Fusion Pixel 12px Prop zh-Hans",
-            "glyphs": 17,
-            "custom": true
-          }
-        ],
-        ".pull-quote": [
-          {
-            "family": "Fusion Pixel 12px Prop zh-Hans",
-            "glyphs": 9,
-            "custom": true
-          }
-        ],
-        ".quote-mark--open": [
-          {
-            "family": "Fusion Pixel 12px Prop zh-Hans",
-            "glyphs": 1,
-            "custom": true
-          }
-        ]
-      }
-    },
-    {
-      "group": "形状",
-      "name": "所有元素 border-radius = 0px（纯直角像素块）",
-      "pass": true,
-      "observed": [
-        "0px"
-      ]
-    },
-    {
-      "group": "形状",
-      "name": "无模糊滤镜 / 毛玻璃 / 投影滤镜",
-      "pass": true,
-      "observed": {}
-    },
-    {
-      "group": "像素语言",
-      "name": "盒阴影全部是零模糊硬偏移：4px/8px 金影、6px 墨影、4px 树皮下划线、4px 内框",
-      "pass": true,
-      "observed": {
-        "rgb(31, 24, 19) 0px 0px 0px 4px inset": [
-          ".cover"
-        ],
-        "rgb(231, 173, 79) 4px 4px 0px 0px": [
-          ".issue__no"
-        ],
-        "rgb(231, 173, 79) 8px 8px 0px 0px": [
-          ".feature"
-        ],
-        "rgb(122, 65, 41) 0px 4px 0px 0px": [
-          ".link"
-        ],
-        "rgb(31, 24, 19) 6px 6px 0px 0px": [
-          ".btn"
-        ]
-      }
-    },
-    {
-      "group": "像素语言",
-      "name": "文字阴影仅主标题一处：金色 6px/6px 零模糊硬投影",
-      "pass": true,
-      "observed": {
-        "rgb(231, 173, 79) 6px 6px 0px": [
-          ".display"
-        ]
-      }
-    },
-    {
-      "group": "像素语言",
-      "name": "封面背景为纯暖米纸；图案仅用于像素点线与 CRT 扫描线，无平滑渐变",
-      "pass": true,
-      "observed": {
-        "cover.background": "rgb(243, 232, 207)",
-        "patterns": {
-          "repeating-linear-gradient(90deg, rgb(31, 24, 19) 0px, rgb(31, 24, 19) 8px, rgba(0, 0, 0, 0) 8px, rgba(0, 0, 0, 0) 16px)": [
-            ".pixel-rule"
-          ],
-          "repeating-linear-gradient(0deg, rgba(255, 241, 210, 0.035) 0px, rgba(255, 241, 210, 0.035) 4px, rgba(0, 0, 0, 0) 4px, rgba(0, 0, 0, 0) 8px)": [
-            ".feature"
-          ],
-          "repeating-linear-gradient(90deg, rgb(122, 65, 41) 0px, rgb(122, 65, 41) 4px, rgba(0, 0, 0, 0) 4px, rgba(0, 0, 0, 0) 12px)": [
-            ".colophon::before"
-          ]
-        }
-      }
-    },
-    {
-      "group": "像素语言",
-      "name": "分隔线是方块像素：顶部 8px 实 / 8px 空，页脚 4px 实 / 8px 空，颜色分别为 ink 与 bark",
-      "pass": true,
-      "observed": "top rule h4；footer ::before h4px bgImage repeating-linear-gradient(90deg, rgb(122, 65, 41) 0px, rgb(122, 65, 41…"
-    },
-    {
-      "group": "组件",
-      "name": "CTA 按钮：金底墨字、4px 墨描边、直角、6px 墨色硬投影、16px 15/26/14 padding",
-      "pass": true,
-      "observed": "rgb(231, 173, 79) / rgb(31, 24, 19) / 4px solid rgb(31, 24, 19) / 15px 26px 14px / shadow rgb(31, 24, 19) 6px 6px 0px 0px"
-    },
-    {
-      "group": "组件",
-      "name": "左下链接：等宽像素字 + 4px 树皮棕实线下划线（box-shadow 硬投影）",
-      "pass": true,
-      "observed": "color rgb(31, 24, 19) shadow rgb(122, 65, 41) 0px 4px 0px 0px"
-    },
-    {
-      "group": "内容",
-      "name": "10 个 data-field 全部由 content.js 注入，文案与官方资料一致",
-      "pass": true,
-      "observed": {
-        "kicker": "Portfolio · 个人作品集",
-        "issue": "01",
-        "nameLatin": "Lanny Wang",
-        "role": "AI Agent · 开源工具 · 前端实验",
-        "intro": "构建 AI Agent 与开源工具，也做一些前端实验。",
-        "quoteNote": "GitHub Bio · 个人签名",
-        "quoteLine1": "人生何处",
-        "quoteLine2": "不青山",
-        "linkLabel": "GitHub / @zhishi7u7",
-        "ctaLabel": "View GitHub"
-      }
-    },
-    {
-      "group": "内容",
-      "name": "语义结构完整：header / main+h1+blockquote+figcaption / footer",
-      "pass": true,
-      "observed": {
-        "header": true,
-        "main": true,
-        "footer": true,
-        "h1": 1,
-        "blockquote": true,
-        "figcaption": true
-      }
-    },
-    {
-      "group": "可访问性",
-      "name": "两级标题名称与文档标题：Lanny Wang",
-      "pass": true,
-      "observed": {
-        "h1": "Lanny Wang",
-        "cover": "GitHub 个人封面：Lanny Wang，AI Agent · 开源工具 · 前端实验",
-        "title": "Lanny Wang — GitHub Cover · Pixel"
-      }
-    },
-    {
-      "group": "可访问性",
-      "name": "两个链接指向真实 GitHub 主页、新窗口打开且带 noopener noreferrer",
-      "pass": true,
-      "observed": [
-        {
-          "id": "profile-link",
-          "href": "https://github.com/zhishi7u7",
-          "text": "GitHub / @zhishi7u7",
-          "target": "_blank",
-          "rel": "noopener noreferrer"
+        "cover": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 400,
+          "right": 1280,
+          "bottom": 400
         },
-        {
-          "id": "cta",
-          "href": "https://github.com/zhishi7u7",
-          "text": "View GitHub",
-          "target": "_blank",
-          "rel": "noopener noreferrer"
+        "canvas": {
+          "w": 320,
+          "h": 100,
+          "opaque": 32000,
+          "colors": 565
         }
-      ]
+      }
     },
     {
-      "group": "可访问性",
-      "name": "运行时零网络依赖：仅加载本地 HTML / content.js / 两款 woff2 字体",
+      "group": "头图",
+      "name": "低分辨率画布逐像素整倍放大，image-rendering 为 pixelated",
+      "pass": true,
+      "observed": "pixelated"
+    },
+    {
+      "group": "头图",
+      "name": "Canvas 完全不透明且颜色数量充足（薄雾、天空、山、农田全部绘制）",
+      "pass": true,
+      "observed": {
+        "opaque": 32000,
+        "total": 32000,
+        "colors": 565
+      }
+    },
+    {
+      "group": "头图",
+      "name": "两款本地像素字体均已加载",
       "pass": true,
       "observed": [
-        "content.js",
-        "fusion-pixel-12px-proportional-zh_hans.woff2",
-        "index.html",
-        "press-start-2p-latin-400-normal.woff2"
+        [
+          "Press Start 2P",
+          "loaded"
+        ],
+        [
+          "Fusion Pixel",
+          "loaded"
+        ]
       ]
     },
     {
-      "group": "交互·Button",
-      "name": "hover：金底变陶土橙，按钮向右下位移 3px，硬投影同步收缩到 3px",
+      "group": "头图",
+      "name": "标题主字体为 Press Start 2P，中文说明为 Fusion Pixel",
       "pass": true,
       "observed": {
-        "bg": "rgb(210, 122, 77)",
-        "color": "rgb(31, 24, 19)",
-        "transform": "matrix(1, 0, 0, 1, 3, 3)",
-        "shadow": "rgb(31, 24, 19) 3px 3px 0px 0px",
-        "transition": "transform 0.1s steps(2), box-shadow 0.1s steps(2), background-color 0.1s steps(2)"
+        "title": "\"Press Start 2P\", \"Courier New\", monospace",
+        "cn": "\"Fusion Pixel\", \"PingFang SC\", \"Microsoft YaHei\", monospace"
       }
     },
     {
-      "group": "交互·Button",
-      "name": "位移过渡为像素阶跃 steps(2)，100ms",
-      "pass": true,
-      "observed": "transform 0.1s steps(2), box-shadow 0.1s steps(2), background-color 0.1s steps(2)"
-    },
-    {
-      "group": "交互·Button",
-      "name": "移出后像素按钮回到原位、恢复金底与 6px 阴影",
+      "group": "头图",
+      "name": "标题三层文字一致，可访问名称与 content.js 同步",
       "pass": true,
       "observed": {
-        "bg": "rgb(231, 173, 79)",
-        "transform": "none",
-        "shadow": "rgb(31, 24, 19) 6px 6px 0px 0px"
+        "layers": [
+          "Lanny Wang",
+          "Lanny Wang",
+          "Lanny Wang"
+        ],
+        "aria": "Lanny Wang"
       }
     },
     {
-      "group": "交互·Link",
-      "name": "hover：文字与 4px 实线下划线一起从墨黑切到陶土红 rust，阶跃过渡 steps(2) 120ms",
+      "group": "头图",
+      "name": "标题为奶油金渐变字面 + 深色硬描边 + 木质立体投影",
       "pass": true,
       "observed": {
-        "color": "rgb(166, 75, 45)",
-        "shadow": "rgb(166, 75, 45) 0px 4px 0px 0px",
-        "transition": "color 0.12s steps(2), box-shadow 0.12s steps(2)"
+        "fill": "rgba(0, 0, 0, 0)",
+        "stroke": "6px",
+        "bg": "linear-gradient(rgb(255, 245, 201) 0%, rgb(255, 226, 139) 46%, rgb(248, 189, 80) 100%)"
       }
     },
     {
-      "group": "交互·Link",
-      "name": "移出后恢复墨字 + 树皮棕下划线",
+      "group": "头图",
+      "name": "content.js 字段齐全、可见文案非空、profileUrl 与 ctaUrl 均为有效链接",
       "pass": true,
       "observed": {
-        "color": "rgb(31, 24, 19)",
-        "shadow": "rgb(122, 65, 41) 0px 4px 0px 0px"
+        "fields": true,
+        "visibleFilled": true,
+        "profileUrl": "https://github.com/zhishi7u7",
+        "ctaUrl": "https://github.com/zhishi7u7?tab=repositories"
       }
     },
     {
-      "group": "交互·Link",
-      "name": "键盘 Tab 聚焦：4px 橄榄绿 outline，偏移 4px",
+      "group": "头图",
+      "name": "页面可见文案全部来自 content.js",
       "pass": true,
       "observed": {
-        "id": "profile-link",
-        "outline": "solid 4px rgb(142, 152, 88)",
-        "offset": "4px"
+        "kicker": "个人主页",
+        "role": "AI Agent · 开源工具",
+        "intro": "构建 AI Agent 与开源工具，也做一些前端实验。",
+        "quote": "人生何处不青山",
+        "linkLabel": "GitHub / @zhishi7u7",
+        "ctaLabel": "View Projects"
       }
     },
     {
-      "group": "交互·Button",
-      "name": "键盘 Tab 聚焦：4px 橄榄绿 outline，偏移 4px，保持金底 rest",
+      "group": "头图",
+      "name": "双链接分工明确：左侧去 GitHub 主页，右侧 CTA 去独立目标；均为新标签打开",
       "pass": true,
       "observed": {
-        "id": "cta",
-        "outline": "solid 4px rgb(142, 152, 88)",
-        "offset": "4px",
-        "bg": "rgb(231, 173, 79)"
+        "profile": "https://github.com/zhishi7u7",
+        "cta": "https://github.com/zhishi7u7?tab=repositories",
+        "ctaDistinct": true,
+        "rel": "noopener noreferrer"
       }
     },
     {
-      "group": "可访问性",
-      "name": "prefers-reduced-motion: reduce 时按钮与链接过渡时长归零",
+      "group": "头图",
+      "name": "无横向或纵向溢出，封面内部内容完整落在画布内",
       "pass": true,
       "observed": {
-        "btn": "0s",
-        "link": "0s"
+        "coverSw": 1280,
+        "coverSh": 400,
+        "coverCw": 1280,
+        "coverCh": 400,
+        "docSw": 1280,
+        "docSh": 400,
+        "iw": 1280,
+        "ih": 400
       }
     },
     {
-      "group": "成图",
-      "name": "?export=1 禁用交互动效，CTA 固定为金底 rest 状态",
+      "group": "头图",
+      "name": "标题与简介牌水平居中（误差 < 0.8px）",
       "pass": true,
       "observed": {
-        "cls": "export",
-        "btnD": "0s",
-        "linkD": "0s",
-        "bg": "rgb(231, 173, 79)"
+        "titleCenterError": 0,
+        "plaqueCenterError": 0.008
+      }
+    },
+    {
+      "group": "头图",
+      "name": "自上而下留白节奏：小标题 → 大标题 → 简介牌，无重叠",
+      "pass": true,
+      "observed": {
+        "kicker→title": 10,
+        "title→plaque": 8.0,
+        "kicker": {
+          "x": 566.390625,
+          "y": 8,
+          "w": 147.203125,
+          "h": 22,
+          "right": 713.59375,
+          "bottom": 30
+        },
+        "title": {
+          "x": 259.75,
+          "y": 40,
+          "w": 760.5,
+          "h": 73.3125,
+          "right": 1020.25,
+          "bottom": 113.3125
+        },
+        "plaque": {
+          "x": 406.375,
+          "y": 121.3125,
+          "w": 467.234375,
+          "h": 71,
+          "right": 873.609375,
+          "bottom": 192.3125
+        }
+      }
+    },
+    {
+      "group": "头图",
+      "name": "简介牌位于农场画面上方，不遮挡主体建筑",
+      "pass": true,
+      "observed": {
+        "plaqueBottom": 192.3,
+        "limit": 200
+      }
+    },
+    {
+      "group": "头图",
+      "name": "底部 HUD 三段信息（GitHub / 签名 / 按钮）互不重叠且居中分布",
+      "pass": true,
+      "observed": {
+        "link": {
+          "x": 30,
+          "y": 356,
+          "w": 319.28125,
+          "h": 36,
+          "right": 349.28125,
+          "bottom": 392
+        },
+        "quote": {
+          "x": 566.234375,
+          "y": 360,
+          "w": 222.8125,
+          "h": 28,
+          "right": 789.046875,
+          "bottom": 388
+        },
+        "btn": {
+          "x": 1005.984375,
+          "y": 354,
+          "w": 240.015625,
+          "h": 38,
+          "right": 1246,
+          "bottom": 392
+        }
+      }
+    },
+    {
+      "group": "头图",
+      "name": "头图（1280×400）HUD 高 56px，贴底 344→400",
+      "pass": true,
+      "observed": {
+        "socialClass": false,
+        "hud": {
+          "x": 0,
+          "y": 344,
+          "w": 1280,
+          "h": 56,
+          "right": 1280,
+          "bottom": 400
+        }
+      }
+    },
+    {
+      "group": "交互态",
+      "name": "默认态：链接为浅金、按钮为暖金",
+      "pass": true,
+      "observed": {
+        "link": {
+          "color": "rgb(255, 229, 170)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgb(141, 91, 55)",
+          "transform": "none",
+          "boxShadow": "none",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 229, 170)"
+        },
+        "btn": {
+          "color": "rgb(50, 32, 22)",
+          "bg": "rgb(248, 195, 79)",
+          "borderBottomColor": "rgb(29, 17, 11)",
+          "transform": "none",
+          "boxShadow": "rgb(18, 10, 6) 4px 4px 0px 0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(50, 32, 22)"
+        }
+      }
+    },
+    {
+      "group": "交互态",
+      "name": "hover：链接变亮金并改下划线，按钮变亮、下沉 2px、阴影缩短",
+      "pass": true,
+      "observed": {
+        "linkHover": {
+          "color": "rgb(255, 213, 106)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "borderBottomColor": "rgb(255, 213, 106)",
+          "transform": "none",
+          "boxShadow": "none",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 213, 106)"
+        },
+        "btnHover": {
+          "color": "rgb(50, 32, 22)",
+          "bg": "rgb(255, 217, 112)",
+          "borderBottomColor": "rgb(29, 17, 11)",
+          "transform": "matrix(1, 0, 0, 1, 2, 2)",
+          "boxShadow": "rgb(18, 10, 6) 2px 2px 0px 0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(50, 32, 22)"
+        }
+      }
+    },
+    {
+      "group": "交互态",
+      "name": "键盘 Tab：链接 → 按钮，二者均出现 3px 嫩绿 focus-visible 描边",
+      "pass": true,
+      "observed": {
+        "focus1": "hud__link",
+        "focus2": "btn",
+        "linkOutline": "rgb(213, 233, 129)",
+        "btnOutline": "rgb(213, 233, 129)"
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "画布与封面尺寸：1280×640，Canvas 320×160",
+      "pass": true,
+      "observed": {
+        "cover": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 640,
+          "right": 1280,
+          "bottom": 640
+        },
+        "canvas": {
+          "w": 320,
+          "h": 160,
+          "opaque": 51200,
+          "colors": 589
+        }
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "低分辨率画布逐像素整倍放大，image-rendering 为 pixelated",
+      "pass": true,
+      "observed": "pixelated"
+    },
+    {
+      "group": "社交预览",
+      "name": "Canvas 完全不透明且颜色数量充足（薄雾、天空、山、农田全部绘制）",
+      "pass": true,
+      "observed": {
+        "opaque": 51200,
+        "total": 51200,
+        "colors": 589
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "两款本地像素字体均已加载",
+      "pass": true,
+      "observed": [
+        [
+          "Press Start 2P",
+          "loaded"
+        ],
+        [
+          "Fusion Pixel",
+          "loaded"
+        ]
+      ]
+    },
+    {
+      "group": "社交预览",
+      "name": "标题主字体为 Press Start 2P，中文说明为 Fusion Pixel",
+      "pass": true,
+      "observed": {
+        "title": "\"Press Start 2P\", \"Courier New\", monospace",
+        "cn": "\"Fusion Pixel\", \"PingFang SC\", \"Microsoft YaHei\", monospace"
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "标题三层文字一致，可访问名称与 content.js 同步",
+      "pass": true,
+      "observed": {
+        "layers": [
+          "Lanny Wang",
+          "Lanny Wang",
+          "Lanny Wang"
+        ],
+        "aria": "Lanny Wang"
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "标题为奶油金渐变字面 + 深色硬描边 + 木质立体投影",
+      "pass": true,
+      "observed": {
+        "fill": "rgba(0, 0, 0, 0)",
+        "stroke": "7px",
+        "bg": "linear-gradient(rgb(255, 245, 201) 0%, rgb(255, 226, 139) 46%, rgb(248, 189, 80) 100%)"
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "content.js 字段齐全、可见文案非空、profileUrl 与 ctaUrl 均为有效链接",
+      "pass": true,
+      "observed": {
+        "fields": true,
+        "visibleFilled": true,
+        "profileUrl": "https://github.com/zhishi7u7",
+        "ctaUrl": "https://github.com/zhishi7u7?tab=repositories"
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "页面可见文案全部来自 content.js",
+      "pass": true,
+      "observed": {
+        "kicker": "个人主页",
+        "role": "AI Agent · 开源工具",
+        "intro": "构建 AI Agent 与开源工具，也做一些前端实验。",
+        "quote": "人生何处不青山",
+        "linkLabel": "GitHub / @zhishi7u7",
+        "ctaLabel": "View Projects"
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "双链接分工明确：左侧去 GitHub 主页，右侧 CTA 去独立目标；均为新标签打开",
+      "pass": true,
+      "observed": {
+        "profile": "https://github.com/zhishi7u7",
+        "cta": "https://github.com/zhishi7u7?tab=repositories",
+        "ctaDistinct": true,
+        "rel": "noopener noreferrer"
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "无横向或纵向溢出，封面内部内容完整落在画布内",
+      "pass": true,
+      "observed": {
+        "coverSw": 1280,
+        "coverSh": 640,
+        "coverCw": 1280,
+        "coverCh": 640,
+        "docSw": 1280,
+        "docSh": 640,
+        "iw": 1280,
+        "ih": 640
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "标题与简介牌水平居中（误差 < 0.8px）",
+      "pass": true,
+      "observed": {
+        "titleCenterError": 0.008,
+        "plaqueCenterError": 0
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "自上而下留白节奏：小标题 → 大标题 → 简介牌，无重叠",
+      "pass": true,
+      "observed": {
+        "kicker→title": 12,
+        "title→plaque": 12.0,
+        "kicker": {
+          "x": 551.671875,
+          "y": 28,
+          "w": 176.640625,
+          "h": 28,
+          "right": 728.3125,
+          "bottom": 56
+        },
+        "title": {
+          "x": 191.484375,
+          "y": 68,
+          "w": 897.015625,
+          "h": 86.46875,
+          "right": 1088.5,
+          "bottom": 154.46875
+        },
+        "plaque": {
+          "x": 353.140625,
+          "y": 166.46875,
+          "w": 573.71875,
+          "h": 93,
+          "right": 926.859375,
+          "bottom": 259.46875
+        }
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "简介牌位于农场画面上方，不遮挡主体建筑",
+      "pass": true,
+      "observed": {
+        "plaqueBottom": 259.5,
+        "limit": 290
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "底部 HUD 三段信息（GitHub / 签名 / 按钮）互不重叠且居中分布",
+      "pass": true,
+      "observed": {
+        "link": {
+          "x": 40,
+          "y": 591,
+          "w": 338.5625,
+          "h": 38,
+          "right": 378.5625,
+          "bottom": 629
+        },
+        "quote": {
+          "x": 558.53125,
+          "y": 595,
+          "w": 238.203125,
+          "h": 30,
+          "right": 796.734375,
+          "bottom": 625
+        },
+        "btn": {
+          "x": 976.703125,
+          "y": 588,
+          "w": 259.296875,
+          "h": 42,
+          "right": 1236,
+          "bottom": 630
+        }
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "社交预览（1280×640）使用独立加长画布并启用 cover--social 布局",
+      "pass": true,
+      "observed": {
+        "socialClass": true,
+        "hud": {
+          "x": 0,
+          "y": 576,
+          "w": 1280,
+          "h": 64,
+          "right": 1280,
+          "bottom": 640
+        }
       }
     },
     {
       "group": "响应式",
-      "name": "mobile-390：整幅等比缩放为 390×121.88，无横向滚动",
+      "name": "README 846px 展示宽度：等比缩放到 846×264，无横向滚动",
       "pass": true,
       "observed": {
-        "x": 0,
-        "y": 0,
-        "w": 390,
-        "h": 121.88,
-        "stageH": 122,
-        "docW": 390,
-        "transform": "matrix(0.304688, 0, 0, 0.304688, 0, 0)"
+        "cover": {
+          "x": 0,
+          "y": 0,
+          "w": 846,
+          "h": 264.375,
+          "right": 846,
+          "bottom": 264.375
+        },
+        "docSw": 846,
+        "iw": 846
       }
     },
     {
       "group": "响应式",
-      "name": "tablet-768：整幅等比缩放为 768×240.00，无横向滚动",
+      "name": "1440px 宽屏：1280px 封面水平居中，两侧为深色留白",
       "pass": true,
       "observed": {
-        "x": 0,
-        "y": 0,
-        "w": 768,
-        "h": 240,
-        "stageH": 240,
-        "docW": 768,
-        "transform": "matrix(0.6, 0, 0, 0.6, 0, 0)"
+        "coverX": 80,
+        "coverW": 1280,
+        "docSw": 1440
       }
     },
     {
       "group": "响应式",
-      "name": "desktop-1440：宽屏居中不放大，保持 1280×400 原生像素尺寸",
+      "name": "移动端 390px：封面等比缩放为 390×122，无横向滚动",
       "pass": true,
       "observed": {
-        "x": 80,
-        "y": 0,
-        "w": 1280,
-        "h": 400,
-        "stageH": 400,
-        "docW": 1440,
-        "transform": "none"
+        "cover": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 121.875,
+          "right": 390,
+          "bottom": 121.875
+        },
+        "docSw": 390,
+        "iw": 390
       }
     },
     {
-      "group": "主题",
-      "name": "color-scheme: light only —— 系统暗色偏好下仍保持暖米纸像素卡",
-      "pass": true,
-      "observed": "rgb(243, 232, 207)"
-    },
-    {
-      "group": "Social·布局",
-      "name": "2:1 分享封面 1280×640，无溢出",
+      "group": "响应式",
+      "name": "移动端社交预览 390px：缩放为 390×195，无横向滚动",
       "pass": true,
       "observed": {
-        "sw": 1280,
-        "sh": 640,
-        "cw": 1280,
-        "ch": 640
+        "cover": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 195,
+          "right": 390,
+          "bottom": 195
+        },
+        "docSw": 390,
+        "iw": 390
       }
     },
     {
-      "group": "Social·布局",
-      "name": "全部可见元素在 1280×640 画布内",
-      "pass": true,
-      "observed": "越界 0 个 / 共 24 个"
-    },
-    {
-      "group": "Social·布局",
-      "name": "卡片留白升降为 46px 上下 / 48px 左右；Hero 高 423px，左栏与右面板垂直居中",
-      "pass": true,
-      "observed": "padding 46px 48px；hero 98–521；lede y222.09；feature y211.91；footer 521–594"
-    },
-    {
-      "group": "Social·令牌",
-      "name": "与头图共用同一套字体、配色、双栏 700/36/448 与硬阴影",
-      "pass": true,
-      "observed": "lede 700 + gap 36 + feature 448；display 64px；quote 48px"
-    },
-    {
-      "group": "Social·响应式",
-      "name": "390px 窄屏：等比缩放为 390×195，无横向滚动",
+      "group": "导出 PNG",
+      "name": "github-cover-pixel.png：1280×400 RGB，体积 30.7KB，757 色",
       "pass": true,
       "observed": {
-        "x": 0,
-        "y": 0,
-        "w": 390,
-        "h": 195,
-        "docW": 390
+        "size": [
+          1280,
+          400
+        ],
+        "mode": "RGB",
+        "bytes": 31395,
+        "colors": 757
       }
     },
     {
-      "group": "成图",
-      "name": "头图 1x 文件存在：github-cover-pixel.png",
-      "pass": true,
-      "observed": "dist/github-cover-pixel.png"
-    },
-    {
-      "group": "成图",
-      "name": "头图 1x：PNG / RGB / 1280×400 / <1MB",
-      "pass": true,
-      "observed": "PNG RGB [1280, 400] · 10181 B（9.9 KB）"
-    },
-    {
-      "group": "成图",
-      "name": "头图 1x：严格 15 色像素调色板 = 11 设计色 + 4 扫描线混色，无抗锯齿灰阶",
-      "pass": true,
-      "observed": "unique 15；令牌色 + 派生混色覆盖 100.0%"
-    },
-    {
-      "group": "成图",
-      "name": "头图 2x 文件存在：github-cover-pixel@2x.png",
-      "pass": true,
-      "observed": "dist/github-cover-pixel@2x.png"
-    },
-    {
-      "group": "成图",
-      "name": "头图 2x：PNG / RGB / 2560×800 / <1MB",
-      "pass": true,
-      "observed": "PNG RGB [2560, 800] · 21001 B（20.5 KB）"
-    },
-    {
-      "group": "成图",
-      "name": "头图 2x：严格 15 色像素调色板 = 11 设计色 + 4 扫描线混色，无抗锯齿灰阶",
-      "pass": true,
-      "observed": "unique 15；令牌色 + 派生混色覆盖 100.0%"
-    },
-    {
-      "group": "成图",
-      "name": "Social 1x 文件存在：github-social-preview-pixel.png",
-      "pass": true,
-      "observed": "dist/github-social-preview-pixel.png"
-    },
-    {
-      "group": "成图",
-      "name": "Social 1x：PNG / RGB / 1280×640 / <1MB",
-      "pass": true,
-      "observed": "PNG RGB [1280, 640] · 11668 B（11.4 KB）"
-    },
-    {
-      "group": "成图",
-      "name": "Social 1x：严格 15 色像素调色板 = 11 设计色 + 4 扫描线混色，无抗锯齿灰阶",
-      "pass": true,
-      "observed": "unique 15；令牌色 + 派生混色覆盖 100.0%"
-    },
-    {
-      "group": "成图",
-      "name": "Social 2x 文件存在：github-social-preview-pixel@2x.png",
-      "pass": true,
-      "observed": "dist/github-social-preview-pixel@2x.png"
-    },
-    {
-      "group": "成图",
-      "name": "Social 2x：PNG / RGB / 2560×1280 / <1MB",
-      "pass": true,
-      "observed": "PNG RGB [2560, 1280] · 25981 B（25.4 KB）"
-    },
-    {
-      "group": "成图",
-      "name": "Social 2x：严格 15 色像素调色板 = 11 设计色 + 4 扫描线混色，无抗锯齿灰阶",
-      "pass": true,
-      "observed": "unique 15；令牌色 + 派生混色覆盖 100.0%"
-    },
-    {
-      "group": "成图·头图色彩",
-      "name": "1x 头图主色：paper 67.572% / ink 9.159% / night 7.532% / gold 4.789% / rust 0.891% / cream 0.813% / terra 0.060% / olive 0.023%",
+      "group": "导出 PNG",
+      "name": "github-cover-pixel@2x.png：2560×800 RGB，体积 47.3KB，806 色",
       "pass": true,
       "observed": {
-        "paper": "67.572%",
-        "ink": "9.159%",
-        "ink_soft": "0.738%",
-        "bark": "0.830%",
-        "rust": "0.891%",
-        "terra": "0.060%",
-        "gold": "4.789%",
-        "olive": "0.023%",
-        "cream": "0.812%",
-        "night": "7.532%",
-        "leaf_hi": "0.016%"
+        "size": [
+          2560,
+          800
+        ],
+        "mode": "RGB",
+        "bytes": 48463,
+        "colors": 806
       }
     },
     {
-      "group": "成图·Social 色彩",
-      "name": "Social 变体同一调色板，paper 占比升至 79.498%（留白更多）",
+      "group": "导出 PNG",
+      "name": "github-social-preview-pixel.png：1280×640 RGB，体积 35.4KB，794 色",
       "pass": true,
-      "observed": "paper 79.498% · night 4.708% · gold 2.993%"
+      "observed": {
+        "size": [
+          1280,
+          640
+        ],
+        "mode": "RGB",
+        "bytes": 36209,
+        "colors": 794
+      }
+    },
+    {
+      "group": "导出 PNG",
+      "name": "github-social-preview-pixel@2x.png：2560×1280 RGB，体积 55.8KB，833 色",
+      "pass": true,
+      "observed": {
+        "size": [
+          2560,
+          1280
+        ],
+        "mode": "RGB",
+        "bytes": 57124,
+        "colors": 833
+      }
+    },
+    {
+      "group": "导出 PNG",
+      "name": "@2x 文件严格为 @1x 的两倍边长（高分屏导出正确）",
+      "pass": true,
+      "observed": {
+        "header": [
+          [
+            1280,
+            400
+          ],
+          [
+            2560,
+            800
+          ]
+        ],
+        "social": [
+          [
+            1280,
+            640
+          ],
+          [
+            2560,
+            1280
+          ]
+        ]
+      }
+    },
+    {
+      "group": "画面内容",
+      "name": "农场关键配色齐全：天空 / 屋顶 / 谷仓 / 羊皮纸 / 池塘 / 草地 / 暖窗 / 金按钮",
+      "pass": true,
+      "observed": {
+        "覆盖像素": {
+          "天空蓝": 21246,
+          "陶土屋顶": 2208,
+          "谷仓红": 2240,
+          "羊皮纸": 20073,
+          "池塘蓝": 208,
+          "HUD 深木": 43933,
+          "金按钮": 6402,
+          "墨色描边": 7624,
+          "暖阳": 864,
+          "暖光窗": 1184,
+          "中层草绿": 6256
+        },
+        "最低要求": {
+          "天空蓝": 5000,
+          "陶土屋顶": 1000,
+          "谷仓红": 1000,
+          "羊皮纸": 10000,
+          "池塘蓝": 100,
+          "HUD 深木": 20000,
+          "金按钮": 3000,
+          "墨色描边": 5000,
+          "暖阳": 500,
+          "暖光窗": 500,
+          "中层草绿": 3000
+        }
+      }
+    },
+    {
+      "group": "画面内容",
+      "name": "采样核验：左上是蓝天、HUD 空白带为深木色、简介牌中心为暖羊皮纸色",
+      "pass": true,
+      "observed": {
+        "sky_topleft": [
+          66,
+          147,
+          204
+        ],
+        "hud_blank_mode": [
+          46,
+          28,
+          19
+        ],
+        "plaque_center_mode": [
+          247,
+          229,
+          183
+        ]
+      }
+    },
+    {
+      "group": "贡献盆景",
+      "name": "output/bonsai-growth.gif 仍为可播放的多帧动画",
+      "pass": true,
+      "observed": {
+        "size": [
+          256,
+          256
+        ],
+        "frames": 44
+      }
     }
   ]
 }

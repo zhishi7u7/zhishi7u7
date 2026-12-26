@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light only">
-  <title>Lanny Wang — GitHub Cover · Pixel</title>
+  <title>Lanny Wang — GitHub Cover · 青山农场</title>
   <style>
     /* ============================================================
-       Pixel Bloom · 16-bit botanical title card
-       Palette sampled from the git-bonsai sprite:
-       bark / rust / olive leaves / warm paper / lamp gold
+       青山农场 · 温馨像素农场风 GitHub 封面
+       原创场景：农舍 / 谷仓 / 风车 / 菜园 / 橘猫 / 母鸡 / 小机器人
+       低分辨率 Canvas 逐像素绘制后整倍放大，文字使用本地像素字体。
        ============================================================ */
     @font-face {
       font-family: "Press Start 2P";
@@ -27,16 +27,20 @@
     }
 
     :root {
-      --paper: #f3e8cf;
-      --ink: #1f1813;
-      --ink-soft: #4f3a2d;
-      --bark: #7a4129;
-      --rust: #a64b2d;
-      --terra: #d27a4d;
-      --gold: #e7ad4f;
-      --olive: #8e9858;
-      --cream: #fff1d2;
-      --night: #271b16;
+      --sky: #3b88c4;
+      --ink: #3a2116;
+      --outline: #2a170f;
+      --wood-dark: #2e1c13;
+      --wood: #6d3f28;
+      --parchment: #f7e5b7;
+      --parchment-hi: #fff1c9;
+      --parchment-shade: #d7a56a;
+      --rust: #9f4528;
+      --gold: #f8c34f;
+      --gold-hi: #ffe38c;
+      --leaf: #8fc45e;
+      --leaf-hi: #d5e981;
+      --cream: #ffe6ad;
 
       --cover-w: 1280px;
       --cover-h: 400px;
@@ -49,13 +53,13 @@
     body {
       margin: 0;
       min-height: 100%;
-      background: var(--paper);
+      background: #1e130e;
       color: var(--ink);
       font-family: var(--font-cn);
       -webkit-font-smoothing: none;
       text-rendering: optimizeSpeed;
     }
-    ::selection { background: var(--gold); color: var(--ink); }
+    ::selection { background: var(--gold); color: var(--outline); }
 
     .stage {
       width: 100%;
@@ -63,6 +67,7 @@
       justify-content: center;
       align-items: flex-start;
       overflow: hidden;
+      background: #1e130e;
     }
 
     .cover {
@@ -70,318 +75,501 @@
       flex: none;
       width: var(--cover-w);
       height: var(--cover-h);
-      padding: 28px 48px 24px;
+      overflow: hidden;
+      background: var(--sky);
+      transform-origin: top center;
+      isolation: isolate;
+    }
+    .cover--social { --cover-h: 640px; }
+
+    .farm {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: -moz-crisp-edges;
+      image-rendering: pixelated;
+    }
+
+    /* ---------- 标题区 ---------- */
+    .overlay {
+      position: absolute;
+      z-index: 2;
+      inset: 0 0 auto 0;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      background: var(--paper);
-      color: var(--ink);
-      box-shadow: inset 0 0 0 4px var(--ink);
-      transform-origin: top center;
-    }
-
-    .cover--social {
-      --cover-h: 640px;
-      padding-top: 46px;
-      padding-bottom: 46px;
-    }
-
-    /* ---------- Masthead ---------- */
-    .masthead {
-      flex: none;
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      height: 40px;
+      padding-top: 8px;
+      text-align: center;
+      pointer-events: none;
     }
 
     .kicker {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin: 0;
       font-family: var(--font-cn);
-      font-size: 24px;
-      line-height: 32px;
+      font-size: 20px;
+      line-height: 22px;
       font-weight: 400;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--bark);
+      letter-spacing: 0.09em;
+      color: #fff0c4;
       white-space: nowrap;
+      -webkit-text-stroke: 4px var(--outline);
+      paint-order: stroke fill;
+      text-shadow: 0 3px 0 var(--outline);
     }
-    .kicker__mark {
-      width: 32px;
-      height: 32px;
+    .kicker__leaf {
+      flex: none;
+      width: 20px;
+      height: 20px;
       display: block;
-      flex: none;
+      transform: translateY(-1px);
     }
+    .kicker__leaf--flip { transform: translateY(-1px) scaleX(-1); }
 
-    .issue {
+    .title-wrap {
+      position: relative;
       display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0;
-      font-family: var(--font-latin);
-      font-size: 16px;
-      line-height: 1;
-      color: var(--ink-soft);
-      white-space: nowrap;
+      justify-content: center;
+      margin-top: 7px;
     }
-    .issue__label { letter-spacing: 0.04em; }
-    .issue__no {
+
+    .title {
+      position: relative;
       display: inline-block;
-      padding: 8px 10px 7px;
-      background: var(--ink);
-      color: var(--gold);
-      font-size: 24px;
-      line-height: 24px;
-      box-shadow: 4px 4px 0 var(--gold);
-    }
-
-    .pixel-rule {
-      flex: none;
-      height: 4px;
-      margin-top: 8px;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--ink) 0,
-        var(--ink) 8px,
-        transparent 8px,
-        transparent 16px
-      );
-    }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      flex: 1 1 auto;
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      gap: 36px;
-      padding: 6px 0;
-    }
-
-    .lede {
-      flex: 0 0 700px;
-      min-width: 0;
-    }
-
-    .display {
       margin: 0;
       font-family: var(--font-latin);
       font-weight: 400;
-      font-size: 64px;
-      line-height: 1;
-      letter-spacing: -0.03em;
+      font-size: 78px;
+      line-height: 0.94;
+      letter-spacing: -0.025em;
       text-transform: uppercase;
-      color: var(--ink);
       white-space: nowrap;
-      text-shadow: 6px 6px 0 var(--gold);
+      color: var(--gold-hi);
     }
+    .title__layer {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      white-space: nowrap;
+      pointer-events: none;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+    }
+    .title__layer--face {
+      position: relative;
+      z-index: 3;
+      color: #ffe389;
+      -webkit-text-stroke: 6px var(--ink);
+      paint-order: stroke fill;
+      background-image: linear-gradient(180deg, #fff5c9 0%, #ffe28b 46%, #f8bd50 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .title__layer--rim {
+      z-index: 2;
+      color: #d9813d;
+      -webkit-text-stroke: 8px var(--ink);
+      transform: translateY(4px);
+    }
+    .title__layer--depth {
+      z-index: 1;
+      color: var(--outline);
+      -webkit-text-stroke: 10px var(--outline);
+      transform: translateY(9px);
+    }
+
+    .sprout {
+      position: absolute;
+      z-index: 4;
+      top: -17px;
+      right: 6px;
+      width: 52px;
+      height: 52px;
+      display: block;
+      transform: rotate(7deg);
+      transform-origin: 20% 80%;
+    }
+    .spark {
+      position: absolute;
+      z-index: 4;
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+    .spark--left { left: -30px; top: 16px; }
+    .spark--right { right: -24px; top: 54px; width: 14px; height: 14px; }
+
+    /* ---------- 羊皮纸简介牌 ---------- */
+    .plaque {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 8px;
+      padding: 6px 26px 7px;
+      background: var(--parchment);
+      border: 4px solid #563020;
+      border-radius: 0;
+      box-shadow:
+        inset 0 0 0 2px var(--parchment-hi),
+        inset 0 0 0 4px var(--parchment-shade),
+        0 5px 0 #2a180f,
+        8px 9px 0 rgba(24, 13, 8, 0.28);
+    }
+    .plaque__pin {
+      position: absolute;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      background: #9c663c;
+      box-shadow: 1px 1px 0 #5e3822, -1px -1px 0 #e3b77e;
+    }
+    .plaque__pin--l { left: 10px; }
+    .plaque__pin--r { right: 10px; }
 
     .role {
-      margin: 16px 0 0;
+      margin: 0;
       font-family: var(--font-cn);
       font-weight: 400;
-      font-size: 36px;
-      line-height: 1.3;
-      letter-spacing: 0.02em;
+      font-size: 26px;
+      line-height: 28px;
+      letter-spacing: 0.035em;
       color: var(--rust);
+      text-shadow: 0 2px 0 #f1d299;
       white-space: nowrap;
     }
-
     .intro {
-      margin: 12px 0 0;
+      margin: 0;
       font-family: var(--font-cn);
       font-weight: 400;
-      font-size: 24px;
-      line-height: 1.5;
-      letter-spacing: 0.01em;
-      color: var(--ink-soft);
+      font-size: 18px;
+      line-height: 22px;
+      letter-spacing: 0.02em;
+      color: #5b3b28;
       white-space: nowrap;
     }
 
-    /* ---------- Quote panel ---------- */
-    .feature {
-      flex: 1 1 auto;
-      min-width: 0;
-      margin: 0;
-      padding: 18px 22px;
-      background-color: var(--night);
-      background-image:
-        repeating-linear-gradient(0deg, rgba(255, 241, 210, 0.035) 0 4px, transparent 4px 8px);
-      border: 4px solid var(--ink);
-      box-shadow: 8px 8px 0 var(--gold);
-      color: var(--cream);
-      text-align: center;
-    }
-
-    .quote-label {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0;
-      font-family: var(--font-cn);
-      font-size: 24px;
-      line-height: 24px;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .pull-quote {
-      margin: 12px 0 0;
-      font-family: var(--font-cn);
-      font-weight: 400;
-      font-size: 48px;
-      line-height: 1.2;
-      letter-spacing: 0.06em;
-      color: var(--cream);
-      text-align: center;
-    }
-    .quote-mark {
-      color: var(--terra);
-      font-size: 0.9em;
-      vertical-align: 0.08em;
-    }
-    .quote-mark--open { margin-right: 0.06em; }
-    .quote-mark--close { margin-left: 0.02em; }
-
-    /* ---------- Footer ---------- */
-    .colophon {
-      flex: none;
+    /* ---------- 底部游戏 HUD 栏 ---------- */
+    .hud {
+      position: absolute;
+      z-index: 5;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      position: relative;
-      padding-top: 12px;
-      border-top: none;
-      background: transparent;
-    }
-    .colophon::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: repeating-linear-gradient(
+      gap: 20px;
+      padding: 0 30px;
+      background-color: var(--wood-dark);
+      background-image: repeating-linear-gradient(
         90deg,
-        var(--bark) 0,
-        var(--bark) 4px,
-        transparent 4px,
-        transparent 12px
+        rgba(255, 241, 210, 0.035) 0,
+        rgba(255, 241, 210, 0.035) 2px,
+        transparent 2px,
+        transparent 64px
       );
+      border-top: 4px solid #160d08;
+      box-shadow: inset 0 2px 0 #6d4129, inset 0 4px 0 #3d2518;
     }
 
-    .link {
+    .hud__link {
       position: relative;
-      display: inline-block;
-      padding: 6px 2px 9px;
-      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+      padding: 6px 0;
+      color: #ffe5aa;
       font-family: var(--font-latin);
-      font-size: 16px;
+      font-size: 15px;
       line-height: 20px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       text-decoration: none;
+      white-space: nowrap;
       outline: none;
-      box-shadow: 0 4px 0 0 var(--bark);
-      transition: color 120ms steps(2, end), box-shadow 120ms steps(2, end);
+      border-bottom: 4px solid #8d5b37;
+      text-shadow: 2px 2px 0 #150c08;
+      transition: color 120ms steps(2, end), border-color 120ms steps(2, end);
     }
-    .link:hover { color: var(--rust); box-shadow: 0 4px 0 0 var(--rust); }
-    .link:focus-visible { outline: 4px solid var(--olive); outline-offset: 4px; }
+    .hud__link:hover { color: #ffd56a; border-bottom-color: #ffd56a; }
+    .hud__link:focus-visible { outline: 3px solid var(--leaf-hi); outline-offset: 4px; }
+    .hud__leaf { flex: none; width: 20px; height: 20px; display: block; }
+
+    .hud__quote {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0;
+      font-family: var(--font-cn);
+      font-size: 24px;
+      line-height: 28px;
+      letter-spacing: 0.1em;
+      color: #ffe6ad;
+      text-shadow: 2px 2px 0 #170d09;
+      white-space: nowrap;
+    }
+    .hud__diamond { flex: none; width: 7px; height: 7px; display: block; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin: 0 6px 4px 0;
-      padding: 15px 26px 14px;
+      gap: 8px;
+      flex: none;
+      height: 38px;
+      margin: 0 4px 2px 0;
+      padding: 0 15px 0 17px;
       background: var(--gold);
-      color: var(--ink);
-      border: 4px solid var(--ink);
+      color: #322016;
+      border: 3px solid #1d110b;
       border-radius: 0;
-      box-shadow: 6px 6px 0 0 var(--ink);
+      box-shadow: 4px 4px 0 #120a06;
       font-family: var(--font-latin);
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 400;
-      line-height: 20px;
-      letter-spacing: 0.04em;
+      line-height: 18px;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       text-decoration: none;
-      outline: none;
       white-space: nowrap;
+      outline: none;
       transition: transform 100ms steps(2, end), box-shadow 100ms steps(2, end), background-color 100ms steps(2, end);
     }
-    .btn:hover {
-      background: var(--terra);
-      transform: translate(3px, 3px);
-      box-shadow: 3px 3px 0 0 var(--ink);
+    .btn:hover { background: #ffd970; transform: translate(2px, 2px); box-shadow: 2px 2px 0 #120a06; }
+    .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #120a06; }
+    .btn:focus-visible { outline: 3px solid var(--leaf-hi); outline-offset: 3px; }
+    .btn__arrow {
+      font-family: var(--font-cn);
+      font-size: 21px;
+      line-height: 1;
+      transform: translateY(-2px);
+      color: #6e3b1e;
     }
-    .btn:active {
-      transform: translate(6px, 6px);
-      box-shadow: 0 0 0 0 var(--ink);
-    }
-    .btn:focus-visible { outline: 4px solid var(--olive); outline-offset: 4px; }
+
+    /* ---------- 社交预览（1280 × 640）加长版 ---------- */
+    .cover--social .overlay { padding-top: 28px; }
+    .cover--social .kicker { font-size: 24px; line-height: 28px; gap: 12px; }
+    .cover--social .kicker__leaf { width: 24px; height: 24px; }
+    .cover--social .title-wrap { margin-top: 10px; }
+    .cover--social .title { font-size: 92px; line-height: 0.94; }
+    .cover--social .title__layer--face { -webkit-text-stroke-width: 7px; }
+    .cover--social .title__layer--rim { -webkit-text-stroke-width: 9px; transform: translateY(5px); }
+    .cover--social .title__layer--depth { -webkit-text-stroke-width: 11px; transform: translateY(10px); }
+    .cover--social .sprout { width: 62px; height: 62px; top: -20px; right: 4px; }
+    .cover--social .plaque { margin-top: 12px; padding: 10px 34px 11px; }
+    .cover--social .role { font-size: 32px; line-height: 36px; }
+    .cover--social .intro { font-size: 22px; line-height: 26px; margin-top: 2px; }
+    .cover--social .plaque__pin { top: 12px; width: 6px; height: 6px; }
+    .cover--social .hud { height: 64px; padding: 0 40px; }
+    .cover--social .hud__link { font-size: 16px; line-height: 22px; }
+    .cover--social .hud__quote { font-size: 26px; line-height: 30px; }
+    .cover--social .btn { height: 42px; font-size: 15px; padding: 0 18px 0 20px; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
     }
-    html.export .link, html.export .btn { transition: none !important; }
+    html.export .hud__link,
+    html.export .btn { transition: none !important; }
   </style>
 </head>
 <body>
   <div class="stage" id="stage">
-    <article class="cover" id="cover" aria-label="GitHub 个人封面：Lanny Wang，AI Agent · 开源工具 · 前端实验">
+    <article class="cover" id="cover" aria-label="GitHub 个人封面：Lanny Wang，AI Agent · 开源工具">
 
-      <header class="masthead">
-        <p class="kicker">
-          <svg class="kicker__mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="0" y="0" width="16" height="16" fill="#271b16"/>
-            <path fill="#8e9858" d="M5 4h2V3h2V2h4v4h-1v2h-2v1h-2v2H6V9H4V6h1z"/>
-            <path fill="#c9c97c" d="M6 4h3V3h3v2h-1v2h-2v1H7V7H6z"/>
-            <path fill="#e7ad4f" d="M7 10h2v2h1v2H8v-1H7v1H6v-2h1z"/>
-            <rect x="3" y="12" width="2" height="1" fill="#7a4129"/>
+      <canvas id="farm" class="farm" width="320" height="100" aria-hidden="true"></canvas>
+
+      <div class="overlay">
+        <header class="masthead">
+          <p class="kicker">
+            <svg class="kicker__leaf" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+  <g fill="#2a170f">
+    <rect x="7" y="1" width="3" height="1"/>
+    <rect x="5" y="2" width="6" height="1"/>
+    <rect x="4" y="3" width="7" height="1"/>
+    <rect x="3" y="4" width="7" height="1"/>
+    <rect x="2" y="5" width="7" height="1"/>
+    <rect x="2" y="6" width="6" height="1"/>
+    <rect x="3" y="7" width="4" height="1"/>
+    <rect x="4" y="8" width="2" height="2"/>
+    <rect x="3" y="9" width="2" height="1"/>
+  </g>
+  <g fill="#8fc45e">
+    <rect x="6" y="2" width="4" height="1"/>
+    <rect x="5" y="3" width="5" height="1"/>
+    <rect x="4" y="4" width="5" height="1"/>
+    <rect x="3" y="5" width="5" height="1"/>
+    <rect x="3" y="6" width="4" height="1"/>
+    <rect x="4" y="7" width="2" height="1"/>
+  </g>
+  <g fill="#dcec93">
+    <rect x="8" y="2" width="2" height="1"/>
+    <rect x="6" y="3" width="3" height="1"/>
+    <rect x="5" y="4" width="2" height="1"/>
+    <rect x="4" y="5" width="2" height="1"/>
+  </g>
+  <g fill="#f2cf6c">
+    <rect x="4" y="7" width="1" height="1"/>
+    <rect x="5" y="6" width="1" height="1"/>
+    <rect x="6" y="5" width="1" height="1"/>
+    <rect x="7" y="4" width="1" height="1"/>
+    <rect x="8" y="3" width="1" height="1"/>
+  </g>
+</svg>
+            <span data-field="kicker">个人主页</span>
+            <svg class="kicker__leaf kicker__leaf--flip" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+  <g fill="#2a170f">
+    <rect x="7" y="1" width="3" height="1"/>
+    <rect x="5" y="2" width="6" height="1"/>
+    <rect x="4" y="3" width="7" height="1"/>
+    <rect x="3" y="4" width="7" height="1"/>
+    <rect x="2" y="5" width="7" height="1"/>
+    <rect x="2" y="6" width="6" height="1"/>
+    <rect x="3" y="7" width="4" height="1"/>
+    <rect x="4" y="8" width="2" height="2"/>
+    <rect x="3" y="9" width="2" height="1"/>
+  </g>
+  <g fill="#8fc45e">
+    <rect x="6" y="2" width="4" height="1"/>
+    <rect x="5" y="3" width="5" height="1"/>
+    <rect x="4" y="4" width="5" height="1"/>
+    <rect x="3" y="5" width="5" height="1"/>
+    <rect x="3" y="6" width="4" height="1"/>
+    <rect x="4" y="7" width="2" height="1"/>
+  </g>
+  <g fill="#dcec93">
+    <rect x="8" y="2" width="2" height="1"/>
+    <rect x="6" y="3" width="3" height="1"/>
+    <rect x="5" y="4" width="2" height="1"/>
+    <rect x="4" y="5" width="2" height="1"/>
+  </g>
+  <g fill="#f2cf6c">
+    <rect x="4" y="7" width="1" height="1"/>
+    <rect x="5" y="6" width="1" height="1"/>
+    <rect x="6" y="5" width="1" height="1"/>
+    <rect x="7" y="4" width="1" height="1"/>
+    <rect x="8" y="3" width="1" height="1"/>
+  </g>
+</svg>
+          </p>
+        </header>
+
+        <div class="title-wrap">
+          <h1 class="title" id="cover-title" aria-label="Lanny Wang">
+            <span class="title__layer title__layer--depth" data-field="nameLatin" aria-hidden="true">Lanny Wang</span>
+            <span class="title__layer title__layer--rim" data-field="nameLatin" aria-hidden="true">Lanny Wang</span>
+            <span class="title__layer title__layer--face" data-field="nameLatin" aria-hidden="true">Lanny Wang</span>
+          </h1>
+
+          <svg class="sprout" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="6" y="8" width="4" height="7" fill="#2a170f"/>
+            <rect x="7" y="8" width="2" height="7" fill="#e7b64e"/>
+            <rect x="7" y="9" width="1" height="4" fill="#ffe38c"/>
+            <rect x="2" y="4" width="6" height="6" fill="#2a170f"/>
+            <rect x="3" y="3" width="4" height="2" fill="#2a170f"/>
+            <rect x="3" y="5" width="4" height="4" fill="#65a04d"/>
+            <rect x="3" y="4" width="4" height="2" fill="#a4cf69"/>
+            <rect x="2" y="7" width="2" height="2" fill="#4c8845"/>
+            <rect x="4" y="4" width="2" height="1" fill="#d8ea8e"/>
+            <rect x="8" y="2" width="6" height="7" fill="#2a170f"/>
+            <rect x="9" y="1" width="4" height="2" fill="#2a170f"/>
+            <rect x="14" y="4" width="1" height="3" fill="#2a170f"/>
+            <rect x="9" y="3" width="4" height="4" fill="#7db858"/>
+            <rect x="10" y="2" width="3" height="2" fill="#c6df7f"/>
+            <rect x="12" y="6" width="2" height="2" fill="#4c8a4d"/>
+            <rect x="10" y="3" width="2" height="1" fill="#eef4ad"/>
           </svg>
-          <span data-field="kicker">Portfolio · 个人作品集</span>
-        </p>
-        <p class="issue">
-          <span class="issue__label">ISSUE</span>
-          <span class="issue__no" data-field="issue">01</span>
-        </p>
-      </header>
 
-      <div class="pixel-rule" aria-hidden="true"></div>
+          <svg class="spark spark--left" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="#ffe38c" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/>
+            <path fill="#fff8d8" d="M3 1h1v1H3z"/>
+          </svg>
+          <svg class="spark spark--right" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="#b7dc78" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/>
+          </svg>
+        </div>
 
-      <main class="hero">
-        <section class="lede" aria-labelledby="cover-title">
-          <h1 class="display" id="cover-title" data-field="nameLatin">Lanny Wang</h1>
-          <p class="role" data-field="role">AI Agent · 开源工具 · 前端实验</p>
+        <section class="plaque" aria-label="个人简介">
+          <i class="plaque__pin plaque__pin--l" aria-hidden="true"></i>
+          <i class="plaque__pin plaque__pin--r" aria-hidden="true"></i>
+          <p class="role" data-field="role">AI Agent · 开源工具</p>
           <p class="intro" data-field="intro">构建 AI Agent 与开源工具，也做一些前端实验。</p>
         </section>
+      </div>
 
-        <figure class="feature">
-          <figcaption class="quote-label" data-field="quoteNote">GitHub Bio · 个人签名</figcaption>
-          <blockquote class="pull-quote">
-            <span class="quote-mark quote-mark--open" aria-hidden="true">“</span><span data-field="quoteLine1">人生何处</span><br><span data-field="quoteLine2">不青山</span><span class="quote-mark quote-mark--close" aria-hidden="true">”</span>
-          </blockquote>
-        </figure>
-      </main>
-
-      <footer class="colophon">
-        <a class="link" id="profile-link" href="https://github.com/zhishi7u7" target="_blank" rel="noopener noreferrer">
+      <footer class="hud">
+        <a class="hud__link" id="profile-link" href="https://github.com/zhishi7u7" target="_blank" rel="noopener noreferrer">
+          <svg class="hud__leaf" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+  <g fill="#e8b64f">
+    <rect x="7" y="1" width="3" height="1"/>
+    <rect x="5" y="2" width="6" height="1"/>
+    <rect x="4" y="3" width="7" height="1"/>
+    <rect x="3" y="4" width="7" height="1"/>
+    <rect x="2" y="5" width="7" height="1"/>
+    <rect x="2" y="6" width="6" height="1"/>
+    <rect x="3" y="7" width="4" height="1"/>
+    <rect x="4" y="8" width="2" height="2"/>
+    <rect x="3" y="9" width="2" height="1"/>
+  </g>
+  <g fill="#b2d86f">
+    <rect x="6" y="2" width="4" height="1"/>
+    <rect x="5" y="3" width="5" height="1"/>
+    <rect x="4" y="4" width="5" height="1"/>
+    <rect x="3" y="5" width="5" height="1"/>
+    <rect x="3" y="6" width="4" height="1"/>
+    <rect x="4" y="7" width="2" height="1"/>
+  </g>
+  <g fill="#e8f2a6">
+    <rect x="8" y="2" width="2" height="1"/>
+    <rect x="6" y="3" width="3" height="1"/>
+    <rect x="5" y="4" width="2" height="1"/>
+    <rect x="4" y="5" width="2" height="1"/>
+  </g>
+  <g fill="#6e4a2d">
+    <rect x="4" y="7" width="1" height="1"/>
+    <rect x="5" y="6" width="1" height="1"/>
+    <rect x="6" y="5" width="1" height="1"/>
+    <rect x="7" y="4" width="1" height="1"/>
+    <rect x="8" y="3" width="1" height="1"/>
+  </g>
+</svg>
           <span data-field="linkLabel">GitHub / @zhishi7u7</span>
         </a>
-        <a class="btn" id="cta" href="https://github.com/zhishi7u7" target="_blank" rel="noopener noreferrer">
-          <span data-field="ctaLabel">View GitHub</span>
+
+        <p class="hud__quote">
+          <svg class="hud__diamond" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="#f5bd4f" d="M3 0h1v1h1v1h1v1h1v1H6v1H5v1H4v1H3V6H2V5H1V4H0V3h1V2h1V1h1z"/>
+            <path fill="#fff0aa" d="M3 1h1v1H3z"/>
+          </svg>
+          <span data-field="quote">人生何处不青山</span>
+          <svg class="hud__diamond" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="#9bcf69" d="M3 0h1v1h1v1h1v1h1v1H6v1H5v1H4v1H3V6H2V5H1V4H0V3h1V2h1V1h1z"/>
+            <path fill="#e3ef9a" d="M3 1h1v1H3z"/>
+          </svg>
+        </p>
+
+        <a class="btn" id="cta" href="https://github.com/zhishi7u7?tab=repositories" target="_blank" rel="noopener noreferrer">
+          <span data-field="ctaLabel">View Projects</span>
+          <span class="btn__arrow" aria-hidden="true">›</span>
         </a>
       </footer>
 
     </article>
   </div>
 
+  <script src="scene.js"></script>
   <script src="content.js"></script>
   <script>
     (function () {
@@ -397,17 +585,23 @@
         }
       });
       if (content.profileUrl) {
-        ["profile-link", "cta"].forEach(function (id) {
-          var a = document.getElementById(id);
-          if (a) a.setAttribute("href", content.profileUrl);
-        });
+        var profileLink = document.getElementById("profile-link");
+        if (profileLink) profileLink.setAttribute("href", content.profileUrl);
+      }
+      if (content.ctaUrl || content.profileUrl) {
+        var ctaLink = document.getElementById("cta");
+        if (ctaLink) ctaLink.setAttribute("href", content.ctaUrl || content.profileUrl);
+      }
+      if (content.quote) {
+        var quote = document.querySelector(".hud__quote");
+        if (quote) quote.setAttribute("aria-label", content.quote + (content.quoteNote ? " · " + content.quoteNote : ""));
       }
       if (content.nameLatin) {
         var t = document.getElementById("cover-title");
         if (t) t.setAttribute("aria-label", content.nameHan ? content.nameHan + " · " + content.nameLatin : content.nameLatin);
         var coverEl = document.getElementById("cover");
         if (coverEl) coverEl.setAttribute("aria-label", "GitHub 个人封面：" + [content.nameHan, content.nameLatin].filter(Boolean).join(" ") + (content.role ? "，" + content.role : ""));
-        document.title = content.nameLatin + " — GitHub Cover · Pixel";
+        document.title = content.nameLatin + " — GitHub Cover · 青山农场";
       }
 
       var stage = document.getElementById("stage");
