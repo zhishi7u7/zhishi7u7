@@ -25,7 +25,7 @@ jobs:
         uses: raynbowy23/git-village@bc7e56331a5e2c63cffbeeba6347191652013fc8
         with:
           login: zhishi7u7
-          setting: earth
+          setting: historic
 
       - name: Commit changed village GIF
         run: |
