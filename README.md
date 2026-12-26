@@ -23,7 +23,7 @@
 <p align="center"><sub>人生何处不青山。</sub></p>
 
 <p align="center">
-  <img src="output/bonsai-growth.gif" width="384" alt="由我的 GitHub 贡献记录长成的像素盆景">
+  <img src="village/village.gif" alt="由我的 GitHub 公开提交记录生成的像素小镇">
   <br>
-  <sub>我的 GitHub 贡献热力图，长成了这棵像素盆景 · <a href="https://github.com/egorthinks/git-bonsai">git-bonsai</a></sub>
+  <sub>我的 GitHub 公开提交记录，长成了这座像素小镇 · <a href="https://github.com/raynbowy23/git-village">git-village</a></sub>
 </p>

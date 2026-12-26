@@ -1,0 +1,37 @@
+# 用 raynbowy23/git-village 把公开 GitHub 提交画成像素小镇，并提交到 village/village.gif。
+# 文档：https://github.com/raynbowy23/git-village
+name: Profile village
+
+on:
+  schedule:
+    - cron: "20 0 * * *"   # 每天 00:20 UTC（北京时间 08:20）按最新公开提交重绘
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-village
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Draw village from public commits
+        # v0.1.0，固定到完整提交 SHA；Action 会下载对应平台的发布二进制并校验 SHA-256
+        uses: raynbowy23/git-village@bc7e56331a5e2c63cffbeeba6347191652013fc8
+        with:
+          login: zhishi7u7
+          setting: earth
+
+      - name: Commit changed village GIF
+        run: |
+          git add village/village.gif
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update profile village"
+          git push
