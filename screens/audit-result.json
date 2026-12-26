@@ -1,6 +1,6 @@
 {
   "project": "青山农场 · 像素风 GitHub 封面",
-  "generated_at": "2026-12-26 17:23 CST",
+  "generated_at": "2026-12-26 17:31 CST",
   "summary": {
     "total": 63,
     "passed": 63,
@@ -127,7 +127,7 @@
     },
     {
       "group": "README",
-      "name": "封面 → 问候 → 项目 → 签名 → 像素小镇，结构与顺序保持不变",
+      "name": "封面 → 问候 → 项目 → 签名 → 像素小镇 → 六行诗，结构与顺序保持不变",
       "pass": true,
       "observed": {
         "封面": 82,
@@ -135,7 +135,7 @@
         "项目": 312,
         "签名": 990,
         "像素小镇": 1054,
-        "结尾": 1131
+        "六行诗": 1126
       }
     },
     {
@@ -161,11 +161,20 @@
     },
     {
       "group": "README",
-      "name": "git-village 像素小镇位于全页最底部，不锁 width、保留 git-village 来源题注",
+      "name": "git-village 像素小镇位于全页最底部，不锁 width；题注改为六行诗，旧宣传句与来源链接已移除",
       "pass": true,
       "observed": {
         "tag": "<img src=\"village/village.gif\" alt=\"由我的 GitHub 公开提交记录生成的像素小镇\">",
-        "source": "https://github.com/raynbowy23/git-village",
+        "poemLines": [
+          "风掠过青草",
+          "会流泪的心",
+          "被风带走",
+          "草不问我为什么",
+          "只一浪一浪地",
+          "把风送远"
+        ],
+        "oldCaptionRemoved": true,
+        "sourceLinkRemoved": true,
         "gifExists": true
       }
     },

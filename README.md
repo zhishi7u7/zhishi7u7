@@ -25,5 +25,5 @@
 <p align="center">
   <img src="village/village.gif" alt="由我的 GitHub 公开提交记录生成的像素小镇">
   <br>
-  <sub>我的 GitHub 公开提交记录，长成了这座像素小镇 · <a href="https://github.com/raynbowy23/git-village">git-village</a></sub>
+  <sub>风掠过青草<br>会流泪的心<br>被风带走<br>草不问我为什么<br>只一浪一浪地<br>把风送远</sub>
 </p>

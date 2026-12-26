@@ -119,10 +119,12 @@ pos_intro = readme.find("## 你好，我是")
 pos_projects = readme.find("### 最近在做的项目")
 pos_quote = readme.find('<p align="center"><sub>')
 pos_tree_img = readme.find('<img src="village/village.gif"')
-pos_tree_caption = readme.find("我的 GitHub 公开提交记录，长成了这座像素小镇")
-check("README", "封面 → 问候 → 项目 → 签名 → 像素小镇，结构与顺序保持不变",
+poem_lines = ["风掠过青草", "会流泪的心", "被风带走", "草不问我为什么", "只一浪一浪地", "把风送远"]
+poem_html = "<sub>" + "<br>".join(poem_lines) + "</sub>"
+pos_tree_caption = readme.find(poem_html)
+check("README", "封面 → 问候 → 项目 → 签名 → 像素小镇 → 六行诗，结构与顺序保持不变",
       0 <= pos_cover < pos_intro < pos_projects < pos_quote < pos_tree_img < pos_tree_caption,
-      {"封面": pos_cover, "问候": pos_intro, "项目": pos_projects, "签名": pos_quote, "像素小镇": pos_tree_img, "结尾": pos_tree_caption})
+      {"封面": pos_cover, "问候": pos_intro, "项目": pos_projects, "签名": pos_quote, "像素小镇": pos_tree_img, "六行诗": pos_tree_caption})
 check("README", "顶部封面仍引用 2x 成图，并写有有效的 alt 描述",
       0 <= pos_cover < pos_intro and (ROOT / "dist/github-cover-pixel@2x.png").exists()
       and bool(re.search(r'<img src="dist/github-cover-pixel@2x\.png" alt="[^"]{8,}"', readme)),
@@ -139,10 +141,12 @@ check("README", "主页正文干净：无技术命令、代码块、验收报告
       "只保留个人主页内容")
 tree_tag_match = re.search(r'<img src="village/village\.gif"[^>]*>', readme)
 tree_tag = tree_tag_match.group(0) if tree_tag_match else ""
-check("README", "git-village 像素小镇位于全页最底部，不锁 width、保留 git-village 来源题注",
-      pos_tree_img > 0 and 'width=' not in tree_tag and 'href="https://github.com/raynbowy23/git-village"' in readme
-      and (ROOT / "village/village.gif").exists() and "bonsai" not in readme,
-      {"tag": tree_tag, "source": "https://github.com/raynbowy23/git-village", "gifExists": (ROOT / "village/village.gif").exists()})
+check("README", "git-village 像素小镇位于全页最底部，不锁 width；题注改为六行诗，旧宣传句与来源链接已移除",
+      pos_tree_img > 0 and 'width=' not in tree_tag and readme.count(poem_html) == 1
+      and readme.rstrip().endswith("</p>") and pos_tree_caption > pos_tree_img
+      and (ROOT / "village/village.gif").exists() and "bonsai" not in readme
+      and "长成了这座像素小镇" not in readme and "git-village" not in readme and "raynbowy23" not in readme,
+      {"tag": tree_tag, "poemLines": poem_lines, "oldCaptionRemoved": "长成了这座像素小镇" not in readme, "sourceLinkRemoved": "git-village" not in readme, "gifExists": (ROOT / "village/village.gif").exists()})
 
 workflow = (ROOT / ".github/workflows/village.yml").read_text(encoding="utf-8")
 check("自动化", "git-village 工作流：每日定时 + 手动触发、contents: write、固定提交 SHA",
@@ -593,6 +597,7 @@ lines += [
     "- 画面元素：暖阳、层叠远山、松林、农舍与烟囱、苹果树、长凳与橘猫、母鸡、邮箱、彩色风车、盆景、谷仓、筒仓、荷兰风车、菜园（向日葵、玉米、圆白菜、胡萝卜、南瓜、草莓、西瓜）、稻草人与蓝鸟、浇水的小机器人、池塘、荷叶、芦苇与小鸭、蝴蝶与小花。",
     "- 社交预览加长天空另加热气球、风筝、飞鸟与云朵；底部 HUD 含 GitHub 链接、签名与按钮，HTML 中保留 hover / focus-visible / 响应式缩放。",
     "- 主页最底部嵌入 `village/village.gif`：由 `raynbowy23/git-village` v0.1.0 按公开 GitHub 提交生成的透明背景循环像素小镇（当前 182×134、289 帧）；GitHub Actions 每天 00:20 UTC（北京 08:20）自动重绘并提交变化。",
+    "- 像素小镇下方题注改为六行小诗：风掠过青草 / 会流泪的心 / 被风带走 / 草不问我为什么 / 只一浪一浪地 / 把风送远；不再显示旧宣传句与 git-village 来源链接。",
     "- 全部图像保留在 `dist/`，来源脚本为 `index.html`、`scene.js`、`content.js` 与 `render.sh`。",
     "",
 ]
