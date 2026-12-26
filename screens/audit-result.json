@@ -1,9 +1,9 @@
 {
   "project": "青山农场 · 像素风 GitHub 封面",
-  "generated_at": "2026-12-26 17:31 CST",
+  "generated_at": "2026-12-26 18:02 CST",
   "summary": {
-    "total": 63,
-    "passed": 63,
+    "total": 80,
+    "passed": 80,
     "failed": 0
   },
   "png_stats": {
@@ -42,6 +42,96 @@
       "mode": "RGB",
       "bytes": 57124,
       "colors": 833
+    },
+    "projects-title.png": {
+      "size": [
+        1280,
+        104
+      ],
+      "mode": "RGBA",
+      "bytes": 2323,
+      "colors": 11
+    },
+    "projects-title@2x.png": {
+      "size": [
+        2560,
+        208
+      ],
+      "mode": "RGBA",
+      "bytes": 4453,
+      "colors": 11
+    },
+    "project-salespilot.png": {
+      "size": [
+        1280,
+        156
+      ],
+      "mode": "RGBA",
+      "bytes": 3684,
+      "colors": 13
+    },
+    "project-salespilot@2x.png": {
+      "size": [
+        2560,
+        312
+      ],
+      "mode": "RGBA",
+      "bytes": 6998,
+      "colors": 13
+    },
+    "project-self-evolving-agent.png": {
+      "size": [
+        1280,
+        156
+      ],
+      "mode": "RGBA",
+      "bytes": 3887,
+      "colors": 14
+    },
+    "project-self-evolving-agent@2x.png": {
+      "size": [
+        2560,
+        312
+      ],
+      "mode": "RGBA",
+      "bytes": 7206,
+      "colors": 14
+    },
+    "project-reimburseguard-agent.png": {
+      "size": [
+        1280,
+        156
+      ],
+      "mode": "RGBA",
+      "bytes": 4062,
+      "colors": 12
+    },
+    "project-reimburseguard-agent@2x.png": {
+      "size": [
+        2560,
+        312
+      ],
+      "mode": "RGBA",
+      "bytes": 7432,
+      "colors": 12
+    },
+    "projects-more.png": {
+      "size": [
+        1280,
+        96
+      ],
+      "mode": "RGBA",
+      "bytes": 1550,
+      "colors": 5
+    },
+    "projects-more@2x.png": {
+      "size": [
+        2560,
+        192
+      ],
+      "mode": "RGBA",
+      "bytes": 3461,
+      "colors": 5
     }
   },
   "checks": [
@@ -111,6 +201,30 @@
       "observed": "已替换为青山农场 · 像素农场风"
     },
     {
+      "group": "像素任务板",
+      "name": "沿用农场封面的墨色 / 深木 / 羊皮纸 / 金 / 叶绿令牌",
+      "pass": true,
+      "observed": "同一组 13 个青山农场设计令牌"
+    },
+    {
+      "group": "像素任务板",
+      "name": "本地复用 Press Start 2P + Fusion Pixel woff2，无远程资源",
+      "pass": true,
+      "observed": "两套本地字体；零外链"
+    },
+    {
+      "group": "像素任务板",
+      "name": "五段模板：栏目标题 + 三张项目任务卡 + 更多项目按钮",
+      "pass": true,
+      "observed": "title · 3 cards · more"
+    },
+    {
+      "group": "像素任务板",
+      "name": "卡片直角、硬偏移阴影；标题 Press Start 2P 32px、中文说明 Fusion Pixel 24px",
+      "pass": true,
+      "observed": "0 圆角 · 8px 墨褐硬影 · 金色 3px 字影 · 32px 拉丁项目名 + 24px 中文简介"
+    },
+    {
       "group": "字体资源",
       "name": "Press Start 2P（拉丁标题）与 Fusion Pixel（中文）本地随仓库分发",
       "pass": true,
@@ -127,15 +241,19 @@
     },
     {
       "group": "README",
-      "name": "封面 → 问候 → 项目 → 签名 → 像素小镇 → 六行诗，结构与顺序保持不变",
+      "name": "封面 → 问候 → 像素任务板标题 → 三张任务卡 → 更多项目 → 签名 → 像素小镇 → 六行诗",
       "pass": true,
       "observed": {
         "封面": 82,
         "问候": 227,
-        "项目": 312,
-        "签名": 990,
-        "像素小镇": 1054,
-        "六行诗": 1126
+        "任务板标题": 333,
+        "卡1": 476,
+        "卡2": 679,
+        "卡3": 895,
+        "更多按钮": 1118,
+        "签名": 1197,
+        "像素小镇": 1261,
+        "六行诗": 1333
       }
     },
     {
@@ -152,6 +270,23 @@
         "ctaUrl": "https://github.com/zhishi7u7?tab=repositories",
         "anchorWrapsCover": true
       }
+    },
+    {
+      "group": "README",
+      "name": "只保留前三个项目；每张任务卡整图可点并指向对应仓库，alt 与源码文案一致",
+      "pass": true,
+      "observed": [
+        "SalesPilot → /SalesPilot",
+        "self-evolving-agent → /self-evolving-agent",
+        "reimburseguard-agent → /reimburseguard-agent",
+        "后两项与旧 Markdown 表格已移除"
+      ]
+    },
+    {
+      "group": "README",
+      "name": "像素任务板标题与「更多项目 → 我的仓库列表」按钮图片已接入，按钮整图链接至仓库列表",
+      "pass": true,
+      "observed": "dist/projects-title@2x.png · dist/projects-more@2x.png → repositories"
     },
     {
       "group": "README",
@@ -188,13 +323,13 @@
       "group": "安全",
       "name": "当前生效源文件不含本机绝对路径、真实密钥或私钥块",
       "pass": true,
-      "observed": "已扫描 5 个文件"
+      "observed": "已扫描 6 个文件"
     },
     {
       "group": "导出脚本",
-      "name": "render.sh 按 1x/2x 与头图/社交预览四个规格导出到 dist/",
+      "name": "render.sh 导出 1x/2x 头图、社交预览与像素任务板（标题 / 3 卡 / 更多按钮）共 14 张到 dist/",
       "pass": true,
-      "observed": "4 个 shot 调用，文件命名与 README 引用一致"
+      "observed": "4 张农场图 + 10 张透明 RGBA 任务板图；文件名与 README 引用一致"
     },
     {
       "group": "头图",
@@ -843,6 +978,206 @@
       }
     },
     {
+      "group": "像素任务板 PNG",
+      "name": "projects-title.png：1280×104 RGBA 透明底、11 色、2.3KB、无半透明抗锯齿",
+      "pass": true,
+      "observed": {
+        "size": [
+          1280,
+          104
+        ],
+        "mode": "RGBA",
+        "bytes": 2323,
+        "colors": 11,
+        "alpha": [
+          0,
+          255
+        ],
+        "semi": 0,
+        "transparent_pct": 11.6
+      }
+    },
+    {
+      "group": "像素任务板 PNG",
+      "name": "projects-title@2x.png：2560×208 RGBA 透明底、11 色、4.3KB、无半透明抗锯齿",
+      "pass": true,
+      "observed": {
+        "size": [
+          2560,
+          208
+        ],
+        "mode": "RGBA",
+        "bytes": 4453,
+        "colors": 11,
+        "alpha": [
+          0,
+          255
+        ],
+        "semi": 0,
+        "transparent_pct": 11.6
+      }
+    },
+    {
+      "group": "像素任务板 PNG",
+      "name": "project-salespilot.png：1280×156 RGBA 透明底、13 色、3.6KB、无半透明抗锯齿",
+      "pass": true,
+      "observed": {
+        "size": [
+          1280,
+          156
+        ],
+        "mode": "RGBA",
+        "bytes": 3684,
+        "colors": 13,
+        "alpha": [
+          0,
+          255
+        ],
+        "semi": 0,
+        "transparent_pct": 7.8
+      }
+    },
+    {
+      "group": "像素任务板 PNG",
+      "name": "project-salespilot@2x.png：2560×312 RGBA 透明底、13 色、6.8KB、无半透明抗锯齿",
+      "pass": true,
+      "observed": {
+        "size": [
+          2560,
+          312
+        ],
+        "mode": "RGBA",
+        "bytes": 6998,
+        "colors": 13,
+        "alpha": [
+          0,
+          255
+        ],
+        "semi": 0,
+        "transparent_pct": 7.8
+      }
+    },
+    {
+      "group": "像素任务板 PNG",
+      "name": "project-self-evolving-agent.png：1280×156 RGBA 透明底、14 色、3.8KB、无半透明抗锯齿",
+      "pass": true,
+      "observed": {
+        "size": [
+          1280,
+          156
+        ],
+        "mode": "RGBA",
+        "bytes": 3887,
+        "colors": 14,
+        "alpha": [
+          0,
+          255
+        ],
+        "semi": 0,
+        "transparent_pct": 7.8
+      }
+    },
+    {
+      "group": "像素任务板 PNG",
+      "name": "project-self-evolving-agent@2x.png：2560×312 RGBA 透明底、14 色、7.0KB、无半透明抗锯齿",
+      "pass": true,
+      "observed": {
+        "size": [
+          2560,
+          312
+        ],
+        "mode": "RGBA",
+        "bytes": 7206,
+        "colors": 14,
+        "alpha": [
+          0,
+          255
+        ],
+        "semi": 0,
+        "transparent_pct": 7.8
+      }
+    },
+    {
+      "group": "像素任务板 PNG",
+      "name": "project-reimburseguard-agent.png：1280×156 RGBA 透明底、12 色、4.0KB、无半透明抗锯齿",
+      "pass": true,
+      "observed": {
+        "size": [
+          1280,
+          156
+        ],
+        "mode": "RGBA",
+        "bytes": 4062,
+        "colors": 12,
+        "alpha": [
+          0,
+          255
+        ],
+        "semi": 0,
+        "transparent_pct": 7.8
+      }
+    },
+    {
+      "group": "像素任务板 PNG",
+      "name": "project-reimburseguard-agent@2x.png：2560×312 RGBA 透明底、12 色、7.3KB、无半透明抗锯齿",
+      "pass": true,
+      "observed": {
+        "size": [
+          2560,
+          312
+        ],
+        "mode": "RGBA",
+        "bytes": 7432,
+        "colors": 12,
+        "alpha": [
+          0,
+          255
+        ],
+        "semi": 0,
+        "transparent_pct": 7.8
+      }
+    },
+    {
+      "group": "像素任务板 PNG",
+      "name": "projects-more.png：1280×96 RGBA 透明底、5 色、1.5KB、无半透明抗锯齿",
+      "pass": true,
+      "observed": {
+        "size": [
+          1280,
+          96
+        ],
+        "mode": "RGBA",
+        "bytes": 1550,
+        "colors": 5,
+        "alpha": [
+          0,
+          255
+        ],
+        "semi": 0,
+        "transparent_pct": 72.6
+      }
+    },
+    {
+      "group": "像素任务板 PNG",
+      "name": "projects-more@2x.png：2560×192 RGBA 透明底、5 色、3.4KB、无半透明抗锯齿",
+      "pass": true,
+      "observed": {
+        "size": [
+          2560,
+          192
+        ],
+        "mode": "RGBA",
+        "bytes": 3461,
+        "colors": 5,
+        "alpha": [
+          0,
+          255
+        ],
+        "semi": 0,
+        "transparent_pct": 72.6
+      }
+    },
+    {
       "group": "导出 PNG",
       "name": "@2x 文件严格为 @1x 的两倍边长（高分屏导出正确）",
       "pass": true,
@@ -865,6 +1200,63 @@
           [
             2560,
             1280
+          ]
+        ]
+      }
+    },
+    {
+      "group": "像素任务板 PNG",
+      "name": "五张 @2x 均严格为 @1x 的两倍边长",
+      "pass": true,
+      "observed": {
+        "projects-title.png": [
+          [
+            1280,
+            104
+          ],
+          [
+            2560,
+            208
+          ]
+        ],
+        "project-salespilot.png": [
+          [
+            1280,
+            156
+          ],
+          [
+            2560,
+            312
+          ]
+        ],
+        "project-self-evolving-agent.png": [
+          [
+            1280,
+            156
+          ],
+          [
+            2560,
+            312
+          ]
+        ],
+        "project-reimburseguard-agent.png": [
+          [
+            1280,
+            156
+          ],
+          [
+            2560,
+            312
+          ]
+        ],
+        "projects-more.png": [
+          [
+            1280,
+            96
+          ],
+          [
+            2560,
+            192
           ]
         ]
       }

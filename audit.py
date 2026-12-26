@@ -71,6 +71,7 @@ index_src = (ROOT / "index.html").read_text(encoding="utf-8")
 scene_src = (ROOT / "scene.js").read_text(encoding="utf-8")
 content_src = (ROOT / "content.js").read_text(encoding="utf-8")
 render_src = (ROOT / "render.sh").read_text(encoding="utf-8")
+projects_src = (ROOT / "projects.html").read_text(encoding="utf-8")
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 css_src = re.search(r"<style>(.*?)</style>", index_src, re.S).group(1)  # type: ignore[union-attr]
 css_nc = re.sub(r"/\*.*?\*/", "", css_src, flags=re.S)
@@ -95,6 +96,26 @@ check("源码", "当前主文件不含旧版设计名称或旧文案",
       not any(x in (index_src + scene_src + content_src + readme) for x in ["Pixel Bloom", "StyleKit", "Portfolio · 个人作品集", "github-cover-editorial"]),
       "已替换为青山农场 · 像素农场风")
 
+# 像素任务板：与农场封面同一套字体与色板，只保留前三个项目
+projects_css = re.search(r"<style>(.*?)</style>", projects_src, re.S).group(1)
+check("像素任务板", "沿用农场封面的墨色 / 深木 / 羊皮纸 / 金 / 叶绿令牌",
+      all(t in projects_css for t in ["--ink: #3a2116", "--outline: #2a170f", "--wood-dark: #2e1c13", "--wood: #6d3f28",
+                                       "--parchment: #f7e5b7", "--parchment-hi: #fff1c9", "--parchment-shade: #d7a56a",
+                                       "--rust: #9f4528", "--gold: #f8c34f", "--gold-hi: #ffe38c", "--leaf: #8fc45e",
+                                       "--leaf-hi: #d5e981", "--cream: #ffe6ad"]),
+      "同一组 13 个青山农场设计令牌")
+check("像素任务板", "本地复用 Press Start 2P + Fusion Pixel woff2，无远程资源",
+      'url("assets/fonts/press-start-2p-latin-400-normal.woff2")' in projects_css
+      and 'url("assets/fonts/fusion-pixel-12px-proportional-zh_hans.woff2")' in projects_css
+      and not re.search(r"https?://", projects_src), "两套本地字体；零外链")
+check("像素任务板", "五段模板：栏目标题 + 三张项目任务卡 + 更多项目按钮",
+      all(f'id="part-{x}"' in projects_src for x in ["title", "salespilot", "self-evolving-agent", "reimburseguard-agent", "more"])
+      and projects_src.count('class="part part-card"') == 3, "title · 3 cards · more")
+check("像素任务板", "卡片直角、硬偏移阴影；标题 Press Start 2P 32px、中文说明 Fusion Pixel 24px",
+      "border-radius" not in projects_css and "8px 8px 0 var(--outline)" in projects_css and "3px 3px 0 var(--gold)" in projects_css
+      and "font-size: 32px" in projects_css and "font-size: 24px" in projects_css,
+      "0 圆角 · 8px 墨褐硬影 · 金色 3px 字影 · 32px 拉丁项目名 + 24px 中文简介")
+
 font_files = {
     "Press Start 2P": ROOT / "assets/fonts/press-start-2p-latin-400-normal.woff2",
     "Fusion Pixel": ROOT / "assets/fonts/fusion-pixel-12px-proportional-zh_hans.woff2",
@@ -116,15 +137,19 @@ check("字体资源", "两款字体均附 SIL OFL 许可证，@font-face 使用�
 # README：只保留主页内容，封面仍在顶部，git-village 像素小镇在底部
 pos_cover = readme.find('<img src="dist/github-cover-pixel@2x.png"')
 pos_intro = readme.find("## 你好，我是")
-pos_projects = readme.find("### 最近在做的项目")
+pos_projects = readme.find('<img src="dist/projects-title@2x.png"')
+pos_card1 = readme.find('<img src="dist/project-salespilot@2x.png"')
+pos_card2 = readme.find('<img src="dist/project-self-evolving-agent@2x.png"')
+pos_card3 = readme.find('<img src="dist/project-reimburseguard-agent@2x.png"')
+pos_more_button = readme.find('<img src="dist/projects-more@2x.png"')
 pos_quote = readme.find('<p align="center"><sub>')
 pos_tree_img = readme.find('<img src="village/village.gif"')
 poem_lines = ["风掠过青草", "会流泪的心", "被风带走", "草不问我为什么", "只一浪一浪地", "把风送远"]
 poem_html = "<sub>" + "<br>".join(poem_lines) + "</sub>"
 pos_tree_caption = readme.find(poem_html)
-check("README", "封面 → 问候 → 项目 → 签名 → 像素小镇 → 六行诗，结构与顺序保持不变",
-      0 <= pos_cover < pos_intro < pos_projects < pos_quote < pos_tree_img < pos_tree_caption,
-      {"封面": pos_cover, "问候": pos_intro, "项目": pos_projects, "签名": pos_quote, "像素小镇": pos_tree_img, "六行诗": pos_tree_caption})
+check("README", "封面 → 问候 → 像素任务板标题 → 三张任务卡 → 更多项目 → 签名 → 像素小镇 → 六行诗",
+      0 <= pos_cover < pos_intro < pos_projects < pos_card1 < pos_card2 < pos_card3 < pos_more_button < pos_quote < pos_tree_img < pos_tree_caption,
+      {"封面": pos_cover, "问候": pos_intro, "任务板标题": pos_projects, "卡1": pos_card1, "卡2": pos_card2, "卡3": pos_card3, "更多按钮": pos_more_button, "签名": pos_quote, "像素小镇": pos_tree_img, "六行诗": pos_tree_caption})
 check("README", "顶部封面仍引用 2x 成图，并写有有效的 alt 描述",
       0 <= pos_cover < pos_intro and (ROOT / "dist/github-cover-pixel@2x.png").exists()
       and bool(re.search(r'<img src="dist/github-cover-pixel@2x\.png" alt="[^"]{8,}"', readme)),
@@ -136,6 +161,25 @@ cover_linked = bool(cta_url) and bool(re.search(
     r'<a\s+href="' + re.escape(cta_url) + r'"[^>]*>\s*<img src="dist/github-cover-pixel@2x\.png"', readme))
 check("README", "封面整图包裹 CTA 目标链接（README 图片没有独立热点，整图可点才有实际跳转）",
       cover_linked, {"ctaUrl": cta_url, "anchorWrapsCover": cover_linked})
+projects_expect = [
+    ("SalesPilot", "SalesPilot", "salespilot", "智能销售助手 Agent：本地知识库 RAG、确定性报价、输出护栏、Reflection 与 Trace 评测"),
+    ("self-evolving-agent", "self-evolving-agent", "self-evolving-agent", "自我进化 Agent：通过评测门控与 LLM 变异迭代优化 system prompt 与工具描述"),
+    ("reimburseguard-agent", "reimburseguard-agent", "reimburseguard-agent", "智票风控 Agent：政策可配置、风险拦截、可解释评分、评测台与受控 Agent"),
+]
+cards_ok = True
+for repo, title, slug, desc in projects_expect:
+    pat = (r'<a href="https://github\.com/zhishi7u7/' + re.escape(repo) + r'"><img src="dist/project-' + re.escape(slug)
+           + r'@2x\.png" alt="' + re.escape(title + " — " + desc) + r'" width="100%"></a>')
+    cards_ok &= bool(re.search(pat, readme)) and f'<h3 class="name">{title}</h3>' in projects_src and f'<p class="desc">{desc}</p>' in projects_src
+check("README", "只保留前三个项目；每张任务卡整图可点并指向对应仓库，alt 与源码文案一致",
+      cards_ok and "awesome-dsh-plugin" not in readme and "frontend-system" not in readme
+      and "| 项目 | 简介 |" not in readme and "### 最近在做的项目" not in readme,
+      ["SalesPilot → /SalesPilot", "self-evolving-agent → /self-evolving-agent", "reimburseguard-agent → /reimburseguard-agent", "后两项与旧 Markdown 表格已移除"])
+check("README", "像素任务板标题与「更多项目 → 我的仓库列表」按钮图片已接入，按钮整图链接至仓库列表",
+      '<img src="dist/projects-title@2x.png" alt="最近在做的项目" width="100%">' in readme
+      and '<a href="https://github.com/zhishi7u7?tab=repositories"><img src="dist/projects-more@2x.png" alt="更多项目：我的仓库列表" width="100%"></a>' in readme
+      and 'id="part-more"' in projects_src and "更多项目" in projects_src and "我的仓库列表" in projects_src,
+      "dist/projects-title@2x.png · dist/projects-more@2x.png → repositories")
 check("README", "主页正文干净：无技术命令、代码块、验收报告或脚本引用",
       not any(x in readme for x in ["render.sh", "audit.py", "PIXEL-验收报告", "```", "node --check", "python3 "]),
       "只保留个人主页内容")
@@ -156,7 +200,7 @@ check("自动化", "git-village 工作流：每日定时 + 手动触发、conten
       "cron 00:20 UTC（北京 08:20）· workflow_dispatch · v0.1.0 固定 SHA · earth · 旧 bonsai 工作流与 output 已移除")
 
 # 本机路径 / 密钥泄漏扫描（只扫描当前生效源文件）
-leak_files = ["index.html", "scene.js", "content.js", "README.md", "render.sh"]
+leak_files = ["index.html", "scene.js", "content.js", "projects.html", "README.md", "render.sh"]
 leak_patterns = [
     r"/Users/[^/\s]+/", r"/home/[^/\s]+/", r"C:\\Users\\[^\\\s]+\\",
     r"sk-[A-Za-z0-9]{16,}", r"ghp_[A-Za-z0-9]{20,}", r"github_pat_[A-Za-z0-9_]{20,}",
@@ -172,10 +216,15 @@ check("安全", "当前生效源文件不含本机绝对路径、真实密钥或
       not leaks, leaks or f"已扫描 {len(leak_files)} 个文件")
 
 # 渲染脚本与输出 GIF
-check("导出脚本", "render.sh 按 1x/2x 与头图/社交预览四个规格导出到 dist/",
+check("导出脚本", "render.sh 导出 1x/2x 头图、社交预览与像素任务板（标题 / 3 卡 / 更多按钮）共 14 张到 dist/",
       all(x in render_src for x in ['"dist/github-cover-pixel.png"', '"dist/github-cover-pixel@2x.png"',
-                                    '"dist/github-social-preview-pixel.png"', '"dist/github-social-preview-pixel@2x.png"']),
-      "4 个 shot 调用，文件命名与 README 引用一致")
+                                    '"dist/github-social-preview-pixel.png"', '"dist/github-social-preview-pixel@2x.png"',
+                                    '"dist/projects-title.png"', '"dist/projects-title@2x.png"',
+                                    '"dist/project-salespilot.png"', '"dist/project-salespilot@2x.png"',
+                                    '"dist/project-self-evolving-agent.png"', '"dist/project-self-evolving-agent@2x.png"',
+                                    '"dist/project-reimburseguard-agent.png"', '"dist/project-reimburseguard-agent@2x.png"',
+                                    '"dist/projects-more.png"', '"dist/projects-more@2x.png"', "--default-background-color=00000000"]),
+      "4 张农场图 + 10 张透明 RGBA 任务板图；文件名与 README 引用一致")
 
 # ============================================================
 # 1. 浏览器运行时
@@ -485,6 +534,34 @@ for name, (w, h, _, _) in PNG_SPECS.items():
           im.size == (w, h) and im.mode == "RGB" and 20_000 <= stat["bytes"] <= 200_000 and 100 <= len(cnt) <= 4096,
           stat)
 
+# 像素任务板：透明 RGBA、纯像素色块（无半透明抗锯齿），1x/2x 尺寸成对
+PROJECT_PNG_SPECS = {
+    "projects-title.png": (1280, 104, 2560, 208),
+    "project-salespilot.png": (1280, 156, 2560, 312),
+    "project-self-evolving-agent.png": (1280, 156, 2560, 312),
+    "project-reimburseguard-agent.png": (1280, 156, 2560, 312),
+    "projects-more.png": (1280, 96, 2560, 192),
+}
+for name, (w, h, w2, h2) in PROJECT_PNG_SPECS.items():
+    pair = [(name, w, h), (name.replace(".png", "@2x.png"), w2, h2)]
+    for fname, ew, eh in pair:
+        p = DIST / fname
+        if not p.exists():
+            check("像素任务板 PNG", f"{fname} 存在", False, "missing")
+            continue
+        im = Image.open(p); im.load()
+        rgba = im.convert("RGBA")
+        cnt = Counter(rgba.getdata())
+        alpha = rgba.getchannel("A").getextrema()
+        semi = sum(n for c, n in cnt.items() if 0 < c[3] < 255)
+        transparent = sum(n for c, n in cnt.items() if c[3] == 0)
+        stat = {"size": list(im.size), "mode": im.mode, "bytes": p.stat().st_size, "colors": len(cnt)}
+        png_stats[fname] = stat
+        check("像素任务板 PNG", f"{fname}：{ew}×{eh} RGBA 透明底、{len(cnt)} 色、{p.stat().st_size / 1024:.1f}KB、无半透明抗锯齿",
+              im.size == (ew, eh) and im.mode == "RGBA" and len(cnt) <= 32 and p.stat().st_size <= 16_000
+              and alpha == (0, 255) and semi == 0 and transparent > 0,
+              {**stat, "alpha": list(alpha), "semi": semi, "transparent_pct": round(transparent / (ew * eh) * 100, 1)})
+
 # @2x 文件应为 @1x 的两倍边长（4 倍像素面积）
 if all(k in png_stats for k in ("github-cover-pixel.png", "github-cover-pixel@2x.png",
                                 "github-social-preview-pixel.png", "github-social-preview-pixel@2x.png")):
@@ -494,6 +571,11 @@ if all(k in png_stats for k in ("github-cover-pixel.png", "github-cover-pixel@2x
                            ("github-social-preview-pixel.png", "github-social-preview-pixel@2x.png")]),
           {"header": [png_stats["github-cover-pixel.png"]["size"], png_stats["github-cover-pixel@2x.png"]["size"]],
            "social": [png_stats["github-social-preview-pixel.png"]["size"], png_stats["github-social-preview-pixel@2x.png"]["size"]]})
+if all(name in png_stats and name.replace(".png", "@2x.png") in png_stats for name in PROJECT_PNG_SPECS):
+    pairs = [(n, n.replace(".png", "@2x.png")) for n in PROJECT_PNG_SPECS]
+    check("像素任务板 PNG", "五张 @2x 均严格为 @1x 的两倍边长",
+          all(png_stats[a]["size"][0] * 2 == png_stats[b]["size"][0] and png_stats[a]["size"][1] * 2 == png_stats[b]["size"][1] for a, b in pairs),
+          {a: [png_stats[a]["size"], png_stats[b]["size"]] for a, b in pairs})
 
 # 关键配色覆盖：天空、屋顶、谷仓、羊皮纸、池水、页脚、金按钮、描边、太阳
 if "github-cover-pixel.png" in png_stats:
@@ -596,6 +678,7 @@ lines += [
     "- 标题、简介牌与底部 HUD 是 HTML/CSS 文本层，字体随仓库本地分发；下方农场为 320×100（社交预览 320×160）Canvas 逐像素原创绘制。",
     "- 画面元素：暖阳、层叠远山、松林、农舍与烟囱、苹果树、长凳与橘猫、母鸡、邮箱、彩色风车、盆景、谷仓、筒仓、荷兰风车、菜园（向日葵、玉米、圆白菜、胡萝卜、南瓜、草莓、西瓜）、稻草人与蓝鸟、浇水的小机器人、池塘、荷叶、芦苇与小鸭、蝴蝶与小花。",
     "- 社交预览加长天空另加热气球、风筝、飞鸟与云朵；底部 HUD 含 GitHub 链接、签名与按钮，HTML 中保留 hover / focus-visible / 响应式缩放。",
+    "- 「最近在做的项目」改为像素任务板：`projects.html` 复用农场封面色板与两款本地像素字体，导出深木挂牌标题、三张可点击的羊皮纸任务卡（SalesPilot / self-evolving-agent / reimburseguard-agent，各配原创 16×16 图标：增长柱状图 / 头顶嫩芽的机器人 / 带对勾的盾牌）与金色「更多项目 → 我的仓库列表」按钮；透明 RGBA、0 圆角、全硬偏移阴影。",
     "- 主页最底部嵌入 `village/village.gif`：由 `raynbowy23/git-village` v0.1.0 按公开 GitHub 提交生成的透明背景循环像素小镇（当前 182×134、289 帧）；GitHub Actions 每天 00:20 UTC（北京 08:20）自动重绘并提交变化。",
     "- 像素小镇下方题注改为六行小诗：风掠过青草 / 会流泪的心 / 被风带走 / 草不问我为什么 / 只一浪一浪地 / 把风送远；不再显示旧宣传句与 git-village 来源链接。",
     "- 全部图像保留在 `dist/`，来源脚本为 `index.html`、`scene.js`、`content.js` 与 `render.sh`。",

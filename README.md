@@ -8,17 +8,21 @@
 
 构建 AI Agent 与开源工具，也做一些前端实验。这里是我的 GitHub 主页，也是我用开源方式整理作品与思考的入口。
 
-### 最近在做的项目
+<p align="center">
+  <img src="dist/projects-title@2x.png" alt="最近在做的项目" width="100%">
+</p>
 
-| 项目 | 简介 |
-|---|---|
-| [SalesPilot](https://github.com/zhishi7u7/SalesPilot) | 智能销售助手 Agent：本地知识库 RAG、确定性报价、输出护栏、Reflection 与 Trace 评测 |
-| [self-evolving-agent](https://github.com/zhishi7u7/self-evolving-agent) | 自我进化 Agent：通过评测门控与 LLM 变异迭代优化 system prompt 与工具描述 |
-| [reimburseguard-agent](https://github.com/zhishi7u7/reimburseguard-agent) | 智票风控 Agent：政策可配置、风险拦截、可解释评分、评测台与受控 Agent |
-| [awesome-dsh-plugin](https://github.com/zhishi7u7/awesome-dsh-plugin) | DeepSeek Harness（DSH）社区插件精选列表，持续更新 |
-| [frontend-system](https://github.com/zhishi7u7/frontend-system) | 前端演示页面集：像素字母贪吃蛇与若干前端系统实验 |
+<p align="center">
+  <a href="https://github.com/zhishi7u7/SalesPilot"><img src="dist/project-salespilot@2x.png" alt="SalesPilot — 智能销售助手 Agent：本地知识库 RAG、确定性报价、输出护栏、Reflection 与 Trace 评测" width="100%"></a>
+  <br>
+  <a href="https://github.com/zhishi7u7/self-evolving-agent"><img src="dist/project-self-evolving-agent@2x.png" alt="self-evolving-agent — 自我进化 Agent：通过评测门控与 LLM 变异迭代优化 system prompt 与工具描述" width="100%"></a>
+  <br>
+  <a href="https://github.com/zhishi7u7/reimburseguard-agent"><img src="dist/project-reimburseguard-agent@2x.png" alt="reimburseguard-agent — 智票风控 Agent：政策可配置、风险拦截、可解释评分、评测台与受控 Agent" width="100%"></a>
+</p>
 
-更多项目可以直接在 [我的仓库列表](https://github.com/zhishi7u7?tab=repositories) 查看。
+<p align="center">
+  <a href="https://github.com/zhishi7u7?tab=repositories"><img src="dist/projects-more@2x.png" alt="更多项目：我的仓库列表" width="100%"></a>
+</p>
 
 <p align="center"><sub>人生何处不青山。</sub></p>
 
