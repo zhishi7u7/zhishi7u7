@@ -258,107 +258,6 @@
       white-space: nowrap;
     }
 
-    /* ---------- 底部游戏 HUD 栏 ---------- */
-    .hud {
-      position: absolute;
-      z-index: 5;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 0 30px;
-      background-color: var(--wood-dark);
-      background-image: repeating-linear-gradient(
-        90deg,
-        rgba(255, 241, 210, 0.035) 0,
-        rgba(255, 241, 210, 0.035) 2px,
-        transparent 2px,
-        transparent 64px
-      );
-      border-top: 4px solid #160d08;
-      box-shadow: inset 0 2px 0 #6d4129, inset 0 4px 0 #3d2518;
-    }
-
-    .hud__link {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      flex: none;
-      padding: 6px 0;
-      color: #ffe5aa;
-      font-family: var(--font-latin);
-      font-size: 15px;
-      line-height: 20px;
-      letter-spacing: 0.015em;
-      text-transform: uppercase;
-      text-decoration: none;
-      white-space: nowrap;
-      outline: none;
-      border-bottom: 4px solid #8d5b37;
-      text-shadow: 2px 2px 0 #150c08;
-      transition: color 120ms steps(2, end), border-color 120ms steps(2, end);
-    }
-    .hud__link:hover { color: #ffd56a; border-bottom-color: #ffd56a; }
-    .hud__link:focus-visible { outline: 3px solid var(--leaf-hi); outline-offset: 4px; }
-    .hud__leaf { flex: none; width: 20px; height: 20px; display: block; }
-
-    .hud__quote {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 0;
-      font-family: var(--font-cn);
-      font-size: 24px;
-      line-height: 28px;
-      letter-spacing: 0.1em;
-      color: #ffe6ad;
-      text-shadow: 2px 2px 0 #170d09;
-      white-space: nowrap;
-    }
-    .hud__diamond { flex: none; width: 7px; height: 7px; display: block; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex: none;
-      height: 38px;
-      margin: 0 4px 2px 0;
-      padding: 0 15px 0 17px;
-      background: var(--gold);
-      color: #322016;
-      border: 3px solid #1d110b;
-      border-radius: 0;
-      box-shadow: 4px 4px 0 #120a06;
-      font-family: var(--font-latin);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 18px;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      text-decoration: none;
-      white-space: nowrap;
-      outline: none;
-      transition: transform 100ms steps(2, end), box-shadow 100ms steps(2, end), background-color 100ms steps(2, end);
-    }
-    .btn:hover { background: #ffd970; transform: translate(2px, 2px); box-shadow: 2px 2px 0 #120a06; }
-    .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #120a06; }
-    .btn:focus-visible { outline: 3px solid var(--leaf-hi); outline-offset: 3px; }
-    .btn__arrow {
-      font-family: var(--font-cn);
-      font-size: 21px;
-      line-height: 1;
-      transform: translateY(-2px);
-      color: #6e3b1e;
-    }
-
     /* ---------- 社交预览（1280 × 640）加长版 ---------- */
     .cover--social .overlay { padding-top: 28px; }
     .cover--social .kicker { font-size: 24px; line-height: 28px; gap: 12px; }
@@ -373,16 +272,10 @@
     .cover--social .role { font-size: 32px; line-height: 36px; }
     .cover--social .intro { font-size: 22px; line-height: 26px; margin-top: 2px; }
     .cover--social .plaque__pin { top: 12px; width: 6px; height: 6px; }
-    .cover--social .hud { height: 64px; padding: 0 40px; }
-    .cover--social .hud__link { font-size: 16px; line-height: 22px; }
-    .cover--social .hud__quote { font-size: 26px; line-height: 30px; }
-    .cover--social .btn { height: 42px; font-size: 15px; padding: 0 18px 0 20px; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
     }
-    html.export .hud__link,
-    html.export .btn { transition: none !important; }
   </style>
 </head>
 <body>
@@ -509,63 +402,6 @@
         </section>
       </div>
 
-      <footer class="hud">
-        <a class="hud__link" id="profile-link" href="https://github.com/zhishi7u7" target="_blank" rel="noopener noreferrer">
-          <svg class="hud__leaf" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
-  <g fill="#e8b64f">
-    <rect x="7" y="1" width="3" height="1"/>
-    <rect x="5" y="2" width="6" height="1"/>
-    <rect x="4" y="3" width="7" height="1"/>
-    <rect x="3" y="4" width="7" height="1"/>
-    <rect x="2" y="5" width="7" height="1"/>
-    <rect x="2" y="6" width="6" height="1"/>
-    <rect x="3" y="7" width="4" height="1"/>
-    <rect x="4" y="8" width="2" height="2"/>
-    <rect x="3" y="9" width="2" height="1"/>
-  </g>
-  <g fill="#b2d86f">
-    <rect x="6" y="2" width="4" height="1"/>
-    <rect x="5" y="3" width="5" height="1"/>
-    <rect x="4" y="4" width="5" height="1"/>
-    <rect x="3" y="5" width="5" height="1"/>
-    <rect x="3" y="6" width="4" height="1"/>
-    <rect x="4" y="7" width="2" height="1"/>
-  </g>
-  <g fill="#e8f2a6">
-    <rect x="8" y="2" width="2" height="1"/>
-    <rect x="6" y="3" width="3" height="1"/>
-    <rect x="5" y="4" width="2" height="1"/>
-    <rect x="4" y="5" width="2" height="1"/>
-  </g>
-  <g fill="#6e4a2d">
-    <rect x="4" y="7" width="1" height="1"/>
-    <rect x="5" y="6" width="1" height="1"/>
-    <rect x="6" y="5" width="1" height="1"/>
-    <rect x="7" y="4" width="1" height="1"/>
-    <rect x="8" y="3" width="1" height="1"/>
-  </g>
-</svg>
-          <span data-field="linkLabel">GitHub / @zhishi7u7</span>
-        </a>
-
-        <p class="hud__quote">
-          <svg class="hud__diamond" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
-            <path fill="#f5bd4f" d="M3 0h1v1h1v1h1v1h1v1H6v1H5v1H4v1H3V6H2V5H1V4H0V3h1V2h1V1h1z"/>
-            <path fill="#fff0aa" d="M3 1h1v1H3z"/>
-          </svg>
-          <span data-field="quote">人生何处不青山</span>
-          <svg class="hud__diamond" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
-            <path fill="#9bcf69" d="M3 0h1v1h1v1h1v1h1v1H6v1H5v1H4v1H3V6H2V5H1V4H0V3h1V2h1V1h1z"/>
-            <path fill="#e3ef9a" d="M3 1h1v1H3z"/>
-          </svg>
-        </p>
-
-        <a class="btn" id="cta" href="https://github.com/zhishi7u7?tab=repositories" target="_blank" rel="noopener noreferrer">
-          <span data-field="ctaLabel">View Projects</span>
-          <span class="btn__arrow" aria-hidden="true">›</span>
-        </a>
-      </footer>
-
     </article>
   </div>
 
@@ -584,18 +420,6 @@
           el.textContent = content[key];
         }
       });
-      if (content.profileUrl) {
-        var profileLink = document.getElementById("profile-link");
-        if (profileLink) profileLink.setAttribute("href", content.profileUrl);
-      }
-      if (content.ctaUrl || content.profileUrl) {
-        var ctaLink = document.getElementById("cta");
-        if (ctaLink) ctaLink.setAttribute("href", content.ctaUrl || content.profileUrl);
-      }
-      if (content.quote) {
-        var quote = document.querySelector(".hud__quote");
-        if (quote) quote.setAttribute("aria-label", content.quote + (content.quoteNote ? " · " + content.quoteNote : ""));
-      }
       if (content.nameLatin) {
         var t = document.getElementById("cover-title");
         if (t) t.setAttribute("aria-label", content.nameHan ? content.nameHan + " · " + content.nameLatin : content.nameLatin);

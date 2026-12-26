@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://github.com/zhishi7u7?tab=repositories">
-    <img src="dist/github-cover-pixel@2x.png" alt="Lanny Wang 的像素青山农场：暖阳下的农舍、谷仓、风车、菜园、稻草人和浇水的小机器人。AI Agent、开源工具。人生何处不青山。" width="100%">
+    <img src="dist/github-cover-pixel@2x.png" alt="Lanny Wang 的像素青山农场：暖阳下的农舍、谷仓、风车、菜园、稻草人和浇水的小机器人。AI Agent、开源工具。" width="100%">
   </a>
 </p>
 

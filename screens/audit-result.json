@@ -1,9 +1,9 @@
 {
   "project": "青山农场 · 像素风 GitHub 封面",
-  "generated_at": "2026-12-26 18:02 CST",
+  "generated_at": "2026-12-26 18:44 CST",
   "summary": {
-    "total": 80,
-    "passed": 80,
+    "total": 78,
+    "passed": 78,
     "failed": 0
   },
   "png_stats": {
@@ -13,8 +13,8 @@
         400
       ],
       "mode": "RGB",
-      "bytes": 31395,
-      "colors": 757
+      "bytes": 28936,
+      "colors": 734
     },
     "github-cover-pixel@2x.png": {
       "size": [
@@ -22,8 +22,8 @@
         800
       ],
       "mode": "RGB",
-      "bytes": 48463,
-      "colors": 806
+      "bytes": 42713,
+      "colors": 783
     },
     "github-social-preview-pixel.png": {
       "size": [
@@ -31,8 +31,8 @@
         640
       ],
       "mode": "RGB",
-      "bytes": 36209,
-      "colors": 794
+      "bytes": 33538,
+      "colors": 771
     },
     "github-social-preview-pixel@2x.png": {
       "size": [
@@ -40,8 +40,8 @@
         1280
       ],
       "mode": "RGB",
-      "bytes": 57124,
-      "colors": 833
+      "bytes": 50948,
+      "colors": 810
     },
     "projects-title.png": {
       "size": [
@@ -185,13 +185,7 @@
         "nameLatin",
         "nameHan",
         "role",
-        "intro",
-        "quote",
-        "quoteNote",
-        "linkLabel",
-        "ctaLabel",
-        "profileUrl",
-        "ctaUrl"
+        "intro"
       ]
     },
     {
@@ -199,6 +193,12 @@
       "name": "当前主文件不含旧版设计名称或旧文案",
       "pass": true,
       "observed": "已替换为青山农场 · 像素农场风"
+    },
+    {
+      "group": "源码",
+      "name": "封面底部 HUD、跳转按钮及其样式和文案配置均已移除",
+      "pass": true,
+      "observed": "index.html 与 content.js 不再包含底部横条、按钮或相关字段"
     },
     {
       "group": "像素任务板",
@@ -245,15 +245,15 @@
       "pass": true,
       "observed": {
         "封面": 82,
-        "问候": 227,
-        "任务板标题": 333,
-        "卡1": 476,
-        "卡2": 679,
-        "卡3": 895,
-        "更多按钮": 1118,
-        "签名": 1197,
-        "像素小镇": 1261,
-        "六行诗": 1333
+        "问候": 219,
+        "任务板标题": 325,
+        "卡1": 468,
+        "卡2": 671,
+        "卡3": 887,
+        "更多按钮": 1110,
+        "签名": 1189,
+        "像素小镇": 1253,
+        "六行诗": 1325
       }
     },
     {
@@ -264,10 +264,10 @@
     },
     {
       "group": "README",
-      "name": "封面整图包裹 CTA 目标链接（README 图片没有独立热点，整图可点才有实际跳转）",
+      "name": "封面整图仍由 README 外层链接包裹，点击图片可进入仓库列表（图片本身不再叠加按钮）",
       "pass": true,
       "observed": {
-        "ctaUrl": "https://github.com/zhishi7u7?tab=repositories",
+        "coverUrl": "https://github.com/zhishi7u7?tab=repositories",
         "anchorWrapsCover": true
       }
     },
@@ -417,37 +417,69 @@
     },
     {
       "group": "头图",
-      "name": "content.js 字段齐全、可见文案非空、profileUrl 与 ctaUrl 均为有效链接",
+      "name": "content.js 字段齐全，封面内可见文案非空",
       "pass": true,
       "observed": {
         "fields": true,
         "visibleFilled": true,
-        "profileUrl": "https://github.com/zhishi7u7",
-        "ctaUrl": "https://github.com/zhishi7u7?tab=repositories"
+        "keys": [
+          "intro",
+          "kicker",
+          "nameHan",
+          "nameLatin",
+          "role"
+        ]
       }
     },
     {
       "group": "头图",
-      "name": "页面可见文案全部来自 content.js",
+      "name": "封面文案全部来自 content.js，data-field 仅覆盖小标题 / 标题 / 身份 / 简介 4 类",
       "pass": true,
       "observed": {
-        "kicker": "个人主页",
-        "role": "AI Agent · 开源工具",
-        "intro": "构建 AI Agent 与开源工具，也做一些前端实验。",
-        "quote": "人生何处不青山",
-        "linkLabel": "GitHub / @zhishi7u7",
-        "ctaLabel": "View Projects"
+        "texts": {
+          "kicker": "个人主页",
+          "role": "AI Agent · 开源工具",
+          "intro": "构建 AI Agent 与开源工具，也做一些前端实验。"
+        },
+        "fieldKeys": [
+          "intro",
+          "kicker",
+          "nameLatin",
+          "role"
+        ]
       }
     },
     {
       "group": "头图",
-      "name": "双链接分工明确：左侧去 GitHub 主页，右侧 CTA 去独立目标；均为新标签打开",
+      "name": "底部横条已移除：无 .hud、无内层按钮，也不存在旧 HUD 文案",
       "pass": true,
       "observed": {
-        "profile": "https://github.com/zhishi7u7",
-        "cta": "https://github.com/zhishi7u7?tab=repositories",
-        "ctaDistinct": true,
-        "rel": "noopener noreferrer"
+        "hasHud": false,
+        "interactiveCount": 0,
+        "coverText": "个人主页\n\nLANNY WANG\nLANNY WANG\nLANNY WANG\n\nAI Agent · 开源工具\n\n构建 AI Agent 与开源工具，也做一些前端实验。"
+      }
+    },
+    {
+      "group": "头图",
+      "name": "农场 Canvas 铺满整张封面，底部不再为 HUD 留出遮挡带",
+      "pass": true,
+      "observed": {
+        "farm": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 400,
+          "right": 1280,
+          "bottom": 400
+        },
+        "cover": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 400,
+          "right": 1280,
+          "bottom": 400
+        }
       }
     },
     {
@@ -518,114 +550,11 @@
     },
     {
       "group": "头图",
-      "name": "底部 HUD 三段信息（GitHub / 签名 / 按钮）互不重叠且居中分布",
-      "pass": true,
-      "observed": {
-        "link": {
-          "x": 30,
-          "y": 356,
-          "w": 319.28125,
-          "h": 36,
-          "right": 349.28125,
-          "bottom": 392
-        },
-        "quote": {
-          "x": 566.234375,
-          "y": 360,
-          "w": 222.8125,
-          "h": 28,
-          "right": 789.046875,
-          "bottom": 388
-        },
-        "btn": {
-          "x": 1005.984375,
-          "y": 354,
-          "w": 240.015625,
-          "h": 38,
-          "right": 1246,
-          "bottom": 392
-        }
-      }
-    },
-    {
-      "group": "头图",
-      "name": "头图（1280×400）HUD 高 56px，贴底 344→400",
+      "name": "主页头图（1280×400）使用标准布局，底部同样无横条",
       "pass": true,
       "observed": {
         "socialClass": false,
-        "hud": {
-          "x": 0,
-          "y": 344,
-          "w": 1280,
-          "h": 56,
-          "right": 1280,
-          "bottom": 400
-        }
-      }
-    },
-    {
-      "group": "交互态",
-      "name": "默认态：链接为浅金、按钮为暖金",
-      "pass": true,
-      "observed": {
-        "link": {
-          "color": "rgb(255, 229, 170)",
-          "bg": "rgba(0, 0, 0, 0)",
-          "borderBottomColor": "rgb(141, 91, 55)",
-          "transform": "none",
-          "boxShadow": "none",
-          "outlineStyle": "none",
-          "outlineWidth": "3px",
-          "outlineColor": "rgb(255, 229, 170)"
-        },
-        "btn": {
-          "color": "rgb(50, 32, 22)",
-          "bg": "rgb(248, 195, 79)",
-          "borderBottomColor": "rgb(29, 17, 11)",
-          "transform": "none",
-          "boxShadow": "rgb(18, 10, 6) 4px 4px 0px 0px",
-          "outlineStyle": "none",
-          "outlineWidth": "3px",
-          "outlineColor": "rgb(50, 32, 22)"
-        }
-      }
-    },
-    {
-      "group": "交互态",
-      "name": "hover：链接变亮金并改下划线，按钮变亮、下沉 2px、阴影缩短",
-      "pass": true,
-      "observed": {
-        "linkHover": {
-          "color": "rgb(255, 213, 106)",
-          "bg": "rgba(0, 0, 0, 0)",
-          "borderBottomColor": "rgb(255, 213, 106)",
-          "transform": "none",
-          "boxShadow": "none",
-          "outlineStyle": "none",
-          "outlineWidth": "3px",
-          "outlineColor": "rgb(255, 213, 106)"
-        },
-        "btnHover": {
-          "color": "rgb(50, 32, 22)",
-          "bg": "rgb(255, 217, 112)",
-          "borderBottomColor": "rgb(29, 17, 11)",
-          "transform": "matrix(1, 0, 0, 1, 2, 2)",
-          "boxShadow": "rgb(18, 10, 6) 2px 2px 0px 0px",
-          "outlineStyle": "none",
-          "outlineWidth": "3px",
-          "outlineColor": "rgb(50, 32, 22)"
-        }
-      }
-    },
-    {
-      "group": "交互态",
-      "name": "键盘 Tab：链接 → 按钮，二者均出现 3px 嫩绿 focus-visible 描边",
-      "pass": true,
-      "observed": {
-        "focus1": "hud__link",
-        "focus2": "btn",
-        "linkOutline": "rgb(213, 233, 129)",
-        "btnOutline": "rgb(213, 233, 129)"
+        "hasHud": false
       }
     },
     {
@@ -714,37 +643,69 @@
     },
     {
       "group": "社交预览",
-      "name": "content.js 字段齐全、可见文案非空、profileUrl 与 ctaUrl 均为有效链接",
+      "name": "content.js 字段齐全，封面内可见文案非空",
       "pass": true,
       "observed": {
         "fields": true,
         "visibleFilled": true,
-        "profileUrl": "https://github.com/zhishi7u7",
-        "ctaUrl": "https://github.com/zhishi7u7?tab=repositories"
+        "keys": [
+          "intro",
+          "kicker",
+          "nameHan",
+          "nameLatin",
+          "role"
+        ]
       }
     },
     {
       "group": "社交预览",
-      "name": "页面可见文案全部来自 content.js",
+      "name": "封面文案全部来自 content.js，data-field 仅覆盖小标题 / 标题 / 身份 / 简介 4 类",
       "pass": true,
       "observed": {
-        "kicker": "个人主页",
-        "role": "AI Agent · 开源工具",
-        "intro": "构建 AI Agent 与开源工具，也做一些前端实验。",
-        "quote": "人生何处不青山",
-        "linkLabel": "GitHub / @zhishi7u7",
-        "ctaLabel": "View Projects"
+        "texts": {
+          "kicker": "个人主页",
+          "role": "AI Agent · 开源工具",
+          "intro": "构建 AI Agent 与开源工具，也做一些前端实验。"
+        },
+        "fieldKeys": [
+          "intro",
+          "kicker",
+          "nameLatin",
+          "role"
+        ]
       }
     },
     {
       "group": "社交预览",
-      "name": "双链接分工明确：左侧去 GitHub 主页，右侧 CTA 去独立目标；均为新标签打开",
+      "name": "底部横条已移除：无 .hud、无内层按钮，也不存在旧 HUD 文案",
       "pass": true,
       "observed": {
-        "profile": "https://github.com/zhishi7u7",
-        "cta": "https://github.com/zhishi7u7?tab=repositories",
-        "ctaDistinct": true,
-        "rel": "noopener noreferrer"
+        "hasHud": false,
+        "interactiveCount": 0,
+        "coverText": "个人主页\n\nLANNY WANG\nLANNY WANG\nLANNY WANG\n\nAI Agent · 开源工具\n\n构建 AI Agent 与开源工具，也做一些前端实验。"
+      }
+    },
+    {
+      "group": "社交预览",
+      "name": "农场 Canvas 铺满整张封面，底部不再为 HUD 留出遮挡带",
+      "pass": true,
+      "observed": {
+        "farm": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 640,
+          "right": 1280,
+          "bottom": 640
+        },
+        "cover": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 640,
+          "right": 1280,
+          "bottom": 640
+        }
       }
     },
     {
@@ -815,49 +776,11 @@
     },
     {
       "group": "社交预览",
-      "name": "底部 HUD 三段信息（GitHub / 签名 / 按钮）互不重叠且居中分布",
-      "pass": true,
-      "observed": {
-        "link": {
-          "x": 40,
-          "y": 591,
-          "w": 338.5625,
-          "h": 38,
-          "right": 378.5625,
-          "bottom": 629
-        },
-        "quote": {
-          "x": 558.53125,
-          "y": 595,
-          "w": 238.203125,
-          "h": 30,
-          "right": 796.734375,
-          "bottom": 625
-        },
-        "btn": {
-          "x": 976.703125,
-          "y": 588,
-          "w": 259.296875,
-          "h": 42,
-          "right": 1236,
-          "bottom": 630
-        }
-      }
-    },
-    {
-      "group": "社交预览",
-      "name": "社交预览（1280×640）使用独立加长画布并启用 cover--social 布局",
+      "name": "社交预览（1280×640）启用 cover--social 加长布局，底部同样无横条",
       "pass": true,
       "observed": {
         "socialClass": true,
-        "hud": {
-          "x": 0,
-          "y": 576,
-          "w": 1280,
-          "h": 64,
-          "right": 1280,
-          "bottom": 640
-        }
+        "hasHud": false
       }
     },
     {
@@ -923,7 +846,7 @@
     },
     {
       "group": "导出 PNG",
-      "name": "github-cover-pixel.png：1280×400 RGB，体积 30.7KB，757 色",
+      "name": "github-cover-pixel.png：1280×400 RGB，体积 28.3KB，734 色",
       "pass": true,
       "observed": {
         "size": [
@@ -931,13 +854,13 @@
           400
         ],
         "mode": "RGB",
-        "bytes": 31395,
-        "colors": 757
+        "bytes": 28936,
+        "colors": 734
       }
     },
     {
       "group": "导出 PNG",
-      "name": "github-cover-pixel@2x.png：2560×800 RGB，体积 47.3KB，806 色",
+      "name": "github-cover-pixel@2x.png：2560×800 RGB，体积 41.7KB，783 色",
       "pass": true,
       "observed": {
         "size": [
@@ -945,13 +868,13 @@
           800
         ],
         "mode": "RGB",
-        "bytes": 48463,
-        "colors": 806
+        "bytes": 42713,
+        "colors": 783
       }
     },
     {
       "group": "导出 PNG",
-      "name": "github-social-preview-pixel.png：1280×640 RGB，体积 35.4KB，794 色",
+      "name": "github-social-preview-pixel.png：1280×640 RGB，体积 32.8KB，771 色",
       "pass": true,
       "observed": {
         "size": [
@@ -959,13 +882,13 @@
           640
         ],
         "mode": "RGB",
-        "bytes": 36209,
-        "colors": 794
+        "bytes": 33538,
+        "colors": 771
       }
     },
     {
       "group": "导出 PNG",
-      "name": "github-social-preview-pixel@2x.png：2560×1280 RGB，体积 55.8KB，833 色",
+      "name": "github-social-preview-pixel@2x.png：2560×1280 RGB，体积 49.8KB，810 色",
       "pass": true,
       "observed": {
         "size": [
@@ -973,8 +896,8 @@
           1280
         ],
         "mode": "RGB",
-        "bytes": 57124,
-        "colors": 833
+        "bytes": 50948,
+        "colors": 810
       }
     },
     {
@@ -1263,7 +1186,7 @@
     },
     {
       "group": "画面内容",
-      "name": "农场关键配色齐全：天空 / 屋顶 / 谷仓 / 羊皮纸 / 池塘 / 草地 / 暖窗 / 金按钮",
+      "name": "农场关键配色齐全：天空 / 屋顶 / 谷仓 / 羊皮纸 / 池塘 / 草地 / 暖窗 / 底部草甸",
       "pass": true,
       "observed": {
         "覆盖像素": {
@@ -1271,13 +1194,12 @@
           "陶土屋顶": 2208,
           "谷仓红": 2240,
           "羊皮纸": 20073,
-          "池塘蓝": 208,
-          "HUD 深木": 43933,
-          "金按钮": 6402,
+          "池塘蓝": 1696,
           "墨色描边": 7624,
           "暖阳": 864,
           "暖光窗": 1184,
-          "中层草绿": 6256
+          "中层草绿": 6256,
+          "底部草甸": 65776
         },
         "最低要求": {
           "天空蓝": 5000,
@@ -1285,18 +1207,17 @@
           "谷仓红": 1000,
           "羊皮纸": 10000,
           "池塘蓝": 100,
-          "HUD 深木": 20000,
-          "金按钮": 3000,
           "墨色描边": 5000,
           "暖阳": 500,
           "暖光窗": 500,
-          "中层草绿": 3000
+          "中层草绿": 3000,
+          "底部草甸": 20000
         }
       }
     },
     {
       "group": "画面内容",
-      "name": "采样核验：左上是蓝天、HUD 空白带为深木色、简介牌中心为暖羊皮纸色",
+      "name": "采样核验：左上是蓝天、简介牌中心为暖羊皮纸色、底部 40px 为农场草甸主色（无深色横条）",
       "pass": true,
       "observed": {
         "sky_topleft": [
@@ -1304,15 +1225,15 @@
           147,
           204
         ],
-        "hud_blank_mode": [
-          46,
-          28,
-          19
-        ],
         "plaque_center_mode": [
           247,
           229,
           183
+        ],
+        "bottom_mode": [
+          90,
+          152,
+          69
         ]
       }
     },

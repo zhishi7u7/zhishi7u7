@@ -42,9 +42,8 @@ CHROME = next((p for p in [
 
 REQUIRED_FIELDS = [
     "kicker", "nameLatin", "nameHan", "role", "intro",
-    "quote", "quoteNote", "linkLabel", "ctaLabel", "profileUrl", "ctaUrl",
 ]
-VISIBLE_FIELDS = ["kicker", "nameLatin", "role", "intro", "quote", "linkLabel", "ctaLabel"]
+VISIBLE_FIELDS = ["kicker", "nameLatin", "role", "intro"]
 
 checks: list[dict] = []
 
@@ -95,6 +94,12 @@ check("源码", "文案集中在 content.js，包含预期的全部字段",
 check("源码", "当前主文件不含旧版设计名称或旧文案",
       not any(x in (index_src + scene_src + content_src + readme) for x in ["Pixel Bloom", "StyleKit", "Portfolio · 个人作品集", "github-cover-editorial"]),
       "已替换为青山农场 · 像素农场风")
+check("源码", "封面底部 HUD、跳转按钮及其样式和文案配置均已移除",
+      not any(x in (index_src + content_src) for x in
+              ["class=\"hud\"", ".hud", "hud__", "profile-link", "id=\"cta\"", "ctaLabel",
+               "linkLabel", "quoteNote", "profileUrl", "ctaUrl", "View Projects"])
+      and not re.search(r"\.btn(?:\b|__)", css_nc),
+      "index.html 与 content.js 不再包含底部横条、按钮或相关字段")
 
 # 像素任务板：与农场封面同一套字体与色板，只保留前三个项目
 projects_css = re.search(r"<style>(.*?)</style>", projects_src, re.S).group(1)
@@ -155,12 +160,11 @@ check("README", "顶部封面仍引用 2x 成图，并写有有效的 alt 描述
       and bool(re.search(r'<img src="dist/github-cover-pixel@2x\.png" alt="[^"]{8,}"', readme)),
       "dist/github-cover-pixel@2x.png · alt 非空")
 
-cta_url_match = re.search(r'ctaUrl\s*:\s*"([^"]+)"', content_src)
-cta_url = cta_url_match.group(1) if cta_url_match else ""
-cover_linked = bool(cta_url) and bool(re.search(
-    r'<a\s+href="' + re.escape(cta_url) + r'"[^>]*>\s*<img src="dist/github-cover-pixel@2x\.png"', readme))
-check("README", "封面整图包裹 CTA 目标链接（README 图片没有独立热点，整图可点才有实际跳转）",
-      cover_linked, {"ctaUrl": cta_url, "anchorWrapsCover": cover_linked})
+cover_url = "https://github.com/zhishi7u7?tab=repositories"
+cover_linked = bool(re.search(
+    r'<a\s+href="' + re.escape(cover_url) + r'"[^>]*>\s*<img src="dist/github-cover-pixel@2x\.png"', readme))
+check("README", "封面整图仍由 README 外层链接包裹，点击图片可进入仓库列表（图片本身不再叠加按钮）",
+      cover_linked, {"coverUrl": cover_url, "anchorWrapsCover": cover_linked})
 projects_expect = [
     ("SalesPilot", "SalesPilot", "salespilot", "智能销售助手 Agent：本地知识库 RAG、确定性报价、输出护栏、Reflection 与 Trace 评测"),
     ("self-evolving-agent", "self-evolving-agent", "self-evolving-agent", "自我进化 Agent：通过评测门控与 LLM 变异迭代优化 system prompt 与工具描述"),
@@ -246,9 +250,8 @@ SNAPSHOT_JS = r"""
   const title = box(q('.title'));
   const plaque = box(q('.plaque'));
   return {
-    cover, stage: box(q('#stage')), kicker: box(q('.kicker')), title, plaque,
-    role: box(q('.role')), intro: box(q('.intro')), hud: box(q('.hud')),
-    link: box(q('.hud__link')), quote: box(q('.hud__quote')), btn: box(q('.btn')),
+    cover, stage: box(q('#stage')), overlay: box(q('.overlay')), farm: box(q('#farm')),
+    kicker: box(q('.kicker')), title, plaque, role: box(q('.role')), intro: box(q('.intro')),
     titleLayers: qa('.title__layer').map(e => e.textContent),
     titleAria: q('#cover-title').getAttribute('aria-label'),
     coverAria: q('#cover').getAttribute('aria-label'),
@@ -263,17 +266,11 @@ SNAPSHOT_JS = r"""
     texts: {
       kicker: q('[data-field="kicker"]').textContent,
       role: q('.role').textContent,
-      intro: q('.intro').textContent,
-      quote: q('.hud__quote [data-field="quote"]').textContent,
-      linkLabel: q('.hud__link [data-field="linkLabel"]').textContent,
-      ctaLabel: q('#cta [data-field="ctaLabel"]').textContent
+      intro: q('.intro').textContent
     },
-    linkHref: q('#profile-link').getAttribute('href'),
-    ctaHref: q('#cta').getAttribute('href'),
-    linkTarget: q('#profile-link').getAttribute('target'),
-    ctaTarget: q('#cta').getAttribute('target'),
-    linkRel: q('#profile-link').getAttribute('rel'),
-    ctaRel: q('#cta').getAttribute('rel'),
+    hasHud: !!q('.hud'),
+    interactiveCount: qa('#cover a, #cover button, #cover [role="button"]').length,
+    coverText: q('#cover').innerText,
     fonts: [...document.fonts].map(f => [f.family.replace(/["']/g, ''), f.status]),
     overflow: {
       coverSw: q('#cover').scrollWidth, coverSh: q('#cover').scrollHeight,
@@ -284,11 +281,8 @@ SNAPSHOT_JS = r"""
     socialClass: q('#cover').classList.contains('cover--social'),
     titleCenterError: Math.abs((title.x + title.right) / 2 - (cover.x + cover.right) / 2),
     plaqueCenterError: Math.abs((plaque.x + plaque.right) / 2 - (cover.x + cover.right) / 2),
-    hudBg: css('.hud', 'backgroundColor'),
     roleColor: css('.role', 'color'),
-    btnBg: css('.btn', 'backgroundColor'),
-    linkColor: css('.hud__link', 'color'),
-    contentFieldCount: document.querySelectorAll('[data-field]').length
+    fieldKeys: [...new Set(qa('[data-field]').map(e => e.getAttribute('data-field')))].sort()
   };
 }
 """
@@ -326,25 +320,26 @@ def runtime_header_checks(tag: str, d: dict, social: bool) -> None:
     content = d["content"]
     has_fields = all(k in content for k in REQUIRED_FIELDS)
     visible_filled = all(str(content.get(k, "")).strip() for k in VISIBLE_FIELDS)
-    url_ok = all(bool(re.match(r"^https?://", str(content.get(k, "")))) for k in ("profileUrl", "ctaUrl"))
-    check(tag, "content.js 字段齐全、可见文案非空、profileUrl 与 ctaUrl 均为有效链接",
-          has_fields and visible_filled and url_ok,
-          {"fields": has_fields, "visibleFilled": visible_filled,
-           "profileUrl": content.get("profileUrl"), "ctaUrl": content.get("ctaUrl")})
+    check(tag, "content.js 字段齐全，封面内可见文案非空",
+          has_fields and visible_filled,
+          {"fields": has_fields, "visibleFilled": visible_filled, "keys": sorted(content.keys())})
     text_match = all(d["texts"][k] == str(content.get(k, "")) for k in
-                     ["kicker", "role", "intro", "quote", "linkLabel", "ctaLabel"])
-    check(tag, "页面可见文案全部来自 content.js", text_match, d["texts"])
-    check(tag, "双链接分工明确：左侧去 GitHub 主页，右侧 CTA 去独立目标；均为新标签打开",
-          d["linkHref"] == content.get("profileUrl") and d["ctaHref"] == content.get("ctaUrl")
-          and d["ctaHref"] != d["linkHref"]
-          and d["linkTarget"] == "_blank" and d["ctaTarget"] == "_blank"
-          and "noopener" in (d["linkRel"] or "") and "noopener" in (d["ctaRel"] or ""),
-          {"profile": d["linkHref"], "cta": d["ctaHref"], "ctaDistinct": d["ctaHref"] != d["linkHref"], "rel": d["linkRel"]})
+                     ["kicker", "role", "intro"])
+    check(tag, "封面文案全部来自 content.js，data-field 仅覆盖小标题 / 标题 / 身份 / 简介 4 类",
+          text_match and d["fieldKeys"] == ["intro", "kicker", "nameLatin", "role"],
+          {"texts": d["texts"], "fieldKeys": d["fieldKeys"]})
+    check(tag, "底部横条已移除：无 .hud、无内层按钮，也不存在旧 HUD 文案",
+          not d["hasHud"] and d["interactiveCount"] == 0
+          and all(x not in d["coverText"] for x in ["View Projects", "GitHub /", "人生何处不青山"]),
+          {"hasHud": d["hasHud"], "interactiveCount": d["interactiveCount"], "coverText": d["coverText"]})
+    check(tag, "农场 Canvas 铺满整张封面，底部不再为 HUD 留出遮挡带",
+          abs(d["farm"]["y"] - d["cover"]["y"]) < 0.1 and abs(d["farm"]["bottom"] - d["cover"]["bottom"]) < 0.1
+          and abs(d["farm"]["h"] - ch) < 0.1 and abs(d["farm"]["w"] - cw) < 0.1,
+          {"farm": d["farm"], "cover": d["cover"]})
     check(tag, "无横向或纵向溢出，封面内部内容完整落在画布内",
           d["overflow"]["coverSw"] == cw and d["overflow"]["coverSh"] == ch
           and d["overflow"]["docSw"] == d["overflow"]["iw"]
-          and inside(d["overlay"] if "overlay" in d else d["kicker"], d["cover"], 1)
-          and inside(d["link"], d["hud"], 1) and inside(d["quote"], d["hud"], 1) and inside(d["btn"], d["hud"], 1),
+          and inside(d["overlay"], d["cover"], 1),
           d["overflow"])
     check(tag, "标题与简介牌水平居中（误差 < 0.8px）",
           d["titleCenterError"] < 0.8 and d["plaqueCenterError"] < 0.8,
@@ -358,18 +353,14 @@ def runtime_header_checks(tag: str, d: dict, social: bool) -> None:
     check(tag, "简介牌位于农场画面上方，不遮挡主体建筑",
           d["plaque"]["bottom"] <= (290 if social else 200),
           {"plaqueBottom": round(d["plaque"]["bottom"], 1), "limit": 290 if social else 200})
-    check(tag, "底部 HUD 三段信息（GitHub / 签名 / 按钮）互不重叠且居中分布",
-          d["link"]["right"] + 10 < d["quote"]["x"] and d["quote"]["right"] + 10 < d["btn"]["x"]
-          and abs((d["link"]["x"] + d["btn"]["right"]) / 2 - cw / 2) < 12,
-          {"link": d["link"], "quote": d["quote"], "btn": d["btn"]})
     if social:
-        check(tag, "社交预览（1280×640）使用独立加长画布并启用 cover--social 布局",
-              d["socialClass"] and d["hud"]["h"] == 64 and abs(d["hud"]["y"] - 576) < 0.1,
-              {"socialClass": d["socialClass"], "hud": d["hud"]})
+        check(tag, "社交预览（1280×640）启用 cover--social 加长布局，底部同样无横条",
+              d["socialClass"] and not d["hasHud"],
+              {"socialClass": d["socialClass"], "hasHud": d["hasHud"]})
     else:
-        check(tag, "头图（1280×400）HUD 高 56px，贴底 344→400",
-              not d["socialClass"] and d["hud"]["h"] == 56 and abs(d["hud"]["y"] - 344) < 0.1,
-              {"socialClass": d["socialClass"], "hud": d["hud"]})
+        check(tag, "主页头图（1280×400）使用标准布局，底部同样无横条",
+              not d["socialClass"] and not d["hasHud"],
+              {"socialClass": d["socialClass"], "hasHud": d["hasHud"]})
 
 
 with sync_playwright() as pw:
@@ -390,62 +381,6 @@ with sync_playwright() as pw:
         header = page.evaluate(SNAPSHOT_JS)
         runtime_header_checks("头图", header, social=False)
         page.screenshot(path=str(SCREENS / "preview-header.png"))
-        page.close()
-
-        # ---------- 头图交互态 ----------
-        page = browser.new_page(viewport={"width": 1280, "height": 400}, device_scale_factor=1)
-        page.goto(base, wait_until="load")
-        page.evaluate("document.fonts.ready")
-        page.wait_for_timeout(150)
-        page.screenshot(path=str(SCREENS / "state-rest.png"))
-
-        def interact_style(sel: str) -> dict:
-            return page.eval_on_selector(sel, """e => { const c = getComputedStyle(e); return {
-                color:c.color, bg:c.backgroundColor, borderBottomColor:c.borderBottomColor,
-                transform:c.transform, boxShadow:c.boxShadow,
-                outlineStyle:c.outlineStyle, outlineWidth:c.outlineWidth, outlineColor:c.outlineColor }; }""")
-
-        rest = {"link": interact_style(".hud__link"), "btn": interact_style(".btn")}
-        page.hover(".hud__link")
-        page.wait_for_timeout(180)
-        link_hover = interact_style(".hud__link")
-        page.screenshot(path=str(SCREENS / "state-link-hover.png"))
-        page.mouse.move(4, 4)
-        page.wait_for_timeout(120)
-        page.hover(".btn")
-        page.wait_for_timeout(180)
-        btn_hover = interact_style(".btn")
-        page.screenshot(path=str(SCREENS / "state-button-hover.png"))
-        page.mouse.move(4, 4)
-        page.wait_for_timeout(120)
-        page.evaluate("document.activeElement && document.activeElement.blur && document.activeElement.blur()")
-        page.keyboard.press("Tab")
-        page.wait_for_timeout(120)
-        focus_link = page.evaluate("document.activeElement && document.activeElement.className")
-        link_focus = interact_style(".hud__link")
-        page.screenshot(path=str(SCREENS / "state-link-focus-visible.png"))
-        page.keyboard.press("Tab")
-        page.wait_for_timeout(120)
-        focus_btn = page.evaluate("document.activeElement && document.activeElement.className")
-        btn_focus = interact_style(".btn")
-        page.screenshot(path=str(SCREENS / "state-button-focus-visible.png"))
-
-        check("交互态", "默认态：链接为浅金、按钮为暖金",
-              rest["link"]["color"] == "rgb(255, 229, 170)" and rest["btn"]["bg"] == "rgb(248, 195, 79)",
-              rest)
-        check("交互态", "hover：链接变亮金并改下划线，按钮变亮、下沉 2px、阴影缩短",
-              link_hover["color"] == "rgb(255, 213, 106)" and link_hover["borderBottomColor"] == "rgb(255, 213, 106)"
-              and btn_hover["bg"] == "rgb(255, 217, 112)"
-              and btn_hover["transform"] == "matrix(1, 0, 0, 1, 2, 2)"
-              and "2px 2px 0px 0px" in btn_hover["boxShadow"],
-              {"linkHover": link_hover, "btnHover": btn_hover})
-        check("交互态", "键盘 Tab：链接 → 按钮，二者均出现 3px 嫩绿 focus-visible 描边",
-              focus_link == "hud__link" and focus_btn == "btn"
-              and link_focus["outlineStyle"] == "solid" and link_focus["outlineWidth"] == "3px"
-              and btn_focus["outlineStyle"] == "solid" and btn_focus["outlineWidth"] == "3px"
-              and link_focus["outlineColor"] == "rgb(213, 233, 129)"
-              and btn_focus["outlineColor"] == "rgb(213, 233, 129)",
-              {"focus1": focus_link, "focus2": focus_btn, "linkOutline": link_focus["outlineColor"], "btnOutline": btn_focus["outlineColor"]})
         page.close()
 
         # ---------- 社交预览（1280×640） ----------
@@ -577,7 +512,7 @@ if all(name in png_stats and name.replace(".png", "@2x.png") in png_stats for na
           all(png_stats[a]["size"][0] * 2 == png_stats[b]["size"][0] and png_stats[a]["size"][1] * 2 == png_stats[b]["size"][1] for a, b in pairs),
           {a: [png_stats[a]["size"], png_stats[b]["size"]] for a, b in pairs})
 
-# 关键配色覆盖：天空、屋顶、谷仓、羊皮纸、池水、页脚、金按钮、描边、太阳
+# 关键配色覆盖：天空、屋顶、谷仓、羊皮纸、池水、草甸、描边、太阳
 if "github-cover-pixel.png" in png_stats:
     cnt = Counter(Image.open(DIST / "github-cover-pixel.png").convert("RGB").getdata())
     palette_expect = {
@@ -586,28 +521,27 @@ if "github-cover-pixel.png" in png_stats:
         "谷仓红": ((179, 71, 53), 1000),
         "羊皮纸": ((247, 229, 183), 10000),
         "池塘蓝": ((63, 170, 190), 100),
-        "HUD 深木": ((46, 28, 19), 20000),
-        "金按钮": ((248, 195, 79), 3000),
         "墨色描边": ((42, 23, 15), 5000),
         "暖阳": ((255, 247, 214), 500),
         "暖光窗": ((255, 213, 115), 500),
         "中层草绿": ((108, 170, 82), 3000),
+        "底部草甸": ((90, 152, 69), 20000),
     }
     cover = {k: cnt.get(rgb, 0) for k, (rgb, _) in palette_expect.items()}
     ok = all(cover[k] >= minimum for k, (_, minimum) in palette_expect.items())
-    check("画面内容", "农场关键配色齐全：天空 / 屋顶 / 谷仓 / 羊皮纸 / 池塘 / 草地 / 暖窗 / 金按钮",
+    check("画面内容", "农场关键配色齐全：天空 / 屋顶 / 谷仓 / 羊皮纸 / 池塘 / 草地 / 暖窗 / 底部草甸",
           ok, {"覆盖像素": cover, "最低要求": {k: v for k, (_, v) in palette_expect.items()}})
-    # 采样：左上天空取像素，简介牌中心与 HUD 空白带取区域主色（文案长短变化也不影响）
+    # 采样：左上天空取像素；简介牌中心与底部 40px 取区域主色（文案长短变化也不影响）
     im = Image.open(DIST / "github-cover-pixel.png").convert("RGB")
     sky_px = im.getpixel((10, 10))
-    hud_mode = Counter(im.crop((380, 355, 980, 390)).getdata()).most_common(1)[0][0]
     plaque_mode = Counter(im.crop((530, 128, 750, 188)).getdata()).most_common(1)[0][0]
-    samples = {"sky_topleft": sky_px, "hud_blank_mode": hud_mode, "plaque_center_mode": plaque_mode}
+    bottom_mode = Counter(im.crop((0, 360, 1280, 400)).getdata()).most_common(1)[0][0]
+    samples = {"sky_topleft": sky_px, "plaque_center_mode": plaque_mode, "bottom_mode": bottom_mode}
     sky_ok = sky_px[2] > sky_px[0] + 80
-    hud_ok = max(hud_mode) < 80
     plaque_ok = plaque_mode[0] > 180 and plaque_mode[1] > 150 and plaque_mode[2] < plaque_mode[0] - 20
-    check("画面内容", "采样核验：左上是蓝天、HUD 空白带为深木色、简介牌中心为暖羊皮纸色",
-          sky_ok and hud_ok and plaque_ok, samples)
+    bottom_ok = bottom_mode[1] > bottom_mode[0] + 40 and bottom_mode[1] > 100
+    check("画面内容", "采样核验：左上是蓝天、简介牌中心为暖羊皮纸色、底部 40px 为农场草甸主色（无深色横条）",
+          sky_ok and plaque_ok and bottom_ok, samples)
 
 # git-village 成图仍是动画
 gif = ROOT / "village" / "village.gif"
@@ -675,9 +609,9 @@ if failed:
 lines += [
     "## 设计说明",
     "",
-    "- 标题、简介牌与底部 HUD 是 HTML/CSS 文本层，字体随仓库本地分发；下方农场为 320×100（社交预览 320×160）Canvas 逐像素原创绘制。",
+    "- 标题与简介牌是 HTML/CSS 文本层，字体随仓库本地分发；背景农场为 320×100（社交预览 320×160）Canvas 逐像素原创绘制并铺满整张封面。",
     "- 画面元素：暖阳、层叠远山、松林、农舍与烟囱、苹果树、长凳与橘猫、母鸡、邮箱、彩色风车、盆景、谷仓、筒仓、荷兰风车、菜园（向日葵、玉米、圆白菜、胡萝卜、南瓜、草莓、西瓜）、稻草人与蓝鸟、浇水的小机器人、池塘、荷叶、芦苇与小鸭、蝴蝶与小花。",
-    "- 社交预览加长天空另加热气球、风筝、飞鸟与云朵；底部 HUD 含 GitHub 链接、签名与按钮，HTML 中保留 hover / focus-visible / 响应式缩放。",
+    "- 社交预览加长天空另加热气球、风筝、飞鸟与云朵；封面已移除底部 HUD 横条（GitHub / 签名 / View Projects 按钮），农场草甸延伸至画面最底边，HTML 保留响应式缩放。",
     "- 「最近在做的项目」改为像素任务板：`projects.html` 复用农场封面色板与两款本地像素字体，导出深木挂牌标题、三张可点击的羊皮纸任务卡（SalesPilot / self-evolving-agent / reimburseguard-agent，各配原创 16×16 图标：增长柱状图 / 头顶嫩芽的机器人 / 带对勾的盾牌）与金色「更多项目 → 我的仓库列表」按钮；透明 RGBA、0 圆角、全硬偏移阴影。",
     "- 主页最底部嵌入 `village/village.gif`：由 `raynbowy23/git-village` v0.1.0 按公开 GitHub 提交生成的透明背景循环像素小镇（当前 182×134、289 帧）；GitHub Actions 每天 00:20 UTC（北京 08:20）自动重绘并提交变化。",
     "- 像素小镇下方题注改为六行小诗：风掠过青草 / 会流泪的心 / 被风带走 / 草不问我为什么 / 只一浪一浪地 / 把风送远；不再显示旧宣传句与 git-village 来源链接。",
