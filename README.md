@@ -6,6 +6,12 @@
 
 构建 AI Agent 与开源工具，也做一些前端实验。这里是我的 GitHub 主页，也是我用开源方式整理作品与思考的入口。
 
+<p align="center">
+  <img src="output/bonsai-growth.gif" width="384" alt="由我的 GitHub 贡献记录长成的像素盆景">
+  <br>
+  <sub>我的 GitHub 贡献热力图，长成了这棵像素盆景 · <a href="https://github.com/egorthinks/git-bonsai">git-bonsai</a></sub>
+</p>
+
 ### 最近在做的项目
 
 | 项目 | 简介 |
