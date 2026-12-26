@@ -27,7 +27,7 @@
 <p align="center"><sub>人生何处不青山。</sub></p>
 
 <p align="center">
-  <img src="village/village.gif" alt="由我的 GitHub 公开提交记录生成的像素小镇">
+  <img src="village/village.gif" alt="由我的 GitHub 公开提交记录生成的像素小镇" width="364">
   <br>
   <sub>风掠过青草<br>会流泪的心<br>被风带走<br>草不问我为什么<br>只一浪一浪地<br>把风送远</sub>
 </p>
