@@ -166,12 +166,17 @@ pos_card3 = readme.find('<img src="dist/project-reimburseguard-agent@2x.png"')
 pos_more_button = readme.find('<img src="dist/projects-more@2x.png"')
 pos_quote = readme.find('<p align="center">人生何处不青山</p>')
 pos_tree_img = readme.find('<img src="village/village.gif"')
-poem_lines = ["风掠过青草", "会流泪的心", "被风带走", "草不问我为什么", "只一浪一浪地", "把风送远"]
+poem_lines = [
+    "穿过雾气昭昭的田野", "分不清哪里是蓝", "哪里是绿", "现在是凌晨的四点四十四分",
+    "我在每个不动声色的早晨醒来", "“干涸的喉咙会要了我的命”", "越快驶离这钢铁古城",
+    "越感觉到工业化的痕迹在层层剥离出我的心", "激进的不知疲倦的将在前方停下",
+    "“一轮弯月在云雾中垂望”", "又见赤色的轮廓从天边升起", "于 哈尔滨到北京的火车 羊圈子镇",
+]
 poem_html = "<br>".join(poem_lines)
 pos_tree_caption = readme.find(poem_html)
-check("README", "封面 → 问候 → 像素任务板标题 → 三张任务卡 → 更多项目 → 签名 → 像素小镇 → 六行诗",
+check("README", "封面 → 问候 → 像素任务板标题 → 三张任务卡 → 更多项目 → 签名 → 像素小镇 → 题注诗",
       0 <= pos_cover < pos_intro < pos_projects < pos_card1 < pos_card2 < pos_card3 < pos_more_button < pos_quote < pos_tree_img < pos_tree_caption,
-      {"封面": pos_cover, "问候": pos_intro, "任务板标题": pos_projects, "卡1": pos_card1, "卡2": pos_card2, "卡3": pos_card3, "更多按钮": pos_more_button, "签名": pos_quote, "像素小镇": pos_tree_img, "六行诗": pos_tree_caption})
+      {"封面": pos_cover, "问候": pos_intro, "任务板标题": pos_projects, "卡1": pos_card1, "卡2": pos_card2, "卡3": pos_card3, "更多按钮": pos_more_button, "签名": pos_quote, "像素小镇": pos_tree_img, "题注诗": pos_tree_caption})
 check("README", "顶部封面仍引用 2x 成图，并写有有效的 alt 描述",
       0 <= pos_cover < pos_intro and (ROOT / "dist/github-cover-pixel@2x.png").exists()
       and bool(re.search(r'<img src="dist/github-cover-pixel@2x\.png" alt="[^"]{8,}"', readme)),
@@ -204,7 +209,7 @@ check("README", "像素任务板标题与「更多项目 → 我的仓库列表�
 check("README", "主页正文干净：无技术命令、代码块、验收报告或脚本引用",
       not any(x in readme for x in ["render.sh", "audit.py", "PIXEL-验收报告", "```", "node --check", "python3 "]),
       "只保留个人主页内容")
-check("README", "签名「人生何处不青山」已去掉句号；签名与下方六行诗均由 <sub> 小字升为正常正文段落（10.5px → 14px）",
+check("README", "签名「人生何处不青山」已去掉句号；签名与下方题注诗均由 <sub> 小字升为正常正文段落（10.5px → 14px）",
       '<p align="center">人生何处不青山</p>' in readme
       and "人生何处不青山。" not in readme
       and "<sub>" not in readme and "</sub>" not in readme
@@ -213,7 +218,7 @@ check("README", "签名「人生何处不青山」已去掉句号；签名与下
        "subTagsRemaining": readme.count("<sub>"), "captionFont": "10.5px → 14px（约 1.33 倍，GitHub README 支持的原生常规正文字号）"})
 tree_tag_match = re.search(r'<img src="village/village\.gif"[^>]*>', readme)
 tree_tag = tree_tag_match.group(0) if tree_tag_match else ""
-check("README", "git-village 像素小镇位于全页最底部并铺满正文宽度显示（原图 768×512 完整场景背景）；题注为六行诗，旧宣传句与来源链接已移除",
+check("README", "git-village 像素小镇位于全页最底部并铺满正文宽度显示（原图 768×512 完整场景背景）；题注为十二行诗，旧宣传句与来源链接已移除",
       pos_tree_img > 0 and 'width="100%"' in tree_tag and readme.count(poem_html) == 1
       and readme.rstrip().endswith("</p>") and pos_tree_caption > pos_tree_img
       and (ROOT / "village/village.gif").exists() and "bonsai" not in readme
@@ -671,8 +676,8 @@ lines += [
     "- 画面元素：暖阳、层叠远山、松林、农舍与烟囱、苹果树、长凳与橘猫、母鸡、邮箱、彩色风车、盆景、谷仓、筒仓、荷兰风车、菜园（向日葵、玉米、圆白菜、胡萝卜、南瓜、草莓、西瓜）、稻草人与蓝鸟、浇水的小机器人、池塘、荷叶、芦苇与小鸭、蝴蝶与小花。",
     "- 社交预览加长天空另加热气球、风筝、飞鸟与云朵；封面已移除底部 HUD 横条（GitHub / 签名 / View Projects 按钮），仅在底边保留一条 12px 高、无任何文字的棕色窄木边（2px 暖棕高光上沿 + 8px 木色主体 + 2px 深褐暗线，`div.trim` 空元素且 `aria-hidden`），其余农场草甸自然延伸到木边上方；HTML 保留响应式缩放。",
     "- 「最近在做的项目」改为像素任务板：`projects.html` 复用农场封面色板与两款本地像素字体，导出深木挂牌标题、三张可点击的羊皮纸任务卡（SalesPilot / self-evolving-agent / reimburseguard-agent，各配原创 16×16 图标：增长柱状图 / 头顶嫩芽的机器人 / 带对勾的盾牌）与金色「更多项目 → 我的仓库列表」按钮；透明 RGBA、0 圆角、全硬偏移阴影。",
-    "- 主页最底部嵌入 `village/village.gif`：由 `raynbowy23/git-village` v0.1.0 按公开 GitHub 提交生成的透明背景循环像素小镇（当前原图 768×512、288 帧，historic 历史设定 + `--background scene` 完整场景：黄昏天空、海面帆船、复古状态条）；README 通过 `width=\"100%\"` 铺满正文宽度显示（GitHub 移动端 `max-width:100%` 自动适配），工作流仍每日 00:20 UTC（北京 08:20）更新原始 GIF。",
-    "- 签名改为「人生何处不青山」（去掉句号）；签名与像素小镇下方的六行小诗一起从 `<sub>` 小字（10.5px）升为正常正文段落（14px，约 1.33 倍，是 GitHub README 在不改用标题/粗体、不引入图片的前提下支持的原生最大常规字号）；六行小诗为风掠过青草 / 会流泪的心 / 被风带走 / 草不问我为什么 / 只一浪一浪地 / 把风送远；不再显示旧宣传句与 git-village 来源链接。",
+    "- 主页最底部嵌入 `village/village.gif`：由 `raynbowy23/git-village` v0.1.0 按公开 GitHub 提交生成的不透明完整场景循环像素小镇（当前原图 768×512、288 帧，historic 历史设定 + `--background scene` 完整场景：黄昏天空、海面帆船、复古状态条）；README 通过 `width=\"100%\"` 铺满正文宽度显示（GitHub 移动端 `max-width:100%` 自动适配），工作流仍每日 00:20 UTC（北京 08:20）更新原始 GIF。",
+    "- 签名保留「人生何处不青山」（去掉句号）；签名与像素小镇下方的十二行题注诗均为正常正文段落（14px，GitHub README 在不改用标题/粗体、不引入图片的前提下支持的原生最大常规字号）；题注诗为：穿过雾气昭昭的田野 / 分不清哪里是蓝 / 哪里是绿 / 现在是凌晨的四点四十四分 / 我在每个不动声色的早晨醒来 / “干涸的喉咙会要了我的命” / 越快驶离这钢铁古城 / 越感觉到工业化的痕迹在层层剥离出我的心 / 激进的不知疲倦的将在前方停下 / “一轮弯月在云雾中垂望” / 又见赤色的轮廓从天边升起 / 于 哈尔滨到北京的火车 羊圈子镇；不再显示旧宣传句与 git-village 来源链接。",
     "- 全部图像保留在 `dist/`，来源脚本为 `index.html`、`scene.js`、`content.js` 与 `render.sh`。",
     "",
 ]

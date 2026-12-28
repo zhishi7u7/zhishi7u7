@@ -1,6 +1,6 @@
 {
   "project": "青山农场 · 像素风 GitHub 封面",
-  "generated_at": "2026-12-26 21:07 CST",
+  "generated_at": "2026-12-28 17:40 CST",
   "summary": {
     "total": 83,
     "passed": 83,
@@ -271,7 +271,7 @@
     },
     {
       "group": "README",
-      "name": "封面 → 问候 → 像素任务板标题 → 三张任务卡 → 更多项目 → 签名 → 像素小镇 → 六行诗",
+      "name": "封面 → 问候 → 像素任务板标题 → 三张任务卡 → 更多项目 → 签名 → 像素小镇 → 题注诗",
       "pass": true,
       "observed": {
         "封面": 82,
@@ -283,7 +283,7 @@
         "更多按钮": 1123,
         "签名": 1202,
         "像素小镇": 1254,
-        "六行诗": 1338
+        "题注诗": 1359
       }
     },
     {
@@ -326,7 +326,7 @@
     },
     {
       "group": "README",
-      "name": "签名「人生何处不青山」已去掉句号；签名与下方六行诗均由 <sub> 小字升为正常正文段落（10.5px → 14px）",
+      "name": "签名「人生何处不青山」已去掉句号；签名与下方题注诗均由 <sub> 小字升为正常正文段落（10.5px → 14px）",
       "pass": true,
       "observed": {
         "signature": "人生何处不青山",
@@ -337,19 +337,25 @@
     },
     {
       "group": "README",
-      "name": "git-village 像素小镇位于全页最底部并放大为 273×201 显示（原图 182×134 的 1.5 倍）；题注为六行诗，旧宣传句与来源链接已移除",
+      "name": "git-village 像素小镇位于全页最底部并铺满正文宽度显示（原图 768×512 完整场景背景）；题注为十二行诗，旧宣传句与来源链接已移除",
       "pass": true,
       "observed": {
-        "tag": "<img src=\"village/village.gif\" alt=\"由我的 GitHub 公开提交记录生成的像素小镇\" width=\"273\">",
-        "native": "182×134",
-        "display": "273×201（1.5×）",
+        "tag": "<img src=\"village/village.gif\" alt=\"由我的 GitHub 公开提交记录生成的像素小镇：黄昏天空、海面与帆船，底部带复古状态条\" width=\"100%\">",
+        "native": "768×512",
+        "display": "100%（铺满正文宽度）",
         "poemLines": [
-          "风掠过青草",
-          "会流泪的心",
-          "被风带走",
-          "草不问我为什么",
-          "只一浪一浪地",
-          "把风送远"
+          "穿过雾气昭昭的田野",
+          "分不清哪里是蓝",
+          "哪里是绿",
+          "现在是凌晨的四点四十四分",
+          "我在每个不动声色的早晨醒来",
+          "“干涸的喉咙会要了我的命”",
+          "越快驶离这钢铁古城",
+          "越感觉到工业化的痕迹在层层剥离出我的心",
+          "激进的不知疲倦的将在前方停下",
+          "“一轮弯月在云雾中垂望”",
+          "又见赤色的轮廓从天边升起",
+          "于 哈尔滨到北京的火车 羊圈子镇"
         ],
         "oldCaptionRemoved": true,
         "sourceLinkRemoved": true,
@@ -358,9 +364,9 @@
     },
     {
       "group": "自动化",
-      "name": "git-village 工作流：每日定时 + 手动触发、contents: write、固定提交 SHA",
+      "name": "git-village 工作流：每日定时 + 手动触发、contents: write、固定发布版本 v0.1.0 + SHA-256 校验、historic 完整场景背景",
       "pass": true,
-      "observed": "cron 00:20 UTC（北京 08:20）· workflow_dispatch · v0.1.0 固定 SHA · earth · 旧 bonsai 工作流与 output 已移除"
+      "observed": "cron 00:20 UTC（北京 08:20）· workflow_dispatch · 发布版 v0.1.0 + SHA-256 校验 · historic + --background scene 完整场景 · 旧 bonsai 工作流与 output 已移除"
     },
     {
       "group": "安全",
@@ -1357,18 +1363,18 @@
     },
     {
       "group": "像素小镇",
-      "name": "village/village.gif 为透明背景、循环播放的多帧像素动画且 <1MB",
+      "name": "village/village.gif 为不透明完整场景（黄昏天空 / 海面帆船 / 底部状态条）、循环播放的多帧像素动画且 <1MB",
       "pass": true,
       "observed": {
         "size": [
-          182,
-          134
+          768,
+          512
         ],
-        "frames": 289,
-        "bytes": 178207,
+        "frames": 288,
+        "bytes": 178270,
         "loop": 0,
         "alpha": [
-          0,
+          255,
           255
         ]
       }
